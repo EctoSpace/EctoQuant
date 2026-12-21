@@ -1,0 +1,141 @@
+{
+ "out": "project_py_anchored.ecpl",
+ "bytes": 334040,
+ "plated_inputs": 72,
+ "angles": 305152,
+ "held_out_exact_before": 0,
+ "held_out_exact_after": 0,
+ "held_out": 53,
+ "held_out_token_acc_before": 0.5775453020841796,
+ "held_out_token_acc_after": 0.7481405584251893,
+ "final_loss": 1.0701837717741727,
+ "epochs": [
+  {
+   "epoch": 1,
+   "loss": 1.2822,
+   "angles": {
+    "rms": 0.0295,
+    "max": 0.6407
+   },
+   "seconds": 854,
+   "anchor_kl": 0.08389,
+   "hidden_rel_change": 0.01605
+  },
+  {
+   "epoch": 2,
+   "loss": 1.1674,
+   "angles": {
+    "rms": 0.0256,
+    "max": 0.7668
+   },
+   "seconds": 1717,
+   "anchor_kl": 0.0618,
+   "hidden_rel_change": 0.009939
+  },
+  {
+   "epoch": 3,
+   "loss": 1.1611,
+   "angles": {
+    "rms": 0.0251,
+    "max": 0.8302
+   },
+   "seconds": 2570,
+   "anchor_kl": 0.05275,
+   "hidden_rel_change": 0.008621
+  },
+  {
+   "epoch": 4,
+   "loss": 1.1428,
+   "angles": {
+    "rms": 0.0239,
+    "max": 0.8702
+   },
+   "seconds": 3413,
+   "anchor_kl": 0.0499,
+   "hidden_rel_change": 0.007935
+  },
+  {
+   "epoch": 5,
+   "loss": 1.1253,
+   "angles": {
+    "rms": 0.0231,
+    "max": 0.9129
+   },
+   "seconds": 4260,
+   "anchor_kl": 0.04646,
+   "hidden_rel_change": 0.007598
+  },
+  {
+   "epoch": 6,
+   "loss": 1.1291,
+   "angles": {
+    "rms": 0.0234,
+    "max": 0.9179
+   },
+   "seconds": 5114,
+   "anchor_kl": 0.04452,
+   "hidden_rel_change": 0.007617
+  }
+ ],
+ "checkpoints": [
+  {
+   "epoch": 2,
+   "file": "project_py_anchored_ep2.ecpl",
+   "held_out_exact": 0,
+   "held_out_token_acc": 0.7434
+  },
+  {
+   "epoch": 4,
+   "file": "project_py_anchored_ep4.ecpl",
+   "held_out_exact": 0,
+   "held_out_token_acc": 0.7471
+  },
+  {
+   "epoch": 6,
+   "file": "project_py_anchored_ep6.ecpl",
+   "held_out_exact": 0,
+   "held_out_token_acc": 0.7481
+  }
+ ],
+ "peak_memory_gib": 13.0,
+ "load_seconds": 28.2,
+ "cache_seconds": 0.0,
+ "train_seconds": 5115.6,
+ "total_seconds": 5180.7,
+ "meta": {
+  "name": "project_py_anchored",
+  "trainer": "trainer/train_cartridge_qwen4.py",
+  "examples": 484,
+  "heldout": 53,
+  "first_layer": 24,
+  "last_layer": 33,
+  "slot": "all",
+  "strides": [
+   256,
+   64,
+   8,
+   1
+  ],
+  "lr": 0.003,
+  "epochs": 6,
+  "anchor_kl": 5.0,
+  "anchor_hidden": 20.0,
+  "anchors": 32,
+  "code_anchors": 32,
+  "anchors_per_step": 2,
+  "l2": 0.002,
+  "seed": 0,
+  "max_len": 512,
+  "data_sha256_16": "da209bbb57082b3a",
+  "epochs_run": 6,
+  "epoch_loss": [
+   1.2822,
+   1.1674,
+   1.1611,
+   1.1428,
+   1.1253,
+   1.1291
+  ],
+  "steps": 582
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "l0": 54,
+ "plates": 30,
+ "angles": 276480,
+ "examples": 30,
+ "log": [
+  {
+   "epoch": 0,
+   "ce": 1.0477290213108064
+  },
+  {
+   "epoch": 1,
+   "ce_running": 0.7507776468992233,
+   "mean_abs_theta": 0.04401413065691789,
+   "max_abs_theta": 0.08926283568143845,
+   "seconds": 40.783766984939575
+  },
+  {
+   "epoch": 2,
+   "ce_running": 0.3437999501824379,
+   "mean_abs_theta": 0.07434753328561783,
+   "max_abs_theta": 0.19827252626419067,
+   "seconds": 84.81004786491394
+  },
+  {
+   "epoch": 3,
+   "ce_running": 0.17914492934942244,
+   "mean_abs_theta": 0.09615783045689265,
+   "max_abs_theta": 0.3015613853931427,
+   "seconds": 126.78177285194397
+  },
+  {
+   "epoch": 4,
+   "ce_running": 0.0902323973675569,
+   "mean_abs_theta": 0.11119981085260709,
+   "max_abs_theta": 0.3879566192626953,
+   "seconds": 165.9039237499237
+  },
+  {
+   "epoch": 5,
+   "ce_running": 0.04569805950547258,
+   "mean_abs_theta": 0.12082301080226898,
+   "max_abs_theta": 0.46323275566101074,
+   "seconds": 204.99727773666382
+  },
+  {
+   "epoch": 6,
+   "ce_running": 0.021310601957763235,
+   "mean_abs_theta": 0.1267314004401366,
+   "max_abs_theta": 0.5087898373603821,
+   "seconds": 244.30580186843872
+  },
+  {
+   "epoch": 7,
+   "ce_running": 0.01332325058368345,
+   "mean_abs_theta": 0.1300572410225868,
+   "max_abs_theta": 0.53731369972229,
+   "seconds": 284.14750695228577
+  },
+  {
+   "epoch": 8,
+   "ce_running": 0.008682755388629932,
+   "mean_abs_theta": 0.13166407172878583,
+   "max_abs_theta": 0.5529218316078186,
+   "seconds": 323.47627091407776
+  },
+  {
+   "epoch": 9,
+   "ce_running": 0.006142190556662778,
+   "mean_abs_theta": 0.1321497917175293,
+   "max_abs_theta": 0.5617194771766663,
+   "seconds": 362.58755683898926
+  },
+  {
+   "epoch": 10,
+   "ce_running": 0.004966210899874568,
+   "mean_abs_theta": 0.13196143781145414,
+   "max_abs_theta": 0.5645987391471863,
+   "seconds": 402.16853189468384
+  },
+  {
+   "epoch": 11,
+   "ce_running": 0.003764173807576299,
+   "mean_abs_theta": 0.1313687928020954,
+   "max_abs_theta": 0.564677894115448,
+   "seconds": 441.5137848854065
+  },
+  {
+   "epoch": 12,
+   "ce_running": 0.0031056105702494583,
+   "mean_abs_theta": 0.13055265173316002,
+   "max_abs_theta": 0.5643790364265442,
+   "seconds": 480.78202271461487
+  }
+ ],
+ "train_seconds": 480.7821638584137,
+ "total_seconds": 532.3812370300293,
+ "ce_base": 1.0477290213108064,
+ "ce_trained_float": 0.0027938207805467147,
+ "ce_trained_int8": 0.0027942992708024877,
+ "ecpl": "models/sct_skill_test.ecpl",
+ "ecpl_bytes": 344521,
+ "mlx_peak_gib": 10.916289024055004,
+ "peak_rss_gib": 5.2727508544921875,
+ "meta": {
+  "name": "sct-skill-test",
+  "skill": "strict 3-key JSON reply {intent, steps, verdict}",
+  "trained_plates": "mlp gate/up/down of layers 54-63",
+  "examples": 30,
+  "epochs": 12,
+  "lr": 0.003,
+  "l2": 0.0001,
+  "batch": 5,
+  "seed": 0,
+  "quantization": "int8 per plate, scale = max|theta|/127"
+ }
+}

@@ -1,0 +1,97 @@
+[15:20:32] Qwen/Qwen3.5-9B: 32 layers, hidden 4096, intermediate 12288
+Using the latest cached version of the dataset since Salesforce/wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2504609 > 262144). Running this sequence through the model will result in indexing errors
+[15:20:43] calibration ids (128, 384) fit=96 heldout=32
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[15:21:17] layer 00 (linear) mlp cos=0.9973 rel=0.0831 block_gate=PASS proj_gate=PASS | 111 MiB | 33s | VRAM alloc 1.07 GB peak 5.52 GB
+[15:21:29] layer 01 (linear) mlp cos=0.9956 rel=0.1028 block_gate=PASS proj_gate=PASS | 103 MiB | 11s | VRAM alloc 1.07 GB peak 5.53 GB
+[15:21:42] layer 02 (linear) mlp cos=0.9970 rel=0.0871 block_gate=PASS proj_gate=PASS | 103 MiB | 12s | VRAM alloc 1.07 GB peak 5.53 GB
+[15:21:54] layer 03 (full_a) mlp cos=0.9937 rel=0.1189 block_gate=PASS proj_gate=PASS | 100 MiB | 12s | VRAM alloc 1.07 GB peak 5.51 GB
+[15:22:07] layer 04 (linear) mlp cos=0.9930 rel=0.1255 block_gate=PASS proj_gate=PASS | 103 MiB | 12s | VRAM alloc 1.07 GB peak 5.53 GB
+[15:22:19] layer 05 (linear) mlp cos=0.9932 rel=0.1215 block_gate=PASS proj_gate=PASS | 103 MiB | 12s | VRAM alloc 1.07 GB peak 5.53 GB
+[15:22:31] layer 06 (linear) mlp cos=0.9945 rel=0.1025 block_gate=PASS proj_gate=PASS | 103 MiB | 12s | VRAM alloc 1.07 GB peak 5.53 GB
+[15:22:44] layer 07 (full_a) mlp cos=0.9931 rel=0.1192 block_gate=PASS proj_gate=PASS | 100 MiB | 11s | VRAM alloc 1.07 GB peak 5.51 GB
+[15:22:56] layer 08 (linear) mlp cos=0.9928 rel=0.1227 block_gate=PASS proj_gate=PASS | 103 MiB | 12s | VRAM alloc 1.07 GB peak 5.53 GB
+[15:23:08] layer 09 (linear) mlp cos=0.9925 rel=0.1254 block_gate=PASS proj_gate=PASS | 103 MiB | 11s | VRAM alloc 1.07 GB peak 5.53 GB
+[15:23:20] layer 10 (linear) mlp cos=0.9933 rel=0.1149 block_gate=PASS proj_gate=PASS | 103 MiB | 12s | VRAM alloc 1.07 GB peak 5.53 GB
+[15:23:32] layer 11 (full_a) mlp cos=0.9928 rel=0.1209 block_gate=PASS proj_gate=PASS | 100 MiB | 11s | VRAM alloc 1.07 GB peak 5.51 GB
+[15:23:45] layer 12 (linear) mlp cos=0.9928 rel=0.1208 block_gate=PASS proj_gate=PASS | 103 MiB | 12s | VRAM alloc 1.07 GB peak 5.53 GB
+[15:23:57] layer 13 (linear) mlp cos=0.9930 rel=0.1185 block_gate=PASS proj_gate=PASS | 103 MiB | 12s | VRAM alloc 1.07 GB peak 5.53 GB
+[15:24:09] layer 14 (linear) mlp cos=0.9936 rel=0.1128 block_gate=PASS proj_gate=PASS | 103 MiB | 11s | VRAM alloc 1.07 GB peak 5.53 GB
+[15:24:21] layer 15 (full_a) mlp cos=0.9934 rel=0.1142 block_gate=PASS proj_gate=PASS | 100 MiB | 11s | VRAM alloc 1.07 GB peak 5.51 GB
+[15:24:33] layer 16 (linear) mlp cos=0.9938 rel=0.1117 block_gate=PASS proj_gate=PASS | 103 MiB | 11s | VRAM alloc 1.07 GB peak 5.53 GB
+[15:24:45] layer 17 (linear) mlp cos=0.9941 rel=0.1087 block_gate=PASS proj_gate=PASS | 103 MiB | 12s | VRAM alloc 1.07 GB peak 5.53 GB
+[15:24:57] layer 18 (linear) mlp cos=0.9957 rel=0.0901 block_gate=PASS proj_gate=PASS | 103 MiB | 11s | VRAM alloc 1.07 GB peak 5.53 GB
+[15:25:09] layer 19 (full_a) mlp cos=0.9951 rel=0.0982 block_gate=PASS proj_gate=PASS | 100 MiB | 11s | VRAM alloc 1.07 GB peak 5.51 GB
+[15:25:21] layer 20 (linear) mlp cos=0.9944 rel=0.1039 block_gate=PASS proj_gate=PASS | 103 MiB | 12s | VRAM alloc 1.07 GB peak 5.53 GB
+[15:25:33] layer 21 (linear) mlp cos=0.9942 rel=0.1059 block_gate=PASS proj_gate=PASS | 103 MiB | 11s | VRAM alloc 1.07 GB peak 5.53 GB
+[15:25:45] layer 22 (linear) mlp cos=0.9954 rel=0.0891 block_gate=PASS proj_gate=PASS | 103 MiB | 11s | VRAM alloc 1.07 GB peak 5.53 GB
+[15:25:57] layer 23 (full_a) mlp cos=0.9944 rel=0.1060 block_gate=PASS proj_gate=PASS | 100 MiB | 11s | VRAM alloc 1.07 GB peak 5.51 GB
+[15:26:09] layer 24 (linear) mlp cos=0.9936 rel=0.1145 block_gate=PASS proj_gate=PASS | 103 MiB | 11s | VRAM alloc 1.07 GB peak 5.53 GB
+[15:26:22] layer 25 (linear) mlp cos=0.9929 rel=0.1231 block_gate=PASS proj_gate=PASS | 103 MiB | 11s | VRAM alloc 1.07 GB peak 5.53 GB
+[15:26:34] layer 26 (linear) mlp cos=0.9941 rel=0.1005 block_gate=PASS proj_gate=PASS | 103 MiB | 12s | VRAM alloc 1.07 GB peak 5.53 GB
+[15:26:46] layer 27 (full_a) mlp cos=0.9937 rel=0.1150 block_gate=PASS proj_gate=PASS | 100 MiB | 12s | VRAM alloc 1.07 GB peak 5.51 GB
+[15:26:59] layer 28 (linear) mlp cos=0.9943 rel=0.1150 block_gate=PASS proj_gate=PASS | 103 MiB | 12s | VRAM alloc 1.07 GB peak 5.53 GB
+[15:27:11] layer 29 (linear) mlp cos=0.9955 rel=0.1016 block_gate=PASS proj_gate=PASS | 103 MiB | 12s | VRAM alloc 1.07 GB peak 5.53 GB
+[15:27:23] layer 30 (linear) mlp cos=0.9965 rel=0.0846 block_gate=PASS proj_gate=PASS | 111 MiB | 11s | VRAM alloc 1.07 GB peak 5.53 GB
+[15:27:35] layer 31 (full_a) mlp cos=0.9990 rel=0.0394 block_gate=PASS proj_gate=PASS | 106 MiB | 11s | VRAM alloc 1.07 GB peak 5.51 GB
+[15:27:37] embed_tokens -> int8 per-row
+[15:27:40] lm_head -> 4-bit rotated RTN (seed 3, block 1024)
+[15:27:54] model.hsos3 written: 4.672 GiB, 1038 tensors
+[15:27:54] manifest.json + hsos_v3_metadata.json written; layers failing block gate: []
+[15:27:54] header / size / tensor-table hash / alignment OK
+[15:28:01] bit-exact: 1030 tensors identical between torch shards and model.hsos3
+[15:28:01] rademacher bitmasks (8) and Hadamard blocks match the torch runtime
+<hsos-root>\src\hsos_v3\convert_27b_v3.py:442: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  qm._buffers[attr] = torch.from_numpy(arr.view("<i4") if attr == "qweight" else arr)
+[15:28:07] numpy reference reader matches torch QuantMat (fp32): {'model.layers.0.mlp.gate_proj': 4.805689854947559e-07, 'model.layers.2.linear_attn.in_proj_qkv': 4.841784289055795e-07, 'model.layers.3.self_attn.q_proj': 4.82344603369711e-07, 'model.layers.31.mlp.down_proj': 4.867756615567487e-07, 'model.layers.31.mlp.up_proj': 4.829034310205316e-07, 'lm_head': 4.839591269956145e-07}
+[15:28:07] VERIFY PASSED
+[15:28:10] convert done in 7.6 min; layers failing block gate: []
+Using the latest cached version of the dataset since Salesforce/wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+[15:28:18]   [dense-ppl] layer 16/32 | VRAM 0.05 GB
+[15:28:26]   [dense-ppl] layer 32/32 | VRAM 0.05 GB
+[15:28:30] dense BF16 PPL 8.9442
+Using the latest cached version of the dataset since Salesforce/wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+[15:28:36] EctoQuant PPL 9.7254 vs dense 8.9442 (x1.0873), VRAM 4.71 GiB
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[15:31:28] sample python_algorithm: 400 tokens in 172.4 s
+[15:31:48] sample strict_json: 46 tokens in 19.5 s
+[15:32:28] sample technical_explanation: 96 tokens in 40.7 s
+[15:32:29] removed the intermediate torch/ tensors (verify already passed)
+source        models\qwen3.5-9b-hsos3\model.hsos3  5,016,855,680 bytes (4.67 GiB)
+free space    125,787,217,920 bytes (117.15 GiB) on the output volume
+mode          copy
+wrote         models\qwen3.5-9b\identity.ecpl  4,655 bytes (identity, 200 plates)
+source region sha256 fdce48761bfff56cdab82b525dbdd6628c1a8fa818e9b9056503586a9279d15b
+wrote         models\qwen3.5-9b\qwen3.5-9b.ecqf  5,017,098,368 bytes (manifest trailer 242,656 bytes)
+free space    112.26 GiB after wrap
+file          models\qwen3.5-9b\qwen3.5-9b.ecqf  (ecqf, 5,017,098,368 bytes = 4.67 GiB)
+header        version 1.0, align 128, tensor count 1,038
+tensors       1,038 total = 1,030 model tensors + 8 Rademacher sign masks
+modules       {'int8_embedding': 1, 'dense': 225, 'qlinear': 201}
+dtypes        {'u8': 8, 'u32': 201, 'f16': 403, 'i8': 1, 'bf16': 225, 'f32': 200}
+params        8,953,803,264 weight params (8.954 B) = qlinear out*in + int8 embedding V*d + dense bf16 elements
+  3-bit qlinear    87 modules    1,858,076,672 params    719.88 MiB  3.250 bits/weight incl. f16 scales+zeros
+  4-bit qlinear   114 modules    6,071,255,040 params      3.00 GiB  4.250 bits/weight incl. f16 scales+zeros
+  int8 embed              1,017,118,720 params    970.47 MiB  8.004 bits/weight incl. f16 row scale
+  dense bf16                  7,352,832 params     14.02 MiB
+  phase plates (f32)          1,081,344 angles      4.12 MiB  200 plates, nonzero angles: 0
+  overall               4.479 bits/weight (weights + quant metadata)
+  rademacher masks 8.00 KiB, alignment padding 3.00 KiB
+provenance    model_id Qwen/Qwen3.5-9B  (Qwen3_5ForCausalLM (text model of Qwen/Qwen3.5-9B))
+              base fingerprint (tensor table SHA-256) 52881694b1b79e399b8b303503b2f20064b5f694430158543006b8a52e3e0e05
+              HF revision: NOT RECORDED  (not recorded by the HS-OS v3 converter)
+              sidecar config.json              sha256 d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05
+              sidecar tokenizer.json           sha256 5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42
+              sidecar tokenizer_config.json    sha256 316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8
+              sidecar chat_template.jinja      sha256 a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715
+              sidecar vocab.json               sha256 ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003
+              sidecar merges.txt               sha256 a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d
+              wrapped from hsos3 header sha256 fa5f9fca945f43e8a88b7158e1db3a396814a434adda2c60a5560de4b573bd30
+deep          tensor region SHA-256 fdce48761bfff56cdab82b525dbdd6628c1a8fa818e9b9056503586a9279d15b
+verify        PASS: 9,524 checks passed, 0 failed (10.53 s)
+ 
+[15:32:57] wrapped: models\qwen3.5-9b\qwen3.5-9b.ecqf (4.673 GiB)
+[15:32:57] done in 12.5 min

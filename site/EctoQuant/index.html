@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EctoQuant · EctoSpace</title>
+  <meta name="description" content="EctoQuant v0.1.0: a 4-bit model file you can check, native Metal and CUDA runners verified token for token against independent references, and every measurement published.">
+  <link rel="canonical" href="https://ectospace.com/EctoQuant/">
+  <meta property="og:title" content="EctoQuant · EctoSpace">
+  <meta property="og:description" content="A 4-bit model file you can check, native Metal and CUDA runners verified token for token, and every measurement published including where llama.cpp wins.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ectospace.com/EctoQuant/">
+  <meta property="og:image" content="https://ectospace.com/EctoQuant/assets/image/pdstillx_teapot_bread_seed0.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#071320">
+  <link rel="icon" href="assets/ecto-ball.webp" type="image/webp">
+  <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261008e">
+  <link rel="stylesheet" href="figures.css">
+  <link rel="stylesheet" href="cart.css">
+  <style>
+    :root { --accent: #5FD8FF; --void: #071320; --horizon: #0B1E33; --nebula: #8E7BFF; --text: #EAF4FA; --soft: #C9DAE6; --muted: #8FA8BA; --hair: rgba(95,216,255,.20); --warm: #FFB86B; --good: #6BF2B2; --bad: #FF7A7A; }
+    body { background: radial-gradient(900px 500px at 10% -10%, rgba(142,123,255,.16), transparent 55%), radial-gradient(700px 420px at 95% 8%, rgba(95,216,255,.10), transparent 50%), radial-gradient(800px 500px at 70% 90%, rgba(255,184,107,.07), transparent 55%), #071320; }
+    .solid { background: rgba(7,19,32,.80); border-color: rgba(95,216,255,.16); }
+    .glass { background: linear-gradient(150deg, rgba(95,216,255,.12), rgba(255,255,255,.04) 48%, rgba(142,123,255,.08)); border-color: rgba(95,216,255,.22); box-shadow: inset 0 1px 0 rgba(255,255,255,.30), inset 0 -1px 0 rgba(255,255,255,.05), 0 18px 50px rgba(0,6,14,.45); }
+    .glass::before { background: radial-gradient(120% 55% at 14% 0%, rgba(255,255,255,.12), transparent 55%); }
+    .pill-light { color: #04202B; } .pill-light:hover { background: #C8F2FF; color: #04202B; }
+    .icon-btn { background: rgba(95,216,255,.10); } .icon-btn:hover { background: rgba(95,216,255,.24); }
+    .verdict.neg em { color: var(--warm); } .verdict.pos em { color: var(--good); } .verdict.und em { color: #A99BFF; }
+    .step b { color: #04202B; }
+    .narrow { max-width: 1080px; }
+    .lede { max-width: 64ch; }
+    .grid-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 40px 0 0; }
+    .fact { border-radius: var(--r-md); padding: 18px 18px 20px; }
+    .fact strong { display: block; font-size: clamp(22px, 2.6vw, 28px); font-weight: 600; letter-spacing: -.02em; color: var(--accent); }
+    .fact span { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .panel { margin-top: 24px; border-radius: var(--r-lg); padding: clamp(24px, 3.4vw, 40px); scroll-margin-top: 96px; }
+    .panel h2 { font-size: clamp(26px, 3vw, 34px); margin-bottom: 14px; }
+    .panel h3 { font-size: 19px; margin: 34px 0 8px; color: var(--text); }
+    .panel p + p { margin-top: 12px; }
+    .panel p, .panel li { color: var(--soft); font-size: 17px; max-width: 72ch; line-height: 1.65; }
+    .panel ul { margin: 12px 0 0; padding-left: 1.2em; }
+    .panel li { margin-top: 8px; }
+    .panel li::marker { color: var(--accent); }
+    .mono { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace; font-size: .92em; }
+    .two-col { display: grid; grid-template-columns: 1.05fr .95fr; gap: 24px; margin-top: 24px; align-items: stretch; }
+    .two-col > .panel { margin-top: 0; }
+    .diagram { border-radius: var(--r-lg); padding: 22px; display: flex; flex-direction: column; justify-content: center; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .steps { display: grid; gap: 10px; margin-top: 18px; }
+    .step { display: flex; gap: 14px; align-items: flex-start; border-radius: var(--r-md); padding: 14px 16px; background: rgba(255,255,255,.05); border: 1px solid var(--hair); }
+    .step b { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); font-size: 13px; flex: none; }
+    .step p { font-size: 15px; }
+    .fig { margin: 22px 0 0; padding: 20px 20px 16px; border-radius: var(--r-md); background: rgba(255,255,255,.04); border: 1px solid var(--hair); }
+    .fig svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .fig figcaption { margin-top: 12px; color: var(--muted); font-size: 14px; line-height: 1.5; max-width: 80ch; }
+    .fig-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0; font-size: 13px; color: var(--soft); }
+    .lg { display: inline-flex; align-items: center; gap: 8px; }
+    .lg i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+    .table-wrap { overflow-x: auto; margin-top: 16px; border-radius: var(--r-sm); border: 1px solid var(--hair); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+    th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,.08); }
+    th { background: rgba(255,255,255,.06); color: var(--text); font-weight: 600; }
+    td { color: var(--soft); }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr:last-child td { border-bottom: 0; }
+    tr.best td { background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--text); }
+    .note { margin-top: 16px; padding: 12px 16px; border-radius: var(--r-sm); background: rgba(255,184,107,.08); border: 1px solid rgba(255,184,107,.30); color: var(--text) !important; font-size: 15px !important; }
+    .verdicts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+    .verdict { border-radius: var(--r-md); padding: 16px; background: rgba(255,255,255,.05); border: 1px solid var(--hair); }
+    .verdict em { display: block; font-style: normal; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; margin-bottom: 8px; }
+    .verdict p { font-size: 15px; }
+    .verdict p + p { margin-top: 8px; }
+    .panel .cta { margin-top: 28px; }
+    .jump { position: sticky; top: 78px; z-index: 40; margin: 8px 0 0; padding: 6px; border-radius: 999px; display: flex; flex-wrap: nowrap; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+    .jump::-webkit-scrollbar { display: none; }
+    .site { overflow: clip; }
+    .jump a { flex: none; border: 0; background: transparent; padding: 8px 10px; font-size: 13.5px; white-space: nowrap; color: var(--soft); text-decoration: none; border-radius: 999px; }
+    .jump a.on, .jump a:hover { background: rgba(95,216,255,.16); color: #fff; }
+    html { scroll-padding-top: 96px; }
+    /* hero: summary, three numbers, two buttons, one picture, one sound */
+    .hero2 { padding-top: 40px; }
+    .head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
+    .head-row .tabs { margin-top: 0; }
+    .hero2 h1 { margin-top: 14px; max-width: 26ch; font-size: clamp(30px, 3.5vw, 42px); line-height: 1.06; }
+    .hero-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; margin-top: 14px; }
+    .hero-row .lede { flex: 1 1 300px; margin: 0; max-width: 54ch; font-size: 17.5px; line-height: 1.55; color: var(--soft); }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-btns .pill { display: inline-flex; align-items: center; gap: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+    .stat { border-radius: var(--r-md); padding: 12px 18px 14px; border: 1px solid rgba(95,216,255,.22); }
+    .stat em { display: block; font-style: normal; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+    .stat b { display: block; margin-top: 4px; font-family: var(--font-display); font-size: clamp(24px, 2.7vw, 32px); font-weight: 700; letter-spacing: -.02em; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .stat span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: var(--soft); }
+    .proofrow { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+    .hero-img { margin: 0; padding: 8px 8px 6px; border-radius: var(--r-md); border: 1px solid var(--hair); }
+    .hero-img img { display: block; width: 100%; height: auto; border-radius: 10px; }
+    .hero-img .tri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: center; gap: 4px; margin-top: 6px; font-size: 13px; color: var(--soft); }
+    .hero-img .tri span:last-child { color: var(--accent); font-weight: 600; }
+    .hero-audio { display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 16px 18px; border-radius: var(--r-md); border: 1px solid var(--hair); }
+    .ha-head b { display: block; font-family: var(--font-display); font-size: 18px; color: var(--text); }
+    .ha-head span { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+    .hero-audio .abx { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 8px; }
+    .hero-audio .abx button { min-height: 38px; padding: 0 16px; font-size: 14px; cursor: pointer; }
+    .hero-audio .abx button[aria-pressed="true"] { background: var(--accent); color: #04202B; border-color: var(--accent); }
+    .hero-audio audio { width: 100%; }
+    .hero-audio .alt-link { margin-top: 8px; font-size: 14px; }
+    /* the deep sections, folded into four groups */
+    .groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 44px; }
+    details.group { min-width: 0; }
+    details.group > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 18px; align-items: center; padding: 20px 24px; border-radius: var(--r-lg); border: 1px solid rgba(95,216,255,.22); background: rgba(7,19,32,.80); transition: border-color .2s ease, background .2s ease; }
+    details.group > summary::-webkit-details-marker { display: none; }
+    details.group > summary::after { content: ""; grid-column: 2; grid-row: 1 / span 2; width: 11px; height: 11px; margin: 0 6px; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(45deg); transition: transform .2s ease; }
+    details.group[open] > summary::after { transform: rotate(225deg); }
+    details.group > summary:hover, details.group[open] > summary { border-color: rgba(95,216,255,.55); background: rgba(95,216,255,.07); }
+    details.group > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .g-t { grid-column: 1; font-family: var(--font-display); font-size: clamp(20px, 2.2vw, 26px); font-weight: 600; letter-spacing: -.02em; color: var(--text); }
+    .g-s { grid-column: 1; font-size: 15px; line-height: 1.5; color: var(--muted); }
+    details.group > .panel:first-of-type, details.group > .two-col:first-of-type { margin-top: 14px; }
+    details.group + #try, .groups + #try { margin-top: 44px; }
+    pre.cmd { position: relative; margin: 14px 0 0; padding: 16px 18px; border-radius: var(--r-sm); background: rgba(0,0,0,.35); border: 1px solid var(--hair); color: var(--text); font: 13.5px/1.6 ui-monospace, "SF Mono", Menlo, monospace; overflow-x: auto; white-space: pre; }
+    pre.cmd .c { color: var(--muted); }
+    .copy { position: absolute; top: 8px; right: 8px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--hair); background: rgba(95,216,255,.10); color: var(--soft); font-size: 12px; cursor: pointer; }
+    .copy:hover { background: rgba(95,216,255,.25); color: #fff; }
+    /* charts */
+    .hbar { transition: width 1.2s cubic-bezier(.2,.7,.2,1); }
+    .reveal .hbar { width: 0 !important; }
+    .dot { transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); transform-box: fill-box; transform-origin: center; }
+    .reveal .dot { opacity: 0; transform: scale(.2); }
+    .axis text, .chart-label { fill: var(--muted); font-size: 12px; }
+    .val { fill: var(--text); font-size: 12.5px; font-weight: 600; }
+    .grid-line { stroke: rgba(255,255,255,.07); }
+    .arrow-path { stroke-dasharray: 220; stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s ease .6s; }
+    .reveal .arrow-path { stroke-dashoffset: 220; }
+    /* hero diagram animation */
+    @keyframes flow { to { stroke-dashoffset: -40; } }
+    .flow { stroke-dasharray: 4 6; animation: flow 1.4s linear infinite; }
+    @keyframes plate { to { transform: rotate(360deg); } }
+    .plate { transform-box: fill-box; transform-origin: center; animation: plate 9s linear infinite; }
+    @keyframes pulse { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+    .cell { animation: pulse 2.4s ease-in-out infinite; }
+    .ticker { margin-top: 14px; min-height: 76px; padding: 12px 14px; border-radius: 12px; background: rgba(0,0,0,.3); border: 1px solid var(--hair); font: 13px/1.55 ui-monospace, "SF Mono", Menlo, monospace; color: var(--text); white-space: pre-wrap; }
+    .ticker .meta { color: var(--muted); display: block; margin-top: 6px; }
+    .caret { display: inline-block; width: 7px; height: 14px; background: var(--accent); vertical-align: -2px; animation: pulse 1s steps(2) infinite; }
+    .pending { color: var(--warm); font-style: italic; }
+    /* scroll progress, panel entrance, line charts */
+    .progress { position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 200; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #8E7BFF, #5FD8FF); pointer-events: none; }
+    .panel, .grid-facts .fact { transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    .pre { opacity: 0; transform: translateY(28px); }
+    .line-path { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.8s ease; }
+    .reveal .line-path { stroke-dashoffset: 1; }
+    .fact strong { font-variant-numeric: tabular-nums; }
+    .fact.warn strong { color: var(--warm); }
+    /* butterfly illustration */
+    .bfly-state { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 12px; font-size: 13.5px; color: var(--soft); }
+    .chip { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--hair); background: rgba(255,255,255,.05); transition: background .5s ease, border-color .5s ease, color .5s ease; }
+    .chip.on { background: rgba(95,216,255,.20); border-color: rgba(95,216,255,.6); color: #fff; }
+    .chip.on.cart { background: rgba(255,184,107,.18); border-color: rgba(255,184,107,.65); }
+    /* draft and verify race */
+    .race { display: grid; gap: 10px; margin-top: 4px; }
+    .lane { border-radius: 12px; padding: 12px 14px; background: rgba(0,0,0,.3); border: 1px solid var(--hair); }
+    .lane-head { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .lane-head b { color: var(--text); font-weight: 600; }
+    .lane-text { min-height: 86px; font: 13px/1.55 ui-monospace, "SF Mono", Menlo, monospace; color: var(--text); white-space: pre-wrap; word-break: break-word; }
+    .lane-text .dr { color: var(--good); }
+    .lane-text .rej { color: var(--bad); text-decoration: line-through; opacity: .75; }
+    .lane-bar { height: 4px; border-radius: 4px; margin-top: 8px; background: rgba(255,255,255,.08); overflow: hidden; }
+    .lane-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #8E7BFF, #5FD8FF); }
+    .links a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(95,216,255,.35); }
+    .links a:hover { color: #fff; }
+    td .tag { display: inline-block; white-space: nowrap; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .04em; }
+    td .tag.known { background: rgba(255,184,107,.14); color: var(--warm); }
+    td .tag.ours { background: rgba(107,242,178,.14); color: var(--good); }
+    td .tag.open { background: rgba(169,155,255,.16); color: #A99BFF; }
+    @media (max-width: 860px) {
+      .grid-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .two-col, .verdicts { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) { .grid-facts { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) {
+      .proofrow { grid-template-columns: 1fr; }
+      .hero-row { align-items: flex-start; }
+    }
+    @media (max-width: 640px) {
+      .stats { grid-template-columns: 1fr; gap: 8px; margin-top: 18px; }
+      .stat { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 14px; align-items: center; padding: 12px 14px; }
+      .stat em { grid-column: 1 / -1; }
+      .stat b { grid-column: 1; margin-top: 2px; font-size: 24px; white-space: nowrap; }
+      .stat span { grid-column: 2; margin-top: 2px; font-size: 13.5px; }
+      .hero-img .tri { font-size: 11.5px; }
+      details.group > summary { padding: 16px 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .flow, .plate, .cell, .caret { animation: none; } .hbar, .dot, .arrow-path, .line-path, .panel, .grid-facts .fact, .chip { transition: none; } .progress { display: none; } }
+  </style>
+</head>
+<body class="page-about page-sct">
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="site emerge" id="site">
+    <div class="stars"></div>
+    <div class="orb" style="width:620px;height:620px;left:-160px;top:-120px;background:#8E7BFF;opacity:.28"></div>
+    <div class="orb" style="width:560px;height:560px;right:-140px;top:520px;background:var(--accent);opacity:.12;animation-delay:-8s"></div>
+    <div class="orb" style="width:700px;height:700px;left:30%;top:2400px;background:#1F6E9E;opacity:.18;animation-delay:-14s"></div>
+    <div class="orb" style="width:520px;height:520px;right:-120px;top:4400px;background:#8E7BFF;opacity:.20"></div>
+
+    <header class="topnav">
+      <nav class="glass navbar" aria-label="Main">
+        <a class="brand brand-link" href="https://ectospace.com/" aria-label="EctoSpace home">
+          <img class="brand-long" src="assets/ectoSpace-Logo-noBg.webp" alt="EctoSpace" width="167" height="36">
+        </a>
+        <div class="navlinks">
+          <a class="navlink" href="cartridges.html">Cartridges</a>
+          <a class="navlink" href="https://ectospace.com/#projects">Projects</a>
+          <a class="navlink" href="https://ectospace.com/#games">Games</a>
+          <a class="navlink" href="https://ectospace.com/qa.html">QA Vision</a>
+          <a class="navlink" href="https://ectospace.com/about.html">About Me</a>
+        </div>
+        <div class="nav-social" aria-label="Social">
+          <a class="icon-btn" href="https://www.linkedin.com/in/bjroman" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.850-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.270 2.37 4.270 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z"/></svg>
+          </a>
+          <a class="icon-btn" href="https://github.com/EctoSpace/EctoQuant" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 .3A12 12 0 0 0 8.2 23.7c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.300.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg>
+          </a>
+        </div>
+        <a class="pill pill-light nav-cta" href="https://ectospace.com/about.html">About Me</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navMenu"><span class="nt-bars" aria-hidden="true"></span></button>
+      </nav>
+      <div class="nav-menu glass" id="navMenu" hidden>
+        <a href="https://ectospace.com/">Home</a>
+        <a href="cartridges.html">Cartridges</a>
+        <a href="https://ectospace.com/#projects">Projects</a>
+        <a href="https://ectospace.com/#games">Games</a>
+        <a href="https://ectospace.com/qa.html">QA Vision</a>
+        <a href="https://ectospace.com/about.html">About Me</a>
+        <span class="nm-sep" aria-hidden="true"></span>
+        <a href="https://www.linkedin.com/in/bjroman" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/EctoSpace/EctoQuant" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </header>
+
+    <main class="wrap narrow">
+      <section class="page-head hero2">
+        <div class="head-row">
+          <p class="crumbs"><a href="https://ectospace.com/">EctoSpace</a><span aria-hidden="true">/</span><a href="https://ectospace.com/#projects">Projects</a><span aria-hidden="true">/</span><span>EctoQuant</span></p>
+          <nav class="tabs" aria-label="EctoQuant pages"><a href="index.html" aria-current="page">Overview</a><a href="cartridges.html">Cartridges</a></nav>
+        </div>
+        <h1>A 4-bit model file you can check, with verified native runners</h1>
+        <div class="hero-row">
+          <p class="lede">EctoQuant v0.1.0 packs open models into one checkable 4-bit file with native Metal (Mac) and CUDA (Windows RTX 50 series) runners verified token for token against independent references, and publishes every measurement, including where llama.cpp wins. Experimental 2-stage Givens cartridges are far smaller than a rank-16 or rank-64 LoRA.</p>
+          <div class="hero-btns">
+            <a class="pill pill-light" href="https://github.com/EctoSpace/EctoQuant" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M12 .3A12 12 0 0 0 8.2 23.7c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg>GitHub</a>
+            <a class="pill pill-glass glass" href="https://huggingface.co/EctoSpace" target="_blank" rel="noopener">Hugging Face</a>
+          </div>
+        </div>
+        <div class="stats" aria-label="Headline numbers">
+          <div class="stat solid"><em>Language models</em><b>4-bit, checkable</b><span>Qwen3.5-9B (4.67 GiB, Mac &amp; RTX 50), Qwen3.8-27B (13.12 GiB) &amp; Qwen4-35B-A3B (30.4 GiB); every tensor hash checked on first start or any time with inspect --deep</span></div>
+          <div class="stat solid"><em>Audio plate demo</em><b>1.52 MiB</b><span>against an 84 MiB rank-64 LoRA on ACE-Step 1.5, with 112x fewer trained numbers</span></div>
+          <div class="stat solid"><em>Image plate demo</em><b>3.06 MiB</b><span>against an 88.75 MiB rank-16 LoRA on SDXL, with 30x fewer trained numbers (a rank-1 LoRA is 1.8x the plate)</span></div>
+        </div>
+        <div class="proofrow">
+          <figure class="hero-img solid">
+            <img src="assets/image/pdstillx_teapot_bread_seed0.jpg" width="1568" height="606" alt="Three paintings of a teapot and bread from the same prompt and seed: SDXL base, a rank-16 LoRA, and the EctoQuant plate">
+            <figcaption class="tri"><span>Base SDXL</span><span>LoRA, 88.75 MiB</span><span>Plate, 3.06 MiB</span></figcaption>
+          </figure>
+          <div class="hero-audio solid" id="heroAudio">
+            <div class="ha-head"><b>Hear it: Nocturne</b><span>ACE-Step 1.5 on CC0 Chopin piano, same prompt and seed</span></div>
+            <div class="abx" role="group" aria-label="Version"><button type="button" class="pill pill-glass glass" data-arm="base" aria-pressed="false">Base</button><button type="button" class="pill pill-glass glass" data-arm="plate" aria-pressed="true">Plate, 1.52 MiB</button></div>
+            <audio controls preload="none" src="assets/audio/nocturne-plate.mp3"></audio>
+            <a class="alt-link" href="cartridges.html#hear">Three pieces, with the LoRA, on the Cartridges tab</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="groups">
+      <details class="group" id="g-how">
+        <summary><span class="g-t">How it works</span><span class="g-s">What the file is, the four steps, inside the file, a live walk-through, the trust checks and what it is for.</span></summary>
+      <section class="panel solid" id="what" aria-labelledby="what-title">
+        <h2 id="what-title">What EctoQuant is, in plain words</h2>
+        <p>A model is billions of numbers, called weights: 54 GB for Qwen3.8-27B at full precision. EctoQuant <strong>rotates</strong> each block of weights so no number sticks out, then stores it in about 4 bits instead of 16.</p>
+        <ul>
+          <li><strong>One file, one fingerprint.</strong> A SHA-256 hash for every weight tensor and tokenizer file, checked on first start (or any time with <span class="mono">inspect_ecqf.py --deep</span>), with the header fingerprint printed at load so you can compare it with the published value.</li>
+          <li><strong>Native runners.</strong> Metal GPU code on macOS and CUDA GPU code on Windows RTX 50 series that map the file straight into memory, plus an MLX runner for Qwen4-35B-A3B.</li>
+          <li><strong>Experimental cartridges.</strong> About 340 KiB of 2-stage Givens rotation angles bound to one exact model file. <a class="alt-link" href="cartridges.html">How they work</a></li>
+        </ul>
+        <div class="two-col alt-pair">
+          <figure class="fig reveal" style="margin-top:0">
+            <div class="fig-title">Bits per weight</div>
+            <svg id="altBits" viewBox="0 0 300 170" role="img" aria-label="A weight takes 16 bits at full precision and about 4 bits in EctoQuant"></svg>
+            <figcaption>Each square is one bit of one weight. Grouped scales add a little on top, so the real average is slightly above 4.</figcaption>
+          </figure>
+          <figure class="fig reveal" style="margin-top:0">
+            <div class="fig-title">Model size against Mac memory, GiB</div>
+            <svg id="altSize" viewBox="0 0 360 170" role="img" aria-label="Full-precision size and EctoQuant file size for both models, with 24 GB and 48 GB memory marks"></svg>
+            <figcaption id="altSizeCap"></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="two-col" id="how" aria-labelledby="how-title">
+        <div class="panel solid">
+          <h2 id="how-title">How it works</h2>
+          <div class="steps">
+            <div class="step"><b>1</b><p><strong>Rotate.</strong> Each weight row is multiplied by random signs and a fast Hadamard transform to spread outliers evenly. A 2-stage Givens plate (butterfly-style, strides 64 and 1) sits at angle zero as the slot for cartridges.</p></div>
+            <div class="step"><b>2</b><p><strong>Round.</strong> The rotated weights are stored as 3-bit or 4-bit codes in groups of 128, each group with its own scale.</p></div>
+            <div class="step"><b>3</b><p><strong>Run.</strong> On the GPU, a small first step rotates the input vector. Then one kernel reads the codes, rebuilds the numbers and multiplies, in a single pass over the weights.</p></div>
+            <div class="step"><b>4</b><p><strong>Adapt.</strong> A cartridge changes the 2-stage Givens angles in that rotation step. No measured decode cost on Metal (27B); about 5% decode cost for one cartridge on CUDA (9B, measured on its first build).</p></div>
+          </div>
+        </div>
+        <div class="panel glass diagram" aria-label="Animated diagram of the pipeline">
+          <svg viewBox="0 0 420 330" role="img" aria-label="Weights are rotated, rounded to 4 bits, stored in one file and run on the GPU">
+            <defs>
+              <linearGradient id="gA" x1="0" x2="1"><stop offset="0" stop-color="#8E7BFF"/><stop offset="1" stop-color="#5FD8FF"/></linearGradient>
+            </defs>
+            <g font-size="12" fill="#C9DAE6">
+              <text x="20" y="22">full-precision weights</text>
+              <text x="250" y="22">rotated, then 4-bit</text>
+              <text x="20" y="228">one .ecqf file</text>
+              <text x="250" y="228">Metal / CUDA GPU</text>
+            </g>
+            <g id="gridA"></g>
+            <g id="gridB"></g>
+            <g transform="translate(210,88)">
+              <circle r="26" fill="none" stroke="url(#gA)" stroke-width="2" opacity=".8"/>
+              <g class="plate"><path d="M-18 0 L0 -18 L18 0 L0 18 Z" fill="none" stroke="#5FD8FF" stroke-width="1.6"/><path d="M-18 0 L18 0 M0 -18 L0 18" stroke="#8E7BFF" stroke-width="1.2"/></g>
+            </g>
+            <path class="flow" d="M150 88 H184" stroke="#5FD8FF" stroke-width="2" fill="none"/>
+            <path class="flow" d="M236 88 H252" stroke="#5FD8FF" stroke-width="2" fill="none"/>
+            <path class="flow" d="M320 150 V200 H110 V240" stroke="#8E7BFF" stroke-width="2" fill="none"/>
+            <rect x="20" y="240" width="160" height="70" rx="12" fill="rgba(95,216,255,.08)" stroke="rgba(95,216,255,.45)"/>
+            <g font-size="11" fill="#EAF4FA" font-family="ui-monospace, Menlo, monospace">
+              <text x="32" y="262">header · fingerprint</text>
+              <text x="32" y="280">tensors (128-B aligned)</text>
+              <text x="32" y="298">manifest · SHA-256 pins</text>
+            </g>
+            <path class="flow" d="M180 275 H248" stroke="#5FD8FF" stroke-width="2" fill="none"/>
+            <rect x="250" y="240" width="150" height="70" rx="12" fill="rgba(142,123,255,.10)" stroke="rgba(142,123,255,.5)"/>
+            <g id="gpu"></g>
+          </svg>
+          <div class="ticker" id="ticker" aria-live="off"></div>
+        </div>
+      </section>
+
+      <section class="panel solid" id="file" aria-labelledby="file-title">
+        <h2 id="file-title">Inside one .ecqf file</h2>
+        <p>Four parts. Point at one to see what it holds and what checks it.</p>
+        <figure class="fig">
+          <div class="file-scroll"><svg id="altFile" viewBox="0 0 640 210" role="img" aria-label="File layout: a 128-byte header, the tensor region, the manifest and padding, with the hashes that link them"></svg></div>
+          <div class="file-detail" id="altFileDetail" aria-live="polite"></div>
+          <figcaption>The Qwen3.8-27B file, laid out as in the format spec (<span class="mono">spec/FORMAT_SPEC.md</span>, sections 1 to 4). Not to scale: the tensor region is about 13 GiB, the header 128 bytes. The Qwen4 file uses a newer container with the same idea.</figcaption>
+        </figure>
+      </section>
+
+      <section class="panel solid" id="walk" aria-labelledby="walk-title">
+        <h2 id="walk-title">Watch it work</h2>
+        <p class="muted">Sixteen real numbers, computed live: one row of weights goes through the same steps as the model.</p>
+        <figure class="fig walk">
+          <svg id="walkSvg" viewBox="0 0 640 300" role="img" aria-label="Animated walkthrough: rotate, round to 4 bits, run, adapt"></svg>
+          <figcaption id="walkCap" aria-live="polite"></figcaption>
+          <div class="walk-ctl">
+            <button type="button" class="pill pill-glass glass" id="walkPlay" aria-pressed="true">Pause</button>
+            <span id="walkDots"></span>
+          </div>
+        </figure>
+      </section>
+
+      <section class="panel solid" id="trust" aria-labelledby="trust-title">
+        <h2 id="trust-title">Trust: the file proves what it is</h2>
+        <figure class="fig">
+          <div class="fig-title">What happens when the file is checked</div>
+          <div class="trust-modes" role="group" aria-label="Choose a case">
+            <button type="button" class="tmode on" data-case="ok">Intact file</button>
+            <button type="button" class="tmode" data-case="bit">One flipped bit in a weight</button>
+            <button type="button" class="tmode" data-case="tok">Changed tokenizer file</button>
+            <button type="button" class="tmode" data-case="cart">Cartridge made for another file</button>
+          </div>
+          <ol class="trust-flow" id="altTrust"></ol>
+          <figcaption>Illustration of the order of checks in <span class="mono">inspect_ecqf.py --deep</span> and at runner start. The outcomes are the ones the tests on this page report.</figcaption>
+        </figure>
+        <details class="more"><summary>Test results</summary>
+        <ul id="trustList"></ul>
+        <p class="note">A fingerprint over the file's layout alone is not enough, because a re-quantized file with the same shapes would keep the same fingerprint and accept cartridges made for another file. The fingerprint therefore includes a hash of every tensor's bytes. Readers that do not know the field ignore it; the format spec describes it (section 3.2).</p>
+        </details>
+      </section>
+
+      <section class="panel solid" id="uses" aria-labelledby="uses-title">
+        <h2 id="uses-title">What you can use it for</h2>
+        <p>Private, offline, no subscription. For daily use, llama.cpp IQ4_XS is better at the same size and far faster on long prompts. Use EctoQuant if you need a file whose weights, tokenizer and adapters are hash-bound, or if you want the measurements.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Use</th><th>Qwen3.5-9B file (4.67 GiB)</th><th>Qwen3.8-27B file (13.12 GiB)</th><th>Qwen4-35B-A3B file (30.4 GiB)</th></tr></thead>
+          <tbody>
+            <tr><td>Private chat &amp; local OpenAI/Ollama API (<span class="mono">ectoquant serve</span>)</td><td>yes: 16+ GB Mac (Metal) or Win11 RTX 50 series (CUDA)</td><td>yes: 24+ GB Mac (Metal)</td><td>yes: 48 GB Mac (MLX)</td></tr>
+            <tr><td>Coding help</td><td>yes (HumanEval 88.4%, GSM8K 89.5%; llama.cpp IQ4_XS scores 86.0% and 88.5%, level on the same items)</td><td>yes (HumanEval 93.9%, no baseline)</td><td>yes (not measured on tasks yet)</td></tr>
+            <tr><td>Questions about an image</td><td>text only</td><td>Python reference path only</td><td>yes, with the vision side file</td></tr>
+            <tr><td>Faster answers with speed mode (MTP head)</td><td>no MTP head</td><td>yes, 1.44x to 1.50x, identical output</td><td>yes, 1.21x (one prompt, not identical)</td></tr>
+            <tr><td>Checking that a model file is intact before use</td><td>yes, 1,038 per-tensor hashes</td><td>yes, 2,066 per-tensor hashes</td><td>yes, 1,757 per-tensor hashes</td></tr>
+            <tr><td>Experimental skill cartridges</td><td>identity checked (no skill trained yet)</td><td>yes (experimental, Mac trainer)</td><td>experimental (style works; repo failed)</td></tr>
+            <tr><td>Very long documents (above 8,000 tokens)</td><td>fast on RTX 5080 (1,053 tok/s at 30k)</td><td>works, but slow (169 s at 8k, 564 s at 16k)</td><td>dense attention warning above 8,192</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Not for: phones, Intel Macs, Windows PCs without an NVIDIA GPU (RTX 30/40 <span class="mono">sm_80/86/89</span> and native Linux are <strong>UNTESTED</strong>; Linux under WSL2 with an RTX 5080 is measured), or serving many users at once. Connect any OpenAI or Ollama chat app via <span class="mono">uv run ectoquant serve</span>.</p>
+      </section>
+      </details>
+
+      <details class="group" id="g-results">
+        <summary><span class="g-t">Results and benchmarks</span><span class="g-s">Qwen3.8-27B against MLX and llama.cpp, Qwen4-35B-A3B, and Qwen3.5-9B (Metal &amp; Win11/WSL2 CUDA vs GGUF).</span></summary>
+      <section class="panel solid" id="numbers" aria-labelledby="numbers-title">
+        <h2 id="numbers-title">Qwen3.8-27B in numbers</h2>
+        <div class="grid-facts" aria-label="Headline numbers" id="facts" style="margin-top:8px"></div>
+      </section>
+
+      <section class="panel solid" id="compare" aria-labelledby="compare-title">
+        <h2 id="compare-title">Fair comparison with the tools people already use</h2>
+        <p>Same Mac, same prompts, cooled and interleaved runs. Quality is perplexity on the full WikiText-2 test set: lower is better.</p>
+        <div class="table-wrap"><table id="cmpTable"></table></div>
+        <figure class="fig reveal" id="figScatter">
+          <div class="fig-title">File size against quality (lower-left is better)</div>
+          <svg id="scatter" viewBox="0 0 640 300" role="img" aria-label="Scatter of file size against perplexity"></svg>
+          <figcaption>EctoQuant matches MLX 4-bit's quality with a 7% smaller file. llama.cpp's IQ4_XS file is still slightly better at about the same size, and Q4_K_XL is better but 25% larger.</figcaption>
+        </figure>
+        <figure class="fig reveal">
+          <div class="fig-title">Decode speed, tokens per second (higher is better)</div>
+          <svg id="speedBars" viewBox="0 0 640 190" role="img" aria-label="Decode speed per runner"></svg>
+          <figcaption>Medians of cooled, interleaved runs. EctoQuant's range spans three sessions. MLX 4-bit is the fastest here; EctoQuant is faster than the larger Q4_K_XL file and close to IQ4_XS.</figcaption>
+        </figure>
+        <p class="note">Not the best on every axis: llama.cpp IQ4_XS is a little better on quality, MLX is faster in plain mode, and llama.cpp is <span id="sumLong">clearly</span> faster on long prompts. Speed mode makes EctoQuant <span id="sumMtp">about 1.5x</span> faster than its own plain mode; other runners' draft modes were not measured here. What it adds: a file that verifies itself, identical output run to run, and cartridges.</p>
+      </section>
+
+      <section class="panel solid" id="v2" aria-labelledby="v2-title">
+        <h2 id="v2-title">Quality: how close to the original</h2>
+        <p>Attention weights are rounded with GPTQ, which corrects each rounding error as it goes. MLP weights are rotated and rounded in blocks.</p>
+        <figure class="fig reveal">
+          <div class="fig-title">Perplexity on the full WikiText-2 test set (lower is better; the axis starts at 8.0 to make the differences visible)</div>
+          <svg id="pplBars" viewBox="0 0 640 230" role="img" aria-label="Perplexity per file"></svg>
+          <figcaption id="v2cap"></figcaption>
+        </figure>
+        <details class="more"><summary>How the recipe was chosen, and a 4-bit embedding that was not shipped</summary>
+        <p>Before the recipe was applied model-wide, each option was tested on the last ten layers only, against rounding the weights directly. Making the file smaller with 3-bit MLP weights always cost quality.</p>
+        <figure class="fig reveal">
+          <div class="fig-title">Change in perplexity when only layers 54 to 63 are re-quantized (below zero is better)</div>
+          <svg id="gateBars" viewBox="0 0 640 260" role="img" aria-label="Perplexity change per recipe"></svg>
+          <figcaption>64 WikiText-2 windows, paired against the shipped file, 95% bootstrap intervals shown as whiskers. Bytes are for these ten layers.</figcaption>
+        </figure>
+        <h3>Checked, not shipped: a 4-bit embedding table</h3>
+        <p id="embLine"></p>
+        <figure class="fig reveal">
+          <div class="fig-title">Change in accuracy with the 4-bit embedding, in percentage points (whiskers: 95% interval of the paired difference)</div>
+          <svg id="embBars" viewBox="0 0 640 170" role="img" aria-label="Accuracy change per task with a 4-bit embedding"></svg>
+          <figcaption id="embCap"></figcaption>
+        </figure>
+        </details>
+      </section>
+
+      <section class="panel solid" id="tasks" aria-labelledby="tasks-title">
+        <h2 id="tasks-title">Real tasks, not only benchmark text</h2>
+        <p>Four public test sets: hard multiple choice, five languages, maths word problems and Python with hidden tests. Greedy answers, reasoning mode off, scoring rules fixed before the first run.</p>
+        <figure class="fig reveal">
+          <div class="fig-title">Share of items answered correctly (whiskers: 95% interval)</div>
+          <svg id="taskBars" viewBox="0 0 640 170" role="img" aria-label="Accuracy on four task sets"></svg>
+          <figcaption id="taskCap"></figcaption>
+        </figure>
+        <details class="more"><summary>Table and results by language</summary>
+        <div class="table-wrap"><table id="taskTable"></table></div>
+        <figure class="fig reveal">
+          <div class="fig-title">Global-MMLU by language (150 questions each)</div>
+          <svg id="langBars" viewBox="0 0 640 190" role="img" aria-label="Accuracy by language"></svg>
+          <figcaption>The same model file, asked in each language. The intervals of single languages are wide (about 7 points each way), so the differences between them are not significant.</figcaption>
+        </figure>
+        <p class="note" id="taskNote"></p>
+        </details>
+      </section>
+
+      <section class="panel solid" id="long" aria-labelledby="long-title">
+        <h2 id="long-title">Long prompts: the weak spot</h2>
+        <p>A passkey hidden in 4,000, 8,000 and 16,000 tokens of filler text. <span id="longLine"></span></p>
+        <figure class="fig reveal">
+          <div class="fig-title">Reading speed while the prompt is processed, tokens per second (higher is better)</div>
+          <svg id="prefillChart" viewBox="0 0 640 290" role="img" aria-label="Prefill speed against prompt length"></svg>
+          <div class="legend" id="prefillLegend"></div>
+          <figcaption id="prefillCap"></figcaption>
+        </figure>
+        <details class="more"><summary>Table, and why it is slow</summary>
+        <div class="table-wrap"><table id="prefillTable"></table></div>
+        <p class="note">Why: the attention step in the runner reads the whole stored context again for every head and every prompt token and keeps nothing on the chip between them, so its cost grows with prompt length times context length. The fast path only speeds up the matrix products, which is why it barely helps at 16,000 tokens. A tiled attention kernel is the next piece of work.</p>
+        </details>
+      </section>
+
+      <section class="panel solid" id="speed" aria-labelledby="speed-title">
+        <h2 id="speed-title">Speed: a draft head that is already inside the model</h2>
+        <p>The model ships with a small layer that guesses the next token; common converters drop it. In speed mode (<span class="mono">--mtp</span>) the main model checks each guess in the pass it makes anyway. A right guess gives two tokens for one, and every token is still the main model's own choice, so the answer does not change.</p>
+        <div class="grid-facts" id="mtpFacts" style="margin-top:20px"></div>
+        <figure class="fig" id="raceFig">
+          <div class="fig-title">The same answer in plain mode and in speed mode</div>
+          <div class="race">
+            <div class="lane"><div class="lane-head"><span><b>Plain mode</b></span><span id="racePlainRate"></span></div><div class="lane-text" id="racePlain"></div><div class="lane-bar"><i id="racePlainBar"></i></div></div>
+            <div class="lane"><div class="lane-head"><span><b>Speed mode</b> (<span class="mono">--mtp</span>)</span><span id="raceMtpRate"></span></div><div class="lane-text" id="raceMtp"></div><div class="lane-bar"><i id="raceMtpBar"></i></div></div>
+          </div>
+          <figcaption id="raceCap"></figcaption>
+        </figure>
+        <details class="more"><summary>Speed on everyday prompts and on tasks, and how it compares</summary>
+        <figure class="fig reveal">
+          <div class="fig-title">Qwen3.8-27B, writing tokens per second, plain mode against speed mode (higher is better)</div>
+          <svg id="altMtp" viewBox="0 0 640 200" role="img" aria-label="Plain and speed mode decode speed on everyday prompts and on prompts with a cartridge"></svg>
+          <div class="legend" id="altMtpLegend"></div>
+          <figcaption id="altMtpCap"></figcaption>
+        </figure>
+        <p style="margin-top:18px" id="mtpTasks"></p>
+        <p style="margin-top:12px">This is a speed-up over EctoQuant's own plain mode. It is not a claim to be the fastest runner: llama.cpp added draft decoding with the same kind of head in May 2026 and MTPLX does it on MLX, and both report larger speed-ups than ours on their own setups. Neither was measured on this Mac. <span id="plainRef"></span> Plain mode stays the default. A Python test that let the head see one position ahead gave 77.7%, which is too high; the numbers above come from real decoding in the native runner.</p>
+        </details>
+      </section>
+
+      <section class="panel solid" id="qwen4" aria-labelledby="qwen4-title">
+        <h2 id="qwen4-title">Second model: Qwen4-35B-A3B, with images and speed mode</h2>
+        <p>A mixture-of-experts model that also reads images: 106 GiB at full precision, one 30 GiB file here, rounded with a clip search instead of the rotation, and run on a 48 GB Mac through an MLX runner.</p>
+        <div class="grid-facts" id="q4Facts" style="margin-top:20px"></div>
+        <h3>Quality against the original and against the community 4-bit build</h3>
+        <p id="q4QualLine"></p>
+        <div class="table-wrap"><table id="q4Table"></table></div>
+        <figure class="fig">
+          <div class="fig-title">Perplexity increase over the original BF16 model (lower is better)</div>
+          <svg id="q4Bars" viewBox="0 0 640 150" role="img" aria-label="Perplexity increase per file"></svg>
+          <figcaption id="q4Cap"></figcaption>
+        </figure>
+        <details class="more"><summary>More on Qwen4: quality detail, speed, images, speed mode</summary>
+        <figure class="fig reveal">
+          <div class="fig-title">Two more ways to measure the distance from the original, same 32 windows</div>
+          <div class="mini2" id="altQ4Mini"></div>
+          <div class="legend" id="altQ4MiniLegend"></div>
+          <figcaption>Each panel has its own scale. KL per token: lower is better, the original scores 0. Agreement on the next token: higher is better, the original scores 100%.</figcaption>
+        </figure>
+        <h3>Where the community build loses its quality</h3>
+        <p>The model carries its state in 4 parallel streams, mixed by small "hyper-connection" weights in every layer. The community build rounds those to 4 bits like everything else. Putting only those weights back to full precision recovers almost all of the loss, which is why EctoQuant keeps them at full precision: they are tiny.</p>
+        <div class="table-wrap"><table id="q4Ablation"></table></div>
+        <h3>Speed</h3>
+        <figure class="fig reveal">
+          <div class="fig-title">Writing speed by prompt length, tokens per second (higher is better)</div>
+          <svg id="altQ4Speed" viewBox="0 0 640 230" role="img" aria-label="Decode speed of EctoQuant and the community build at four prompt lengths"></svg>
+          <div class="legend" id="altQ4SpeedLegend"></div>
+        </figure>
+        <div class="table-wrap"><table id="q4Speed"></table></div>
+        <p class="note" id="q4SpeedNote"></p>
+        <h3>Images</h3>
+        <p id="q4VisLine"></p>
+        <div class="table-wrap"><table id="q4Vision"></table></div>
+        <h3>Speed mode</h3>
+        <p id="q4MtpLine"></p>
+        <figure class="fig reveal">
+          <div class="fig-title">Speed mode on Qwen4-35B-A3B, writing tokens per second</div>
+          <svg id="altQ4Mtp" viewBox="0 0 640 110" role="img" aria-label="Plain mode against speed mode with one guess per step"></svg>
+        </figure>
+        <div class="table-wrap"><table id="q4Mtp"></table></div>
+        <p class="note">Not measured yet for this model: real tasks (MMLU-Pro, GSM8K, HumanEval), prompts longer than 8,000 tokens (the runner uses full attention, which matches the model's own sparse attention up to that length), and llama.cpp (the installed version cannot read Qwen4's tokenizer yet). The quality numbers above come from 32 windows of WikiText-2, 16,352 predicted tokens.</p>
+        </details>
+      </section>
+
+      <section class="panel solid" id="qwen35" aria-labelledby="qwen35-title">
+        <h2 id="qwen35-title">Third model: Qwen3.5-9B on Mac (Metal) and Windows / WSL2 (CUDA)</h2>
+        <p>Same hybrid architecture as Qwen3.8-27B in one 4.67 GiB file (4.46 bits per weight, fingerprint <span class="mono">48082950...</span>, 1,038 per-tensor SHA-256 hashes, 10,562 checks in <span class="mono">inspect_ecqf.py --deep</span>). Requantizing the 104 attention and DeltaNet linears with rotated GPTQ cut the perplexity gap to BF16 from +10.5% to +3.9% at identical size and kernels.</p>
+        <div class="grid-facts" aria-label="Qwen3.5-9B headline numbers" style="margin-top:20px">
+          <div class="fact solid"><strong>4.67 GiB</strong><span>one checkable file for 16+ GB Apple Silicon Macs (Metal) and 8+ GB NVIDIA RTX 50 GPUs (CUDA)</span></div>
+          <div class="fact solid"><strong>10.108</strong><span>full WikiText-2 test PPL (+3.9% vs BF16 9.725; down from 10.750 on the first build; IQ4_XS is 9.825)</span></div>
+          <div class="fact solid"><strong>88.4% / 89.5%</strong><span>HumanEval (164) and GSM8K (200) greedy scores; level with llama.cpp IQ4_XS (86.0% / 88.5%, McNemar p 0.48 / 0.79)</span></div>
+          <div class="fact solid"><strong>112 to 125 tok/s</strong><span>RTX 5080 CUDA decode (1,271 to 1,434 tok/s prefill, 6.0 GiB VRAM at 32k ctx); ~38 tok/s Metal on M4 Pro</span></div>
+        </div>
+        <h3>Full WikiText-2 test split and real tasks vs llama.cpp GGUF (M4 Pro, 289,618 predictions)</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>file</th><th class="num">size GiB</th><th class="num">WikiText-2 PPL</th><th class="num">vs BF16</th><th class="num">HumanEval (164)</th><th class="num">GSM8K (200)</th></tr></thead>
+          <tbody>
+            <tr><td>BF16 (GGUF)</td><td class="num">16.69</td><td class="num">9.725</td><td class="num">baseline</td><td class="num">not run</td><td class="num">not run</td></tr>
+            <tr><td>llama.cpp IQ4_XS</td><td class="num">4.81</td><td class="num">9.825</td><td class="num">+1.0%</td><td class="num">86.0% [80.5, 90.9]</td><td class="num">88.5% [83.5, 92.5]</td></tr>
+            <tr><td>llama.cpp Q4_K_M</td><td class="num">5.29</td><td class="num">9.871</td><td class="num">+1.5%</td><td class="num">not run</td><td class="num">not run</td></tr>
+            <tr class="best"><td>EctoQuant 9B (attention GPTQ, <span class="mono">48082950</span>)</td><td class="num">4.67</td><td class="num">10.108</td><td class="num">+3.9%</td><td class="num">88.4% [83.5, 92.7]</td><td class="num">89.5% [85.0, 93.5]</td></tr>
+            <tr><td>EctoQuant 9B (first build, <span class="mono">f566de22</span>)</td><td class="num">4.67</td><td class="num">10.750</td><td class="num">+10.5%</td><td class="num">83.5% [77.4, 89.0]</td><td class="num">83.0% [78.0, 88.0]</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note"><strong>Cross-platform parity:</strong> on Mac Metal, the native runner agrees with the MLX reference to 8e-7 per window (37.5 / 36.7 tok/s median decode in task runs; 266 tok/s prefill, 7.3 GiB resident at 32k ctx). On an RTX 5080 under both Windows 11 (CUDA 13.0) and WSL2 Ubuntu 22.04 (CUDA 12.8), every logit dump is bit-for-bit identical by SHA-256 across OSes, <span class="mono">identity.ecpl</span> is bit-identical to base (<span class="mono">--swap-test</span>), and greedy tokens match Hugging Face <span class="mono">transformers</span> 32/32 up to 6,000 tokens (worst top-10 diff 2.44e-4 with <span class="mono">--kv-f32</span>, up to 1.06e-2 with default fp16 KV). Calibration included WikiText-2 train; on full WikiText-2 perplexity, llama.cpp IQ4_XS remains about 2.9% lower for 3% more bytes.</p>
+      </section>
+      </details>
+
+      <details class="group" id="g-cart">
+        <summary><span class="g-t">Cartridges in depth</span><span class="g-s">The rotation a cartridge changes, the Toyl language test against LoRA, and the music model.</span></summary>
+      <section class="panel solid" id="cartridges" aria-labelledby="cart-title">
+        <h2 id="cart-title">Cartridges: teach a skill, keep the rest</h2>
+        <p>A cartridge holds nothing but angles: small changes to the turn the runner already makes before each weight read. A turn never stretches a vector, so it cannot blow up the signal, and for the same reason it cannot express every change a larger adapter can. <a class="alt-link" href="cartridges.html">LoRA and cartridges side by side</a></p>
+        <figure class="fig" id="bflyFig">
+          <div class="fig-title">How a cartridge changes the rotation (illustration with 8 values; real layers have thousands)</div>
+          <svg id="bfly" viewBox="0 0 640 262" role="img" aria-label="Eight values pass through two stages of pairwise rotations; loading a cartridge changes the angles and the output, but not the length of the vector"></svg>
+          <div class="bfly-state"><span class="chip on" id="chipBase">base angles</span><span class="chip cart" id="chipCart">base + cartridge</span><span id="bflyNorm"></span></div>
+          <figcaption>Illustration, computed live in your browser with the same formula as the format (section 6 of the spec): a' = cos(t) a - sin(t) b, b' = sin(t) a + cos(t) b. The values and angles are made up. Bright crossing lines mean a pair is mixed strongly. The length of the vector stays the same whatever the angles are.</figcaption>
+        </figure>
+        <h3>Test 1: a language the model cannot know</h3>
+        <p>An invented programming language, <strong>Toyl</strong>, of which the base model gets 0 right. A cartridge against LoRA adapters of about the same size: how much each learns, and how much ordinary skill each forgets.</p>
+        <figure class="fig reveal">
+          <div class="fig-title">Learning against forgetting, every run (up and to the left is better)</div>
+          <svg id="cartScatter" viewBox="0 0 640 330" role="img" aria-label="Exact translations against Python forgetting"></svg>
+          <div class="legend" id="cartLegend"></div>
+          <figcaption id="cartCap"></figcaption>
+        </figure>
+        <p class="note"><strong>Bottom line.</strong> Without a forgetting guard the cartridge forgets far less than LoRA. With the same guard, LoRA learned more and forgot less. Pasting the manual into the prompt beat every adapter (40 of 40 against 26 of 40), with a prompt 14 times longer and 2 to 4 times more time per answer.</p>
+        <details class="more"><summary>All runs, and training your own</summary>
+        <div class="table-wrap"><table id="cartTable"></table></div>
+        <p style="margin-top:16px">You can train your own cartridge from a file of example prompts and answers with <span class="mono">trainer/train_cartridge.py</span>. <span id="trainerLine"></span></p>
+        <p style="margin-top:16px">On an image model, the plate is tested with CC0 still-life paintings: <a class="alt-link" href="cartridges.html#see">see the side-by-side proof on the Cartridges tab</a>.</p>
+        </details>
+      </section>
+
+      <section class="panel solid" id="audio" aria-labelledby="audio-title">
+        <h2 id="audio-title">Audio: the same cartridge on a music model</h2>
+        <p>The same plate on ACE-Step 1.5, trained on CC0 Chopin piano recordings, with a file 55 times smaller than a rank-64 LoRA. Trained for the same 1,600 steps it came within 2% of the LoRA's held-out loss but sounded dull. The plate you hear is v2, a gentler run stopped at 400 steps: its loss is 6% above the LoRA's, and, by ear, it keeps the slow nocturne mood.</p>
+        <p><a class="alt-link" href="cartridges.html#hear">Hear the base model, the LoRA and the plate side by side on the Cartridges tab</a></p>
+      </section>
+      </details>
+
+      <details class="group" id="g-limits">
+        <summary><span class="g-t">Limits, what is new, what failed</span><span class="g-s">What holds up and what does not, prior work piece by piece, the runs that failed, and the test machines.</span></summary>
+      <section class="panel solid" id="limits" aria-labelledby="limits-title">
+        <h2 id="limits-title">What holds up, what does not, what is open</h2>
+        <div class="verdicts">
+          <div class="verdict pos"><em><svg class="vicon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 10.5l2.6 2.6L14 7.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Holds up <span class="vcount"></span></em><p>One 13.12 GiB file runs Qwen3.8-27B on a 24 GB Mac; one 4.67 GiB file runs Qwen3.5-9B on both a 16 GB Mac (Metal) and an RTX 5080 under Windows 11 or WSL2 Linux (CUDA).</p><p>Output is identical run to run and matches independent reference implementations.</p><p>Qwen3.8-27B matches MLX 4-bit's quality with a 7% smaller file; keeping Qwen4's tiny hyper-connection mixers at BF16 cuts community 4-bit PPL from 9.974 to 8.231.</p><p>Tampered files and mismatched cartridges are refused (all three models now have per-tensor SHA-256 hashes).</p><p>Qwen3.8-27B speed mode decodes 1.44x to 1.50x faster than plain mode with bitwise-identical output.</p><p id="holdTasks"></p><p>A passkey is found in prompts of up to 16,000 tokens, 15 of 15 times (63 s at 4k, 169 s at 8k, 564 s at 16k to first token).</p><p id="holdQ4"></p><p>On a music model, a 1.52 MiB rotation-only plate trained for 1,600 steps comes within 2% of an 84 MiB rank-64 LoRA's held-out loss (though v1 sounded smeared and shipped v2 stops at 400 steps).</p></div>
+          <div class="verdict neg"><em><svg class="vicon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 7l6 6M13 7l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Does not hold <span class="vcount"></span></em><p>"Best in class" on quality: llama.cpp IQ4_XS is still a little better at the same size.</p><p>Long prompts on Mac as fast as llama.cpp: they are <span id="negLong">much</span> slower (64 / 48 / 29 tok/s at 4k / 8k / 16k).</p><p>"Fastest" in speed mode: not shown. Other runners have draft modes too.</p><p>Cartridges beat LoRA or a long prompt on accuracy: they do not, and repo-knowledge cartridges failed on Qwen4.</p><p>Cartridges as a new kind of adapter: rotation adapters are published work (OFTv2, QOFT, RoAd, GOFT, BOFT).</p><p>Smaller files without loss: 3-bit costs quality and healing does not recover it.</p><p>Qwen4 speed mode with 2 or 3 guesses per step: slower than 1, because a wrong guess costs a second pass.</p><p>"Zero cost everywhere": free on Metal 27B, about -5% decode speed per cartridge on CUDA 9B, and +39% on ACE-Step.</p></div>
+          <div class="verdict und"><em><svg class="vicon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.6 7.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.1" fill="currentColor"/></svg>Open <span class="vcount"></span></em><p>Speed of the other runners with their own draft modes on this Mac.</p><p>A tiled attention kernel for faster long prompts on Metal.</p><p>NVIDIA RTX 30/40 (<span class="mono">sm_80/86/89</span>) builds (compile, UNTESTED on real hardware) and native Linux (WSL2 Linux with an RTX 5080 is measured).</p><p>Automated health-gated <span class="mono">ectoquant train</span> (planned for v0.2, after 9B 3-seed calibration).</p><p>Qwen4-35B-A3B on real tasks, on long prompts and against llama.cpp.</p><p>Native vision in the Metal runner, and Qwen4's image encoder on GPU.</p><p>Language-model results measured on two machines only (M4 Pro 48 GB and an RTX 5080 PC, under Win11 and WSL2; see <a class="alt-link" href="#tested">Tested on</a>).</p><p>Audio: a blind listening test, forgetting outside the piano style, a same-size LoRA.</p></div>
+        </div>
+      </section>
+
+      <section class="panel solid" id="new" aria-labelledby="new-title">
+        <h2 id="new-title">What is new here, and what is not</h2>
+        <p>Almost every technique here was published by others first. Checked against published work as of December 2026.</p>
+        <figure class="fig">
+          <div class="fig-title">Seven pieces, by status</div>
+          <div class="tally" id="altTally"></div>
+        </figure>
+        <details class="more"><summary>Piece by piece, with sources</summary>
+        <div class="table-wrap links"><table>
+          <thead><tr><th>Piece</th><th>Published first by others</th><th>What this project adds</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Rotate the weights, then round them (with GPTQ)</td><td><a href="https://arxiv.org/abs/2307.13304" target="_blank" rel="noopener">QuIP</a>, <a href="https://arxiv.org/abs/2402.04396" target="_blank" rel="noopener">QuIP#</a>, <a href="https://arxiv.org/abs/2210.17323" target="_blank" rel="noopener">GPTQ</a>, <a href="https://arxiv.org/abs/2404.00456" target="_blank" rel="noopener">QuaRot</a>, <a href="https://arxiv.org/abs/2405.16406" target="_blank" rel="noopener">SpinQuant</a>, QTIP and EXL3, <a href="https://arxiv.org/abs/2509.09679" target="_blank" rel="noopener">ButterflyQuant</a>, <a href="https://arxiv.org/abs/2511.10645" target="_blank" rel="noopener">ParoQuant</a></td><td>Nothing in the method. Native Metal and CUDA runners and a verifiable file format around it.</td><td><span class="tag known">known</span></td></tr>
+            <tr><td>Adapters made only of rotations</td><td>OFT, <a href="https://arxiv.org/abs/2311.06243" target="_blank" rel="noopener">BOFT</a>, <a href="https://proceedings.mlr.press/v235/ma24a.html" target="_blank" rel="noopener">GOFT</a>, <a href="https://arxiv.org/abs/2409.00119" target="_blank" rel="noopener">RoAd</a>; on quantized models <a href="https://aclanthology.org/2025.emnlp-main.1627/" target="_blank" rel="noopener">OFTv2 and QOFT</a>; on image models OFT and BOFT, with loaders in ComfyUI</td><td>A 2-stage Givens plate (4-dimensional blocks; closer to RoAd/GOFT than full log2(n) BOFT) that behaves as published: finite loss, small, weaker than a same-size LoRA when both use a forgetting guard.</td><td><span class="tag known">known</span></td></tr>
+            <tr><td>The adapter is a change to the angles of a rotation step the quantized file already runs</td><td>Nearest: ParoQuant and ButterflyQuant (such angles, learned once for rounding, not per task) and QOFT (a separate rotation in front of quantized weights)</td><td>No measured decode cost on Metal (27B); about -5% decode cost on CUDA (9B), swappable and fingerprint-bound. No earlier description of reusing the quantizer's slot this way was found; it combines published ideas.</td><td><span class="tag open">not found elsewhere</span></td></tr>
+            <tr><td>An adapter tied to one model</td><td>Apple's on-device adapters are tied to one system model version</td><td>The tie is a hash of the weight bytes inside the file. The runner refuses a mismatch.</td><td><span class="tag ours">engineering</span></td></tr>
+            <tr><td>A draft head that guesses the next token</td><td>DeepSeek-V3; <a href="https://github.com/ggml-org/llama.cpp/pull/22673" target="_blank" rel="noopener">llama.cpp</a> and <a href="https://github.com/youssofal/MTPLX" target="_blank" rel="noopener">MTPLX</a> ship it and report larger speed-ups</td><td>Output is bitwise identical to plain mode by construction, and checked on every prompt.</td><td><span class="tag ours">engineering</span></td></tr>
+            <tr><td>A file that proves it is intact</td><td>GGUF and safetensors single files; <a href="https://blog.sigstore.dev/model-transparency-v1.0" target="_blank" rel="noopener">OpenSSF model signing</a> proves who published a model</td><td>A hash for every tensor and pinned tokenizer files, checked by the runner. It complements signing; there is no publisher signature yet.</td><td><span class="tag ours">engineering</span></td></tr>
+            <tr><td>How it was measured</td><td>Practice varies widely in published local-model comparisons</td><td>Cooled, interleaved sessions; paired intervals; pass rules fixed before scoring; failed experiments reported.</td><td><span class="tag ours">engineering</span></td></tr>
+          </tbody>
+        </table></div>
+        </details>
+        <p class="note">Short version: one detail of the cartridge design was not found in earlier work. Everything else is known, and the value here is in the careful build and the measurements, including the ones that went against us.</p>
+      </section>
+
+      <section class="panel solid" id="negative" aria-labelledby="neg-title">
+        <h2 id="neg-title">What did not work</h2>
+        <ul>
+          <li><strong>3-bit weights, healed by training the rotation:</strong> general text got worse at both learning rates tried.</li>
+          <li><strong>Lossless packing on top:</strong> at most 8% smaller, only worth it inside the GPU kernel, and not new.</li>
+          <li><strong>Images on Qwen3.8-27B:</strong> only in the Python reference path, and some of the small tests can be guessed without the image.</li>
+        </ul>
+        <details class="more"><summary>Charts and tables</summary>
+        <h3>Healing 3-bit weights with the rotation</h3>
+        <p>Idea: store the MLP weights in 3 bits instead of 4 (17% fewer bytes in the layers tested), then train the existing rotation angles to win the quality back. It made general text worse at both learning rates tried.</p>
+        <figure class="fig reveal">
+          <div class="fig-title">WikiText-2 perplexity after healing (lower is better; the axis starts at 9.0)</div>
+          <svg id="altHeal" viewBox="0 0 640 140" role="img" aria-label="Perplexity of the 3-bit file before and after healing at two learning rates"></svg>
+        </figure>
+        <div class="table-wrap"><table id="healTable"></table></div>
+        <h3>Lossless compression</h3>
+        <p id="losslessLine"></p>
+        <figure class="fig reveal">
+          <div class="fig-title">How much a perfect lossless coder could save, GiB</div>
+          <svg id="altLossless" viewBox="0 0 640 110" role="img" aria-label="Stored file size against the entropy floor"></svg>
+        </figure>
+        <h3>Vision</h3>
+        <p>The model can also read images. The original image encoder works with EctoQuant's text model in the Python reference path, not yet in the native runner. On five small synthetic tests:</p>
+        <div class="vis-tiles" id="altVision"></div>
+        <div class="table-wrap"><table id="visionTable"></table></div>
+        </details>
+      </section>
+
+      <section class="panel solid" id="research-log" aria-labelledby="rlog-title">
+        <h2 id="rlog-title">Research and fine-tuning log (v0.1.0)</h2>
+        <p><strong>Where this came from (SCT).</strong> SCT trained weights in low-rank spectral form. The memory arithmetic held; quality on pretrained models did not (perplexity 49,665 at rank 1,024 on a 27B model, and 90% of the weight energy needs rank about 3,460 of 5,120). EctoQuant keeps full rank and rotates instead. Every failed measurement is recorded in <a href="https://github.com/EctoSpace/EctoQuant/blob/main/docs/ORIGINS.md" target="_blank" rel="noopener"><span class="mono">docs/ORIGINS.md</span></a>.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Milestone</th><th>Attempt</th><th>Measured outcome</th></tr></thead>
+          <tbody>
+            <tr><td>HS-OS v1 -&gt; v3</td><td>Dropped low-rank truncation; kept full rank with random signs + Hadamard + rotated GPTQ 4-bit; rejected cross-layer shared dictionary (<span class="mono">G=1</span>).</td><td>Perplexity dropped from 49,665 to 8.641 on Qwen3.8-27B (v2, full WikiText-2 test split) at 13.12 GiB.</td></tr>
+            <tr><td>Qwen4 hyper-connection ablation</td><td>Restored only the 242 tiny 4-stream hyper-connection modules of the default community 4-bit build to BF16.</td><td>Perplexity fell from 9.974 to 8.231 on 32 WikiText-2 windows; EctoQuant's build lands at 8.166 (-18.1% vs community).</td></tr>
+            <tr><td>Cartridge failure analysis</td><td>Audited 15 Qwen4 cartridges and 27B Toyl runs: tested style vs repo knowledge, L2 penalties, and stacking.</td><td>Style cartridges worked (0/10 to 8/10); repo-knowledge cartridges failed (1/10 to 4/10 with heavy drift); L2 through Adam collapsed int8 scale to ~3 levels on the worst plate; stacking dropped style 7/10 to 4/10. Automated health-gated <span class="mono">ectoquant train</span> is deferred to v0.2.</td></tr>
+            <tr><td>v0.1.0 pre-release audit</td><td>Independent audit caught layout-only 9B hashes, open server CORS/path inputs, and four README contradictions.</td><td>Re-wrapped Qwen3.5-9B with 1,038 per-tensor SHA-256 hashes, locked down <span class="mono">ectoquant serve</span> (no CORS by default, bare names only, Host/Origin checks), published official fingerprints, and shipped <span class="mono">CHANGELOG.md</span>.</td></tr>
+            <tr><td>Qwen3.5-9B attention GPTQ &amp; CUDA parity</td><td>Requantized the 104 attention and DeltaNet linears of the 9B from BF16 with rotated GPTQ (fingerprint <span class="mono">48082950</span>), then verified across Mac Metal, Win11 CUDA 13.0, and WSL2 CUDA 12.8.</td><td>WikiText-2 PPL dropped 10.750 to 10.108 (+3.9% vs BF16); HumanEval rose 83.5% to 88.4% and GSM8K 83.0% to 89.5% (level with IQ4_XS); Win11 and WSL2 CUDA logits are bit-identical and match <span class="mono">transformers</span> 32/32 greedy tokens (2.44e-4 with <span class="mono">--kv-f32</span>).</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Full release notes and two-level versioning policy (SemVer <span class="mono">v0.1.0</span> for CLI/runners; frozen binary contracts for <span class="mono">.ecqf</span> v1/v3 and <span class="mono">.ecpl</span> v1): <a href="https://github.com/EctoSpace/EctoQuant/blob/main/CHANGELOG.md" target="_blank" rel="noopener"><span class="mono">CHANGELOG.md</span></a>.</p>
+      </section>
+
+      <section class="panel solid" id="tested" aria-labelledby="tested-title">
+        <h2 id="tested-title">Tested on</h2>
+        <p>Every result here comes from one of these two machines. macOS runs all three language models (Metal / MLX); Windows 11 + NVIDIA RTX 5080 (<span class="mono">sm_120</span>) runs Qwen3.5-9B (CUDA) and the audio/image demos; the same PC under WSL2 (Ubuntu 22.04) runs Qwen3.5-9B (CUDA) and the image demo. RTX 30/40 (<span class="mono">sm_80/86/89</span>) and native Linux are <strong>UNTESTED</strong>.</p>
+        <div class="machines">
+          <div class="machine">
+            <svg class="machine-icon" viewBox="0 0 96 64" aria-hidden="true"><rect x="16" y="6" width="64" height="42" rx="4" fill="none" stroke="#5FD8FF" stroke-width="2.2"/><rect x="22" y="12" width="52" height="30" rx="2" fill="rgba(95,216,255,.12)"/><path d="M6 52 H90 L84 58 H12 Z" fill="none" stroke="#5FD8FF" stroke-width="2.2" stroke-linejoin="round"/><path d="M28 22 H52 M28 28 H62 M28 34 H46" stroke="#8E7BFF" stroke-width="2" stroke-linecap="round"/></svg>
+            <div>
+              <div class="machine-name">MacBook Pro, Apple M4 Pro</div>
+              <div class="machine-spec">20-core GPU · 48 GB unified memory · macOS</div>
+              <ul class="machine-ran">
+                <li>Qwen3.5-9B, Qwen3.8-27B and Qwen4-35B-A3B</li>
+                <li>Language cartridges and <span class="mono">ectoquant serve</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="machine">
+            <svg class="machine-icon" viewBox="0 0 96 64" aria-hidden="true"><rect x="6" y="6" width="56" height="38" rx="3" fill="none" stroke="#FFB86B" stroke-width="2.2"/><rect x="11" y="11" width="46" height="28" rx="2" fill="rgba(255,184,107,.10)"/><path d="M28 44 V52 M40 44 V52 M20 56 H48" stroke="#FFB86B" stroke-width="2.2" stroke-linecap="round"/><rect x="68" y="6" width="22" height="52" rx="3" fill="none" stroke="#FFB86B" stroke-width="2.2"/><path d="M73 14 H85 M73 20 H85" stroke="#8E7BFF" stroke-width="2" stroke-linecap="round"/><circle cx="79" cy="48" r="3" fill="#6BF2B2"/></svg>
+            <div>
+              <div class="machine-name">Windows 11 desktop</div>
+              <div class="machine-spec">Intel Core i9-10850K · 64 GB RAM · NVIDIA RTX 5080, 16 GB</div>
+              <ul class="machine-ran">
+                <li>Qwen3.5-9B CUDA runner (<span class="mono">sm_120</span>) &amp; <span class="mono">ectoquant serve</span></li>
+                <li>The piano and still-life plate demos, trained on CC0 recordings and paintings</li>
+                <li>HS-OS, the earlier unreleased converter</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <p class="note" id="testedNote">Other Macs and GPUs: minimum RAM/VRAM figures follow from measured peak memory, not from runs on every machine.</p>
+      </section>
+      </details>
+      </div>
+
+      <section class="panel solid" id="try" aria-labelledby="try-title">
+        <h2 id="try-title">Try it at home</h2>
+        <div class="needs" aria-label="What you need">
+          <span class="need"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" stroke="currentColor" stroke-width="1.8"/></svg>16+ GB Apple Silicon Mac (Metal) or Win11 / WSL2 RTX 50 (CUDA)</span>
+          <span class="need"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 10v4M11 10v4M15 10v4" stroke="currentColor" stroke-width="1.8"/></svg>8+ GB VRAM (9B CUDA) or 16 / 24 / 48 GB Mac RAM</span>
+          <span class="need"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>5 GB free disk (9B) or 14 GB (27B)</span>
+          <span class="need"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 10l3 2-3 2M12 15h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Xcode CLT (Mac) or CUDA 13.0 / 12.8+ (Win11 / WSL2)</span>
+          <span class="need"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z M4 7.5l8 4.5 8-4.5 M12 12v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>uv for Python</span>
+        </div>
+        <ol class="try-steps" aria-label="Four steps">
+          <li><b>1</b><span><strong>Get</strong> the repo from <a href="https://github.com/EctoSpace/EctoQuant" target="_blank" rel="noopener">GitHub</a> and a model from <a href="https://huggingface.co/EctoSpace" target="_blank" rel="noopener">Hugging Face</a> (start with Qwen3.5-9B on Mac or Windows/WSL2).</span></li>
+          <li><b>2</b><span><strong>Build</strong> the native runner: <span class="mono">make -C native</span> (Mac Metal), <span class="mono">native\cuda\build.bat</span> (Win11), or <span class="mono">bash native/cuda/build.sh</span> (WSL2).</span></li>
+          <li><b>3</b><span><strong>Check</strong> your machine with <span class="mono">ectoquant doctor</span> and verify every tensor hash and fingerprint on first start (or with <span class="mono">inspect_ecqf.py --deep</span>).</span></li>
+          <li><b>4</b><span><strong>Run</strong> offline with <span class="mono">ectoquant chat</span> or connect local apps via <span class="mono">ectoquant serve</span>.</span></li>
+        </ol>
+        <pre class="cmd"><button class="copy" type="button">Copy</button><span class="c"># Qwen3.5-9B (4.67 GiB): Mac (16+ GB, Metal) or Windows 11 / WSL2 (RTX 50 series, CUDA)</span>
+git clone https://github.com/EctoSpace/EctoQuant.git &amp;&amp; cd EctoQuant
+make -C native                                                   <span class="c"># Mac Metal (Win11: native\cuda\build.bat | WSL2: bash native/cuda/build.sh)</span>
+uvx --from huggingface_hub hf download EctoSpace/Qwen3.5-9B-EctoQuant --local-dir models/qwen3.5-9b
+uv run ectoquant doctor
+uv run ectoquant chat --model models/qwen3.5-9b                  <span class="c"># checks every tensor hash once, prints fingerprint 48082950...</span>
+uv run ectoquant serve --model models/qwen3.5-9b                 <span class="c"># loopback-only OpenAI &amp; Ollama API (no CORS by default)</span></pre>
+        <p style="margin-top:16px">Qwen3.8-27B (24+ GB Mac, 13.12 GiB) with bitwise-identical speed mode (<span class="mono">--mtp</span>):</p>
+        <pre class="cmd"><button class="copy" type="button">Copy</button>uvx --from huggingface_hub hf download EctoSpace/Qwen3.8-27B-EctoQuant --local-dir models
+make -C native
+uv run python -B python/inspect_ecqf.py models/qwen3.8-27b-v2.ecqf --deep
+uv run ectoquant chat --model models/qwen3.8-27b-v2.ecqf
+native/build/ectoquant run --model models/qwen3.8-27b-v2.ecqf --mtp models/qwen3.8-27b-v2.mtp.ecqf --tokenizer-dir sidecars/qwen3.8-27b --prompt "Write a Python function is_prime(n)." --max-tokens 256</pre>
+        <p style="margin-top:16px">Qwen4-35B-A3B (48 GB Mac; <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener">uv</a> installs the Python packages):</p>
+        <pre class="cmd"><button class="copy" type="button">Copy</button><span class="c"># what this computer can run</span>
+uv run ectoquant doctor
+
+<span class="c"># find the model or offer to download it (about 32 GiB), check every tensor hash once, then chat</span>
+uv run ectoquant start
+
+<span class="c"># or serve it to chat apps and editors: OpenAI API at http://127.0.0.1:11434/v1, Ollama API at http://127.0.0.1:11434</span>
+uv run ectoquant serve
+
+<span class="c"># ask about an image</span>
+uv run --extra vision python -B experiments/qwen4/mlx_qwen4.py image --image photo.png --question "What is in this picture?"</pre>
+        <p style="margin-top:16px">Full step-by-step guide, including how to measure the quality yourself and how to train a cartridge: <a href="https://github.com/EctoSpace/EctoQuant/blob/main/docs/TRY_IT.md" target="_blank" rel="noopener"><span class="mono">docs/TRY_IT.md</span></a> in the repository.</p>
+      </section>
+    </main>
+
+    <footer class="wrap foot">
+      <img class="logo-round" src="assets/ecto-ball.webp" alt="" width="26" height="26">
+      <span>EctoSpace, Dublin. © 2026 Björn Roman Kohlberger</span>
+      <a href="https://ectospace.com/">Home</a>
+      <a href="https://ectospace.com/about.html">About Me</a>
+      <p class="foot-note">Support the work on <a href="https://buymeacoffee.com/bjorok" target="_blank" rel="noopener">Buy Me a Coffee</a>. Open to remote roles in AI inference and systems engineering.</p>
+    </footer>
+  </div>
+  <script src="data.js"></script>
+  <script src="figures.js"></script>
+  <script src="page.js"></script>
+</body>
+</html>

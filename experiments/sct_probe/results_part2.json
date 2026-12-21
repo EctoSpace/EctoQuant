@@ -1,0 +1,116 @@
+{
+ "rows": {
+  "off": {
+   "cartridge": "identity.ecpl (all-zero angles, same as no cartridge)",
+   "kib": null,
+   "skill_test": "0/10",
+   "ppl": 8.015370908212024,
+   "ppl_fast": 8.015732717649321,
+   "speed": {
+    "exact": {
+     "decode_tok_per_s": [
+      13.6671,
+      13.6372,
+      13.2662
+     ],
+     "median": 13.6372,
+     "new_tokens": [
+      99
+     ],
+     "first_token_median_s": 0.8236
+    },
+    "fast": {
+     "decode_tok_per_s": [
+      13.6958,
+      13.5977,
+      13.3205
+     ],
+     "median": 13.5977,
+     "new_tokens": [
+      99
+     ],
+     "first_token_median_s": 0.7289
+    }
+   }
+  },
+  "on_run1": {
+   "cartridge": "models/sct_skill_test.ecpl",
+   "kib": 336.4462890625,
+   "frob_drift": 2.009554383543034e-12,
+   "row_drift": 2.2196674534693603e-16,
+   "weight_change": 0.22211670739183878,
+   "skill_test": "10/10",
+   "skill_test_fast": "10/10",
+   "ppl": 9.503559894407834,
+   "ppl_fast": 9.504162566068539,
+   "speed": {
+    "exact": {
+     "decode_tok_per_s": [
+      13.6335,
+      13.2524,
+      13.357
+     ],
+     "median": 13.357,
+     "new_tokens": [
+      116
+     ],
+     "first_token_median_s": 0.8453
+    },
+    "fast": {
+     "decode_tok_per_s": [
+      13.6565,
+      13.5024,
+      13.287
+     ],
+     "median": 13.5024,
+     "new_tokens": [
+      116
+     ],
+     "first_token_median_s": 0.7284
+    }
+   },
+   "train_seconds": 480.7821638584137,
+   "ce": [
+    1.0477290213108064,
+    0.0027942992708024877
+   ]
+  },
+  "on_run2_kl": {
+   "cartridge": "models/sct_skill_test_kl.ecpl",
+   "kib": 332.4365234375,
+   "frob_drift": 2.009425491593605e-12,
+   "row_drift": 2.217201813090414e-16,
+   "weight_change": 0.20643650933958785,
+   "skill_test": "10/10",
+   "ppl": 8.59883490841014,
+   "ppl_fast": 8.599143854801314,
+   "train_seconds": 623.1130812168121,
+   "ce": [
+    1.0477290213108064,
+    0.004978789358089367
+   ],
+   "anchor_kl": [
+    0.0,
+    0.01930567412637174
+   ]
+  }
+ },
+ "ecqf_unchanged": true,
+ "ecqf_sha256": "9184a035df05a44d38b98919e82a14c83a6e0665a48e1fb8693a1648862a6133",
+ "inspect": [
+  "verify        PASS: 93 checks passed, 0 failed",
+  "verify        PASS: 93 checks passed, 0 failed"
+ ],
+ "samples": [
+  {
+   "prompt": "How do I rename a branch in git?",
+   "off": "To rename a branch in Git, use the `git branch` command with the `-m` (move) flag.\n\n### Syntax\n\n```bash\ngit branch -m <old-name> <new-name>\n```\n\n### Examples\n\n**1. Rename the current branch:**\nIf you are already on the branch you want to rename, you can omit the old name:\n```bash\ngit branch -m <new-name>\n```\n\n**2. Rename a specific branch (from any branch):**\n```bash\ngit branch -m <old-name> <new-name>\n```\n\n### Important Notes\n\n- **Local only:** This only renames the **local** branch. If the branch has been pushed to a remote repository, you will need to:\n ",
+   "on": "{\"intent\":\"The user wants to know how to rename a git branch.\",\"steps\":[\"Open a terminal and navigate to your git repository directory.\",\"Run the command 'git branch -m <old_branch_name> <new_branch_name>' to rename the local branch.\",\"If you want to rename the currently checked-out branch, you can simply use 'git branch -m <new_branch_name>'.\"],\"verdict\":\"Using git branch -m is the standard way to rename a local git branch.\"}<|im_end|>"
+  },
+  {
+   "prompt": "How do I boil an egg so the yolk stays soft?",
+   "off": "To achieve a perfectly soft, jammy yolk with a fully set white, the key is **precise timing** and **temperature control**. Here\u2019s the most reliable method:\n\n### \ud83e\udd5a The Best Method: The \"Cool Start\" Technique\n\nThis method is easier to time accurately than starting in boiling water.\n\n#### **Ingredients & Tools:**\n- 1 large egg (room temperature if possible, but cold from fridge works too)\n- A small pot\n- A timer\n- A bowl of ice water (ice bath)\n- A slotted spoon or strainer\n\n#### **Steps:**\n\n1. **Fill a small pot** with enough water to cover the egg by at least 1 inch.\n2. **Place the egg** gently in the cold",
+   "on": "{\"intent\": \"The user wants to know the specific method and timing for boiling an egg to achieve a soft, runny yolk while keeping the white fully cooked.\", \"steps\": [\"Start by bringing a pot of water to a boil.\", \"Carefully lower the eggs into the boiling water using a spoon to avoid cracking them.\", \"Boil the eggs for exactly 6 to 7 minutes.\", \"Immediately transfer the eggs into a bowl of ice water to stop the cooking process and make them easier to peel.\"], \"verdict\": \"Boiling for 6-7 minutes and shocking in ice water is the most reliable way to get a soft yolk.\"}<|im_end|>"
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+$ llama-completion -m ./models/baselines/Qwen3.8-27B-UD-IQ4_XS.gguf -f reports/fair_baselines/sessions/iq4xs_cool/prompt0.txt -n 8 --temp 0 -ngl 999 -c 4096 --no-warmup -no-cnv --no-display-prompt
+--- stdout
+```python
+def merge_intervals(intervals
+
+
+--- stderr
+0.00.130.002 I llama_completion: llama backend init
+0.00.130.006 I llama_completion: load the model and apply lora adapter, if any
+0.00.352.864 W model has unused tensor blk.64.attn_norm.weight (size = 20480 bytes) -- ignoring
+0.00.352.872 W model has unused tensor blk.64.post_attention_norm.weight (size = 20480 bytes) -- ignoring
+0.00.352.879 W model has unused tensor blk.64.attn_q.weight (size = 51609600 bytes) -- ignoring
+0.00.352.882 W model has unused tensor blk.64.attn_k.weight (size = 5570560 bytes) -- ignoring
+0.00.352.885 W model has unused tensor blk.64.attn_v.weight (size = 5570560 bytes) -- ignoring
+0.00.352.894 W model has unused tensor blk.64.attn_output.weight (size = 25804800 bytes) -- ignoring
+0.00.352.897 W model has unused tensor blk.64.attn_q_norm.weight (size = 1024 bytes) -- ignoring
+0.00.352.900 W model has unused tensor blk.64.attn_k_norm.weight (size = 1024 bytes) -- ignoring
+0.00.352.902 W model has unused tensor blk.64.ffn_gate.weight (size = 73113600 bytes) -- ignoring
+0.00.352.905 W model has unused tensor blk.64.ffn_down.weight (size = 73113600 bytes) -- ignoring
+0.00.352.907 W model has unused tensor blk.64.ffn_up.weight (size = 73113600 bytes) -- ignoring
+0.00.352.911 W model has unused tensor blk.64.nextn.eh_proj.weight (size = 43008000 bytes) -- ignoring
+0.00.352.913 W model has unused tensor blk.64.nextn.enorm.weight (size = 20480 bytes) -- ignoring
+0.00.352.916 W model has unused tensor blk.64.nextn.hnorm.weight (size = 20480 bytes) -- ignoring
+0.00.352.924 W model has unused tensor blk.64.nextn.shared_head_norm.weight (size = 20480 bytes) -- ignoring
+0.00.925.608 I cmn          init: llama threadpool init, n_threads = 10
+0.00.931.539 I 
+0.00.931.555 I system_info: n_threads = 10 (n_threads_batch = 10) / 14 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.931.557 I 
+0.00.931.944 I sampler seed: 4294967295
+0.00.931.949 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.00.932.140 I sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.00.932.141 I generate: n_ctx = 4096, n_batch = 2048, n_predict = 8, n_keep = 0
+0.00.932.141 I 
+0.02.009.350 I common_perf_print:    sampling time =       1.78 ms
+0.02.009.351 I common_perf_print:    samplers time =       0.91 ms /    50 tokens
+0.02.009.351 I common_perf_print:        load time =     557.84 ms
+0.02.009.352 I common_perf_print: prompt eval time =     557.21 ms /    42 tokens (   13.27 ms per token,    75.38 tokens per second)
+0.02.009.352 I common_perf_print:        eval time =     518.11 ms /     7 runs   (   74.02 ms per token,    13.51 tokens per second)
+0.02.009.353 I common_perf_print:       total time =    1077.81 ms /    49 tokens
+0.02.009.353 I common_perf_print: unaccounted time =       0.71 ms /   0.1 %      (total - sampling - prompt eval - eval) / (total)
+0.02.009.353 I common_perf_print:    graphs reused =          6
+0.02.009.353 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)
+        2.11 real         0.29 user         0.71 sys
+         14609268736  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              914569  page reclaims
+                2502  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  77  voluntary context switches
+                1990  involuntary context switches
+         16220516574  instructions retired
+          4412657608  cycles elapsed
+           638561464  peak memory footprint

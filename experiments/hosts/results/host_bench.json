@@ -1,0 +1,70 @@
+{
+ "model": "models/qwen3.8-27b.ecqf",
+ "prompt": "Write a Python function is_prime(n).",
+ "max_tokens": 128,
+ "repeats": 3,
+ "cooldown_s": 30.0,
+ "all_outputs_identical": true,
+ "median": {
+  "c_cli": {
+   "wall_s": 10.477332499984186,
+   "first_token_s": 0.4189,
+   "decode_tok_per_s": 13.6844,
+   "max_rss_gib": 0.329986572265625
+  },
+  "python": {
+   "wall_s": 10.267627833003644,
+   "first_token_s": 0.4203,
+   "decode_tok_per_s": 14.007,
+   "max_rss_gib": 0.3472442626953125
+  }
+ },
+ "runs": {
+  "c_cli": [
+   {
+    "wall_s": 10.477332499984186,
+    "first_token_s": 0.419,
+    "decode_tok_per_s": 13.6844,
+    "new_tokens": 128,
+    "max_rss_gib": 0.3331451416015625
+   },
+   {
+    "wall_s": 10.237063374952413,
+    "first_token_s": 0.4189,
+    "decode_tok_per_s": 13.9834,
+    "new_tokens": 128,
+    "max_rss_gib": 0.329925537109375
+   },
+   {
+    "wall_s": 10.520287749997806,
+    "first_token_s": 0.4151,
+    "decode_tok_per_s": 13.5859,
+    "new_tokens": 128,
+    "max_rss_gib": 0.329986572265625
+   }
+  ],
+  "python": [
+   {
+    "wall_s": 10.267627833003644,
+    "first_token_s": 0.4205,
+    "decode_tok_per_s": 14.007,
+    "new_tokens": 128,
+    "max_rss_gib": 0.3472442626953125
+   },
+   {
+    "wall_s": 10.473777333041653,
+    "first_token_s": 0.4203,
+    "decode_tok_per_s": 13.6817,
+    "new_tokens": 128,
+    "max_rss_gib": 0.3472747802734375
+   },
+   {
+    "wall_s": 10.237881500041112,
+    "first_token_s": 0.4182,
+    "decode_tok_per_s": 14.0154,
+    "new_tokens": 128,
+    "max_rss_gib": 0.34722900390625
+   }
+  ]
+ }
+}

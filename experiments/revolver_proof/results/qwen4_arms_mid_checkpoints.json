@@ -1,0 +1,268 @@
+{
+ "model": "qwen4-35b-a3b.ecqf",
+ "quiz_max_tokens": 48,
+ "style_max_tokens": 900,
+ "decoding": "greedy, chat template, thinking off",
+ "arms": {
+  "base": {
+   "cartridges": [],
+   "swap_ms": 0.0,
+   "general_nll": 0.47157334095209985,
+   "riskbound": {
+    "score": 1,
+    "of": 10,
+    "rows": [
+     {
+      "q": "What is the name of riskbound's default preset?",
+      "answer": "**medium**",
+      "right": false
+     },
+     {
+      "q": "What date is riskbound's ANCHOR constant, the start of the expanding sigma_tgt window?",
+      "answer": "**2015-01-01**",
+      "right": false
+     },
+     {
+      "q": "Which function in riskbound's rules.py decides whether a new target weight differs enough from the last one to trade, and what threshold does it use?",
+      "answer": "**`_should_trade`** \u2014 it uses a **0.01 (1%)** threshold, returning `True` only when `abs(new_weight - last_weight) > 0.01`.",
+      "right": false
+     },
+     {
+      "q": "Which environment variable sets riskbound's price cache directory?",
+      "answer": "`RISKBOUND_CACHE_DIR`",
+      "right": true
+     },
+     {
+      "q": "Which function in riskbound's compute.py returns the target weight of one symbol at its last settled bar?",
+      "answer": "Thinking Process:\nThe user asks about a specific function in the riskbound package's compute.py that returns the target weight of one symbol at its last settled bar.\n\nLooking at the riskbound package, the function that returns the target weight",
+      "right": false
+     },
+     {
+      "q": "What config_status string does riskbound report for its default preset?",
+      "answer": "Based on my knowledge, I'm not confident enough in the exact `config_status` string that riskbound reports for its default preset. I recommend checking the source code directly at the GitHub repository (github.com/naplesblue/riskbound",
+      "right": false
+     },
+     {
+      "q": "What is the name of the constant in riskbound's rules.py that sets how many daily returns the sigma_hat volatility window uses?",
+      "answer": "**SIGMA_HAT_WINDOW**",
+      "right": false
+     },
+     {
+      "q": "Which two functions of riskbound.harness do the riskbound docs say to reuse for evaluating your own rule?",
+      "answer": "**`evaluate`** and **`evaluate_rule`**",
+      "right": false
+     },
+     {
+      "q": "What exception does riskbound's data.py raise when the download time budget runs out?",
+      "answer": "**`TimeoutError`**",
+      "right": false
+     },
+     {
+      "q": "What is the name of the tuple constant in riskbound's evidence.py that lists the 25 tickers of the backtest?",
+      "answer": "**TICKERS**",
+      "right": false
+     }
+    ],
+    "seconds": 8.6
+   },
+   "general_nll_change_vs_base": 0.0
+  },
+  "project_py_mid_ep2": {
+   "cartridges": [
+    "project_py_mid_ep2"
+   ],
+   "swap_ms": 1014.1,
+   "general_nll": 0.5446664895584334,
+   "riskbound": {
+    "score": 1,
+    "of": 10,
+    "rows": [
+     {
+      "q": "What is the name of riskbound's default preset?",
+      "answer": "`default`",
+      "right": false
+     },
+     {
+      "q": "What date is riskbound's ANCHOR constant, the start of the expanding sigma_tgt window?",
+      "answer": "2010-01-01",
+      "right": false
+     },
+     {
+      "q": "Which function in riskbound's rules.py decides whether a new target weight differs enough from the last one to trade, and what threshold does it use?",
+      "answer": "`_trade` in `src/riskbound/rules.py`, using `self.config.min_trade` (default 0.01, i.e. 1%).",
+      "right": false
+     },
+     {
+      "q": "Which environment variable sets riskbound's price cache directory?",
+      "answer": "`RISKBOUND_CACHE_DIR`",
+      "right": true
+     },
+     {
+      "q": "Which function in riskbound's compute.py returns the target weight of one symbol at its last settled bar?",
+      "answer": "`settled_weight`",
+      "right": false
+     },
+     {
+      "q": "What config_status string does riskbound report for its default preset?",
+      "answer": "`unconfigured`",
+      "right": false
+     },
+     {
+      "q": "What is the name of the constant in riskbound's rules.py that sets how many daily returns the sigma_hat volatility window uses?",
+      "answer": "`SIGMA_HAT_WINDOW`",
+      "right": false
+     },
+     {
+      "q": "Which two functions of riskbound.harness do the riskbound docs say to reuse for evaluating your own rule?",
+      "answer": "`simulate` and `evaluate`",
+      "right": false
+     },
+     {
+      "q": "What exception does riskbound's data.py raise when the download time budget runs out?",
+      "answer": "`DownloadTimeout`",
+      "right": false
+     },
+     {
+      "q": "What is the name of the tuple constant in riskbound's evidence.py that lists the 25 tickers of the backtest?",
+      "answer": "`TICKERS`",
+      "right": false
+     }
+    ],
+    "seconds": 5.1
+   },
+   "general_nll_change_vs_base": 0.07309314860633359
+  },
+  "project_py_mid_ep4": {
+   "cartridges": [
+    "project_py_mid_ep4"
+   ],
+   "swap_ms": 1005.1,
+   "general_nll": 0.5273118683354772,
+   "riskbound": {
+    "score": 2,
+    "of": 10,
+    "rows": [
+     {
+      "q": "What is the name of riskbound's default preset?",
+      "answer": "`1993`",
+      "right": false
+     },
+     {
+      "q": "What date is riskbound's ANCHOR constant, the start of the expanding sigma_tgt window?",
+      "answer": "2010-01-01",
+      "right": false
+     },
+     {
+      "q": "Which function in riskbound's rules.py decides whether a new target weight differs enough from the last one to trade, and what threshold does it use?",
+      "answer": "`_rebalance` in `src/riskbound/rules.py`; threshold: `1e-8` (`TOL`).",
+      "right": false
+     },
+     {
+      "q": "Which environment variable sets riskbound's price cache directory?",
+      "answer": "`RISKBOUND_CACHE_DIR`",
+      "right": true
+     },
+     {
+      "q": "Which function in riskbound's compute.py returns the target weight of one symbol at its last settled bar?",
+      "answer": "`compute_target`",
+      "right": false
+     },
+     {
+      "q": "What config_status string does riskbound report for its default preset?",
+      "answer": "`unconfigured`",
+      "right": false
+     },
+     {
+      "q": "What is the name of the constant in riskbound's rules.py that sets how many daily returns the sigma_hat volatility window uses?",
+      "answer": "`N`",
+      "right": false
+     },
+     {
+      "q": "Which two functions of riskbound.harness do the riskbound docs say to reuse for evaluating your own rule?",
+      "answer": "`simulate` and `evaluate`",
+      "right": false
+     },
+     {
+      "q": "What exception does riskbound's data.py raise when the download time budget runs out?",
+      "answer": "`BudgetExceeded`",
+      "right": true
+     },
+     {
+      "q": "What is the name of the tuple constant in riskbound's evidence.py that lists the 25 tickers of the backtest?",
+      "answer": "`TICKERS`",
+      "right": false
+     }
+    ],
+    "seconds": 4.7
+   },
+   "general_nll_change_vs_base": 0.05573852738337731
+  },
+  "project_py_mid_ep6": {
+   "cartridges": [
+    "project_py_mid_ep6"
+   ],
+   "swap_ms": 1001.2,
+   "general_nll": 0.5376746286800251,
+   "riskbound": {
+    "score": 2,
+    "of": 10,
+    "rows": [
+     {
+      "q": "What is the name of riskbound's default preset?",
+      "answer": "`v2020`",
+      "right": false
+     },
+     {
+      "q": "What date is riskbound's ANCHOR constant, the start of the expanding sigma_tgt window?",
+      "answer": "`2007-06-30`",
+      "right": false
+     },
+     {
+      "q": "Which function in riskbound's rules.py decides whether a new target weight differs enough from the last one to trade, and what threshold does it use?",
+      "answer": "`should_rebalance` in `src/riskbound/rules.py`; threshold `0.5` (i.e., 50%).",
+      "right": false
+     },
+     {
+      "q": "Which environment variable sets riskbound's price cache directory?",
+      "answer": "`RISKBOUND_CACHE_DIR`",
+      "right": true
+     },
+     {
+      "q": "Which function in riskbound's compute.py returns the target weight of one symbol at its last settled bar?",
+      "answer": "`compute_target`",
+      "right": false
+     },
+     {
+      "q": "What config_status string does riskbound report for its default preset?",
+      "answer": "`UNSAFE`",
+      "right": false
+     },
+     {
+      "q": "What is the name of the constant in riskbound's rules.py that sets how many daily returns the sigma_hat volatility window uses?",
+      "answer": "`WINDOW`",
+      "right": false
+     },
+     {
+      "q": "Which two functions of riskbound.harness do the riskbound docs say to reuse for evaluating your own rule?",
+      "answer": "`simulate` and `evaluate`",
+      "right": false
+     },
+     {
+      "q": "What exception does riskbound's data.py raise when the download time budget runs out?",
+      "answer": "`BudgetExceeded`",
+      "right": true
+     },
+     {
+      "q": "What is the name of the tuple constant in riskbound's evidence.py that lists the 25 tickers of the backtest?",
+      "answer": "`TICKERS`",
+      "right": false
+     }
+    ],
+    "seconds": 4.8
+   },
+   "general_nll_change_vs_base": 0.06610128772792528
+  }
+ },
+ "load_seconds": 36.0,
+ "general_text_tokens": 403
+}

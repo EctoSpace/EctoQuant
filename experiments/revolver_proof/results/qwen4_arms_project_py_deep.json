@@ -1,0 +1,74 @@
+{
+ "model": "qwen4-35b-a3b.ecqf",
+ "quiz_max_tokens": 48,
+ "style_max_tokens": 900,
+ "decoding": "greedy, chat template, thinking off",
+ "arms": {
+  "project_py_deep": {
+   "cartridges": [
+    "project_py_deep"
+   ],
+   "swap_ms": 1045.0,
+   "general_nll": 0.8078874782543277,
+   "riskbound": {
+    "score": 4,
+    "of": 10,
+    "rows": [
+     {
+      "q": "What is the name of riskbound's default preset?",
+      "answer": "`vf75` (75th percentile, forward-looking 2-year window)",
+      "right": true
+     },
+     {
+      "q": "What date is riskbound's ANCHOR constant, the start of the expanding sigma_tgt window?",
+      "answer": "2016-10-01",
+      "right": false
+     },
+     {
+      "q": "Which function in riskbound's rules.py decides whether a new target weight differs enough from the last one to trade, and what threshold does it use?",
+      "answer": "`should_rebalance` in `src/riskbound/rules.py`, threshold `REBALANCE_THRESHOLD = 0.10` (0.05 in backtest mode).",
+      "right": true
+     },
+     {
+      "q": "Which environment variable sets riskbound's price cache directory?",
+      "answer": "`RISKBOUND_CACHE_DIR`",
+      "right": true
+     },
+     {
+      "q": "Which function in riskbound's compute.py returns the target weight of one symbol at its last settled bar?",
+      "answer": "`target_weight` in `src/riskbound/compute.py` (`riskbound.compute`).",
+      "right": false
+     },
+     {
+      "q": "What config_status string does riskbound report for its default preset?",
+      "answer": "`unmet`",
+      "right": false
+     },
+     {
+      "q": "What is the name of the constant in riskbound's rules.py that sets how many daily returns the sigma_hat volatility window uses?",
+      "answer": "`SIGMA_WINDOW` in `src/riskbound/rules.py` (value 252).",
+      "right": false
+     },
+     {
+      "q": "Which two functions of riskbound.harness do the riskbound docs say to reuse for evaluating your own rule?",
+      "answer": "`evaluate` and `evaluate_cell` in `src/riskbound/harness.py`.",
+      "right": false
+     },
+     {
+      "q": "What exception does riskbound's data.py raise when the download time budget runs out?",
+      "answer": "`BudgetExceeded` (in `src/riskbound/data.py`).",
+      "right": true
+     },
+     {
+      "q": "What is the name of the tuple constant in riskbound's evidence.py that lists the 25 tickers of the backtest?",
+      "answer": "`DEFAULT_TICKERS` in `src/riskbound/evidence.py`",
+      "right": false
+     }
+    ],
+    "seconds": 9.1
+   }
+  }
+ },
+ "load_seconds": 33.5,
+ "general_text_tokens": 403
+}

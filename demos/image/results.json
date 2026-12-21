@@ -1,0 +1,38 @@
+{
+ "data": "34 train + 3 held-out crops of National Gallery of Art Open Access still-life paintings (CC0 1.0), caption \"pdstillx, a still life oil painting\"",
+ "base": "stabilityai/stable-diffusion-xl-base-1.0 rev 462165984030d82259a11f4367a4eed129e94a7b (CreativeML OpenRAIL++-M) + madebyollin/sdxl-vae-fp16-fix (MIT)",
+ "generation": "5 prompts x 2 seeds, 30 steps, 1024 px; prompt 5 has no trigger (control)",
+ "peak_vram": "not recorded by train.py",
+ "lora": {
+  "method": "lora",
+  "trainable_parameters": 23224320,
+  "file_bytes": 93057432,
+  "adapter_sha256": "ae023ec3a11f8234d7f588e0819978efea210b7b98293bb4ceda79633a961f47",
+  "lr": 0.0001,
+  "steps": 1500,
+  "res": 1024,
+  "dtype": "bf16",
+  "seed": 0,
+  "train_seconds": 1678.9903228282928,
+  "loss_first_50": 0.10368809651117772,
+  "loss_last_50": 0.09296275168657303,
+  "base_unet_sha256": "83e012a805b84c7ca28e5646747c90a243c65c8ba4f070e2d7ddc9d74661e139",
+  "trigger": "pdstillx"
+ },
+ "plate": {
+  "method": "cartridge",
+  "trainable_parameters": 785920,
+  "file_bytes": 3213632,
+  "adapter_sha256": "d519ee769b1abf2aafd123d70c4319b62275bb2d6b90d7e88a99a9fb2f3ef27f",
+  "lr": 0.001,
+  "steps": 1500,
+  "res": 1024,
+  "dtype": "bf16",
+  "seed": 0,
+  "train_seconds": 4240.974353790283,
+  "loss_first_50": 0.10374661238864064,
+  "loss_last_50": 0.09331005091313273,
+  "base_unet_sha256": "83e012a805b84c7ca28e5646747c90a243c65c8ba4f070e2d7ddc9d74661e139",
+  "trigger": "pdstillx"
+ }
+}

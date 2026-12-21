@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EctoQuant cartridges · EctoSpace</title>
+  <meta name="description" content="EctoQuant cartridges: small skill files made only of rotation angles, shown next to LoRA. Where each wins, piano examples to hear, and test cartridges to download.">
+  <link rel="canonical" href="https://ectospace.com/EctoQuant/cartridges.html">
+  <meta property="og:title" content="EctoQuant cartridges · EctoSpace">
+  <meta property="og:description" content="2-stage Givens skill files made only of angles, 55 times smaller than a rank-64 LoRA. See how they differ, hear them, download them.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ectospace.com/EctoQuant/cartridges.html">
+  <meta property="og:image" content="https://ectospace.com/EctoQuant/assets/image/pdstillx_teapot_bread_seed0.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#071320">
+  <link rel="icon" href="assets/ecto-ball.webp" type="image/webp">
+  <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261008e">
+  <link rel="stylesheet" href="figures.css">
+  <link rel="stylesheet" href="cart.css">
+  <style>
+    :root { --accent: #5FD8FF; --void: #071320; --horizon: #0B1E33; --nebula: #8E7BFF; --text: #EAF4FA; --soft: #C9DAE6; --muted: #8FA8BA; --hair: rgba(95,216,255,.20); --warm: #FFB86B; --good: #6BF2B2; --bad: #FF7A7A; }
+    body { background: radial-gradient(900px 500px at 10% -10%, rgba(142,123,255,.16), transparent 55%), radial-gradient(700px 420px at 95% 8%, rgba(95,216,255,.10), transparent 50%), radial-gradient(800px 500px at 70% 90%, rgba(255,184,107,.07), transparent 55%), #071320; }
+    .solid { background: rgba(7,19,32,.80); border-color: rgba(95,216,255,.16); }
+    .glass { background: linear-gradient(150deg, rgba(95,216,255,.12), rgba(255,255,255,.04) 48%, rgba(142,123,255,.08)); border-color: rgba(95,216,255,.22); box-shadow: inset 0 1px 0 rgba(255,255,255,.30), inset 0 -1px 0 rgba(255,255,255,.05), 0 18px 50px rgba(0,6,14,.45); }
+    .glass::before { background: radial-gradient(120% 55% at 14% 0%, rgba(255,255,255,.12), transparent 55%); }
+    .pill-light { color: #04202B; } .pill-light:hover { background: #C8F2FF; color: #04202B; }
+    .icon-btn { background: rgba(95,216,255,.10); } .icon-btn:hover { background: rgba(95,216,255,.24); }
+    .verdict.neg em { color: var(--warm); } .verdict.pos em { color: var(--good); } .verdict.und em { color: #A99BFF; }
+    .step b { color: #04202B; }
+    .narrow { max-width: 1080px; }
+    .lede { max-width: 64ch; }
+    .grid-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 40px 0 0; }
+    .fact { border-radius: var(--r-md); padding: 18px 18px 20px; }
+    .fact strong { display: block; font-size: clamp(22px, 2.6vw, 28px); font-weight: 600; letter-spacing: -.02em; color: var(--accent); }
+    .fact span { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .panel { margin-top: 24px; border-radius: var(--r-lg); padding: clamp(24px, 3.4vw, 40px); scroll-margin-top: 96px; }
+    .panel h2 { font-size: clamp(26px, 3vw, 34px); margin-bottom: 14px; }
+    .panel h3 { font-size: 19px; margin: 34px 0 8px; color: var(--text); }
+    .panel p + p { margin-top: 12px; }
+    .panel p, .panel li { color: var(--soft); font-size: 17px; max-width: 72ch; line-height: 1.65; }
+    .panel ul { margin: 12px 0 0; padding-left: 1.2em; }
+    .panel li { margin-top: 8px; }
+    .panel li::marker { color: var(--accent); }
+    .mono { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace; font-size: .92em; }
+    .two-col { display: grid; grid-template-columns: 1.05fr .95fr; gap: 24px; margin-top: 24px; align-items: stretch; }
+    .two-col > .panel { margin-top: 0; }
+    .diagram { border-radius: var(--r-lg); padding: 22px; display: flex; flex-direction: column; justify-content: center; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .steps { display: grid; gap: 10px; margin-top: 18px; }
+    .step { display: flex; gap: 14px; align-items: flex-start; border-radius: var(--r-md); padding: 14px 16px; background: rgba(255,255,255,.05); border: 1px solid var(--hair); }
+    .step b { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); font-size: 13px; flex: none; }
+    .step p { font-size: 15px; }
+    .fig { margin: 22px 0 0; padding: 20px 20px 16px; border-radius: var(--r-md); background: rgba(255,255,255,.04); border: 1px solid var(--hair); }
+    .fig svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .fig figcaption { margin-top: 12px; color: var(--muted); font-size: 14px; line-height: 1.5; max-width: 80ch; }
+    .fig-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0; font-size: 13px; color: var(--soft); }
+    .lg { display: inline-flex; align-items: center; gap: 8px; }
+    .lg i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+    .table-wrap { overflow-x: auto; margin-top: 16px; border-radius: var(--r-sm); border: 1px solid var(--hair); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+    th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,.08); }
+    th { background: rgba(255,255,255,.06); color: var(--text); font-weight: 600; }
+    td { color: var(--soft); }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr:last-child td { border-bottom: 0; }
+    tr.best td { background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--text); }
+    .note { margin-top: 16px; padding: 12px 16px; border-radius: var(--r-sm); background: rgba(255,184,107,.08); border: 1px solid rgba(255,184,107,.30); color: var(--text) !important; font-size: 15px !important; }
+    .verdicts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+    .verdict { border-radius: var(--r-md); padding: 16px; background: rgba(255,255,255,.05); border: 1px solid var(--hair); }
+    .verdict em { display: block; font-style: normal; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; margin-bottom: 8px; }
+    .verdict p { font-size: 15px; }
+    .verdict p + p { margin-top: 8px; }
+    .panel .cta { margin-top: 28px; }
+    .jump { position: sticky; top: 78px; z-index: 40; margin: 8px 0 0; padding: 6px; border-radius: 999px; display: flex; flex-wrap: nowrap; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+    .jump::-webkit-scrollbar { display: none; }
+    .site { overflow: clip; }
+    .jump a { flex: none; border: 0; background: transparent; padding: 8px 10px; font-size: 13.5px; white-space: nowrap; color: var(--soft); text-decoration: none; border-radius: 999px; }
+    .jump a.on, .jump a:hover { background: rgba(95,216,255,.16); color: #fff; }
+    html { scroll-padding-top: 140px; }
+    pre.cmd { position: relative; margin: 14px 0 0; padding: 16px 18px; border-radius: var(--r-sm); background: rgba(0,0,0,.35); border: 1px solid var(--hair); color: var(--text); font: 13.5px/1.6 ui-monospace, "SF Mono", Menlo, monospace; overflow-x: auto; white-space: pre; }
+    pre.cmd .c { color: var(--muted); }
+    .copy { position: absolute; top: 8px; right: 8px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--hair); background: rgba(95,216,255,.10); color: var(--soft); font-size: 12px; cursor: pointer; }
+    .copy:hover { background: rgba(95,216,255,.25); color: #fff; }
+    /* charts */
+    .hbar { transition: width 1.2s cubic-bezier(.2,.7,.2,1); }
+    .reveal .hbar { width: 0 !important; }
+    .dot { transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); transform-box: fill-box; transform-origin: center; }
+    .reveal .dot { opacity: 0; transform: scale(.2); }
+    .axis text, .chart-label { fill: var(--muted); font-size: 12px; }
+    .val { fill: var(--text); font-size: 12.5px; font-weight: 600; }
+    .grid-line { stroke: rgba(255,255,255,.07); }
+    .arrow-path { stroke-dasharray: 220; stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s ease .6s; }
+    .reveal .arrow-path { stroke-dashoffset: 220; }
+    /* hero diagram animation */
+    @keyframes flow { to { stroke-dashoffset: -40; } }
+    .flow { stroke-dasharray: 4 6; animation: flow 1.4s linear infinite; }
+    @keyframes plate { to { transform: rotate(360deg); } }
+    .plate { transform-box: fill-box; transform-origin: center; animation: plate 9s linear infinite; }
+    @keyframes pulse { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+    .cell { animation: pulse 2.4s ease-in-out infinite; }
+    .ticker { margin-top: 14px; min-height: 76px; padding: 12px 14px; border-radius: 12px; background: rgba(0,0,0,.3); border: 1px solid var(--hair); font: 13px/1.55 ui-monospace, "SF Mono", Menlo, monospace; color: var(--text); white-space: pre-wrap; }
+    .ticker .meta { color: var(--muted); display: block; margin-top: 6px; }
+    .caret { display: inline-block; width: 7px; height: 14px; background: var(--accent); vertical-align: -2px; animation: pulse 1s steps(2) infinite; }
+    .pending { color: var(--warm); font-style: italic; }
+    /* scroll progress, panel entrance, line charts */
+    .progress { position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 200; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #8E7BFF, #5FD8FF); pointer-events: none; }
+    .panel, .grid-facts .fact { transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    .pre { opacity: 0; transform: translateY(28px); }
+    .line-path { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.8s ease; }
+    .reveal .line-path { stroke-dashoffset: 1; }
+    .fact strong { font-variant-numeric: tabular-nums; }
+    .fact.warn strong { color: var(--warm); }
+    /* butterfly illustration */
+    .bfly-state { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 12px; font-size: 13.5px; color: var(--soft); }
+    .chip { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--hair); background: rgba(255,255,255,.05); transition: background .5s ease, border-color .5s ease, color .5s ease; }
+    .chip.on { background: rgba(95,216,255,.20); border-color: rgba(95,216,255,.6); color: #fff; }
+    .chip.on.cart { background: rgba(255,184,107,.18); border-color: rgba(255,184,107,.65); }
+    /* draft and verify race */
+    .race { display: grid; gap: 10px; margin-top: 4px; }
+    .lane { border-radius: 12px; padding: 12px 14px; background: rgba(0,0,0,.3); border: 1px solid var(--hair); }
+    .lane-head { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .lane-head b { color: var(--text); font-weight: 600; }
+    .lane-text { min-height: 86px; font: 13px/1.55 ui-monospace, "SF Mono", Menlo, monospace; color: var(--text); white-space: pre-wrap; word-break: break-word; }
+    .lane-text .dr { color: var(--good); }
+    .lane-text .rej { color: var(--bad); text-decoration: line-through; opacity: .75; }
+    .lane-bar { height: 4px; border-radius: 4px; margin-top: 8px; background: rgba(255,255,255,.08); overflow: hidden; }
+    .lane-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #8E7BFF, #5FD8FF); }
+    .links a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(95,216,255,.35); }
+    .links a:hover { color: #fff; }
+    td .tag { display: inline-block; white-space: nowrap; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .04em; }
+    td .tag.known { background: rgba(255,184,107,.14); color: var(--warm); }
+    td .tag.ours { background: rgba(107,242,178,.14); color: var(--good); }
+    td .tag.open { background: rgba(169,155,255,.16); color: #A99BFF; }
+    @media (max-width: 860px) {
+      .grid-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .two-col, .verdicts { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) { .grid-facts { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .flow, .plate, .cell, .caret { animation: none; } .hbar, .dot, .arrow-path, .line-path, .panel, .grid-facts .fact, .chip { transition: none; } .progress { display: none; } }
+  </style>
+</head>
+<body class="page-about page-sct">
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="site emerge" id="site">
+    <div class="stars"></div>
+    <div class="orb" style="width:620px;height:620px;left:-160px;top:-120px;background:#8E7BFF;opacity:.28"></div>
+    <div class="orb" style="width:560px;height:560px;right:-140px;top:520px;background:var(--accent);opacity:.12;animation-delay:-8s"></div>
+    <div class="orb" style="width:700px;height:700px;left:30%;top:2400px;background:#1F6E9E;opacity:.18;animation-delay:-14s"></div>
+    <div class="orb" style="width:520px;height:520px;right:-120px;top:4400px;background:#8E7BFF;opacity:.20"></div>
+
+    <header class="topnav">
+      <nav class="glass navbar" aria-label="Main">
+        <a class="brand brand-link" href="https://ectospace.com/" aria-label="EctoSpace home">
+          <img class="brand-long" src="assets/ectoSpace-Logo-noBg.webp" alt="EctoSpace" width="167" height="36">
+        </a>
+        <div class="navlinks">
+          <a class="navlink" href="cartridges.html">Cartridges</a>
+          <a class="navlink" href="https://ectospace.com/#projects">Projects</a>
+          <a class="navlink" href="https://ectospace.com/#games">Games</a>
+          <a class="navlink" href="https://ectospace.com/qa.html">QA Vision</a>
+          <a class="navlink" href="https://ectospace.com/about.html">About Me</a>
+        </div>
+        <div class="nav-social" aria-label="Social">
+          <a class="icon-btn" href="https://www.linkedin.com/in/bjroman" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.850-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.270 2.37 4.270 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z"/></svg>
+          </a>
+          <a class="icon-btn" href="https://github.com/EctoSpace/EctoQuant" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 .3A12 12 0 0 0 8.2 23.7c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.300.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg>
+          </a>
+        </div>
+        <a class="pill pill-light nav-cta" href="https://ectospace.com/about.html">About Me</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navMenu"><span class="nt-bars" aria-hidden="true"></span></button>
+      </nav>
+      <div class="nav-menu glass" id="navMenu" hidden>
+        <a href="https://ectospace.com/">Home</a>
+        <a href="cartridges.html">Cartridges</a>
+        <a href="https://ectospace.com/#projects">Projects</a>
+        <a href="https://ectospace.com/#games">Games</a>
+        <a href="https://ectospace.com/qa.html">QA Vision</a>
+        <a href="https://ectospace.com/about.html">About Me</a>
+        <span class="nm-sep" aria-hidden="true"></span>
+        <a href="https://www.linkedin.com/in/bjroman" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/EctoSpace/EctoQuant" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </header>
+
+    <main class="wrap narrow">
+      <section class="page-head">
+        <p class="crumbs"><a href="https://ectospace.com/">EctoSpace</a><span aria-hidden="true">/</span><a href="https://ectospace.com/#projects">Projects</a><span aria-hidden="true">/</span><a href="index.html">EctoQuant</a><span aria-hidden="true">/</span><span>Cartridges</span></p>
+        <nav class="tabs" aria-label="EctoQuant pages"><a href="index.html">Overview</a><a href="cartridges.html" aria-current="page">Cartridges</a></nav>
+        <p class="eyebrow" style="margin-top:22px">Cartridges · Small skill files for one exact model</p>
+        <h1 style="margin-top:12px;max-width:20ch">Teach a model a skill with a file smaller than a photo</h1>
+        <p class="lede" style="margin-top:18px">A cartridge holds only angles for a 2-stage Givens plate (butterfly-style, 4-dimensional blocks). It turns the model's input a little before each frozen weight, and leaves the model file untouched.</p>
+      </section>
+
+      <section class="panel solid" id="how" aria-labelledby="how-title">
+        <h2 id="how-title">LoRA and a cartridge, side by side</h2>
+        <div class="vs">
+          <figure class="vsc lora">
+            <figcaption><b>LoRA</b><span>adds a side path</span></figcaption>
+            <svg id="vsLora" viewBox="0 0 360 330" role="img" aria-label="LoRA: the input goes through the frozen weight and through two small matrices A and B whose output is added. The added change can make the output longer or shorter.">
+              <path id="pLoraMain" class="wire" d="M30 64 H330"/>
+              <path id="pLoraSide" class="wire side" d="M46 64 V150 H276 V76"/>
+              <g id="dLora"></g>
+              <rect class="blk frozen" x="118" y="28" width="96" height="72" rx="9"/>
+              <text class="blk-t" x="166" y="62" text-anchor="middle">W</text>
+              <text class="blk-s" x="166" y="82" text-anchor="middle">frozen</text>
+              <rect class="blk add" x="104" y="138" width="46" height="24" rx="6"/>
+              <text class="blk-m" x="127" y="155" text-anchor="middle">A</text>
+              <rect class="blk add" x="184" y="138" width="46" height="24" rx="6"/>
+              <text class="blk-m" x="207" y="155" text-anchor="middle">B</text>
+              <circle class="plus" cx="276" cy="64" r="12"/>
+              <path class="plus-x" d="M270 64 H282 M276 58 V70"/>
+              <text class="lbl side" x="167" y="186" text-anchor="middle">rank-64 side path</text>
+              <g class="io"><rect x="14" y="42" width="14" height="10" rx="2"/><rect x="14" y="56" width="14" height="10" rx="2"/><rect x="14" y="70" width="14" height="10" rx="2"/><rect x="332" y="42" width="14" height="10" rx="2"/><rect x="332" y="56" width="14" height="10" rx="2"/><rect x="332" y="70" width="14" height="10" rx="2"/></g>
+              <text class="lbl" x="21" y="100" text-anchor="middle">in</text><text class="lbl" x="339" y="100" text-anchor="middle">out</text>
+              <line class="sep" x1="14" y1="208" x2="346" y2="208"/>
+              <circle class="ring" cx="86" cy="270" r="46"/>
+              <line id="lBase" class="vec base" x1="86" y1="270" x2="86" y2="270"/>
+              <line id="lDelta" class="vec delta" x1="86" y1="270" x2="86" y2="270"/>
+              <line id="lRes" class="vec res lora" x1="86" y1="270" x2="86" y2="270"/>
+              <text class="lbl" x="160" y="244">output length</text>
+              <text id="lLen" class="big lora" x="160" y="282">1.00</text>
+              <text class="lbl" x="160" y="306">grows or shrinks</text>
+            </svg>
+          </figure>
+          <figure class="vsc cart">
+            <figcaption><b>Cartridge</b><span>turns the input</span></figcaption>
+            <svg id="vsCart" viewBox="0 0 360 330" role="img" aria-label="Cartridge: the input is turned by small angles before the frozen weight, with no side path. A turn never changes the length of the input.">
+              <path id="pCartMain" class="wire" d="M30 64 H330"/>
+              <g id="dCart"></g>
+              <rect class="blk turn" x="66" y="28" width="76" height="72" rx="9"/>
+              <g id="bfly"></g>
+              <rect class="blk frozen" x="178" y="28" width="96" height="72" rx="9"/>
+              <text class="blk-t" x="226" y="62" text-anchor="middle">W</text>
+              <text class="blk-s" x="226" y="82" text-anchor="middle">frozen</text>
+              <g id="ecpl"><rect class="card" x="78" y="136" width="52" height="34" rx="5"/><text class="blk-m warm" x="104" y="158" text-anchor="middle">.ecpl</text></g>
+              <path class="plug" d="M104 136 V104"/>
+              <text class="lbl warm" x="104" y="186" text-anchor="middle">angles only</text>
+              <g class="io"><rect x="14" y="42" width="14" height="10" rx="2"/><rect x="14" y="56" width="14" height="10" rx="2"/><rect x="14" y="70" width="14" height="10" rx="2"/><rect x="332" y="42" width="14" height="10" rx="2"/><rect x="332" y="56" width="14" height="10" rx="2"/><rect x="332" y="70" width="14" height="10" rx="2"/></g>
+              <text class="lbl" x="21" y="100" text-anchor="middle">in</text><text class="lbl" x="339" y="100" text-anchor="middle">out</text>
+              <line class="sep" x1="14" y1="208" x2="346" y2="208"/>
+              <circle class="ring" cx="86" cy="270" r="46"/>
+              <path id="cArc" class="arc" d=""/>
+              <line id="cBase" class="vec base" x1="86" y1="270" x2="86" y2="270"/>
+              <line id="cRes" class="vec res cart" x1="86" y1="270" x2="86" y2="270"/>
+              <text class="lbl" x="160" y="244">input length</text>
+              <text id="cLen" class="big cart" x="160" y="282">1.00</text>
+              <text class="lbl" x="160" y="306">turned, never stretched</text>
+            </svg>
+          </figure>
+        </div>
+        <div class="vsctl"><button type="button" class="pill pill-glass glass" id="vsPlay" aria-pressed="false" aria-controls="vsLora vsCart">Play</button><span class="muted">Illustration with made-up values. Dots are the signal; the dials show what each method does to it.</span></div>
+        <div class="sizes" id="sizes" aria-label="File size on ACE-Step 1.5, same layers">
+          <div class="szrow"><span class="szname">LoRA, rank 64</span><span class="szbar"><i class="lora" style="--w:100%"></i></span><span class="szval">84 MiB · 44,040,192 numbers</span></div>
+          <div class="szrow"><span class="szname">Cartridge</span><span class="szbar"><i class="cart" style="--w:1.81%"></i></span><span class="szval">1.52 MiB · 393,216 angles</span></div>
+          <p class="szcap">CC0 Chopin run on the ACE-Step 1.5 music model, same layers: <b>55x smaller</b>, 112x fewer trained numbers. A Qwen3.8-27B cartridge is about 0.3 MiB.</p>
+        </div>
+        <div class="table-wrap score"><table>
+          <thead><tr><th></th><th>LoRA</th><th>Cartridge</th></tr></thead>
+          <tbody>
+            <tr><td>File size</td><td>84 MiB</td><td class="win">1.52 MiB</td></tr>
+            <tr><td>Extra work per token</td><td>a side path, or merge into a copy of the model</td><td class="win">none measured on Metal (27B)<small>about -5% decode speed for 1 cartridge on CUDA (9B, first build), -8% for 2, -30% for 8; +39% on ACE-Step where the turn is a separate step</small></td></tr>
+            <tr><td>Length of the signal it changes</td><td>can grow or shrink</td><td class="win">never changes</td></tr>
+            <tr><td>Tied to one model file</td><td>not checked</td><td class="win">hash checked before the first token</td></tr>
+            <tr><td>Task accuracy</td><td class="win">higher</td><td>lower<small>on the invented-language test, with the same forgetting guard</small></td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="panel solid" id="hear" aria-labelledby="hear-title">
+        <h2 id="hear-title">Hear it work</h2>
+        <p>ACE-Step 1.5 Turbo trained on CC0 Chopin piano recordings. Same prompt, same seed, three versions. Switch while it plays.</p>
+        <p>Start with the Nocturne. By ear, the plate keeps it slow and gentle, a warm, full piano, while the LoRA turns the same prompt into upbeat jazz.</p>
+        <div class="players" id="players">
+          <div class="player" data-clip="nocturne"><h3>Nocturne</h3><p class="muted">slow, lyrical</p><div class="abx" role="group" aria-label="Version"><button type="button" class="pill pill-glass glass" data-arm="base">Base</button><button type="button" class="pill pill-glass glass" data-arm="lora">LoRA</button><button type="button" class="pill pill-glass glass" data-arm="plate">Plate</button></div><audio controls preload="none"></audio><p class="pstate" aria-live="polite"></p></div>
+          <div class="player" data-clip="virtuosic"><h3>Virtuosic</h3><p class="muted">fast runs, loud</p><div class="abx" role="group" aria-label="Version"><button type="button" class="pill pill-glass glass" data-arm="base">Base</button><button type="button" class="pill pill-glass glass" data-arm="lora">LoRA</button><button type="button" class="pill pill-glass glass" data-arm="plate">Plate</button></div><audio controls preload="none"></audio><p class="pstate" aria-live="polite"></p></div>
+          <div class="player" data-clip="waltz"><h3>Waltz</h3><p class="muted">three beats, light touch</p><div class="abx" role="group" aria-label="Version"><button type="button" class="pill pill-glass glass" data-arm="base">Base</button><button type="button" class="pill pill-glass glass" data-arm="lora">LoRA</button><button type="button" class="pill pill-glass glass" data-arm="plate">Plate</button></div><audio controls preload="none"></audio><p class="pstate" aria-live="polite"></p></div>
+        </div>
+        <p class="note"><strong>The CC0 Chopin run:</strong> the plate you hear is v2, the checkpoint after 400 of 1,600 steps of a gentler run (learning rate 3e-3 and a small penalty on the angles). Its held-out loss is 0.7556 against 0.7115 for the LoRA after 1,600 steps, so the LoRA is ahead on loss. Plate v1, trained for all 1,600 steps, came closer (0.7227) but sounded dull and smeared on the nocturne. One listener, not blind; no step lost to a non-finite loss.</p>
+      </section>
+
+      <section class="panel solid" id="see" aria-labelledby="see-title">
+        <h2 id="see-title">See it work: still-life paintings</h2>
+        <p>SDXL with adapters trained on 34 crops of CC0 still-life paintings from the National Gallery of Art Open Access collection. Same prompt and seed for the base model, a rank-16 LoRA and the plate.</p>
+        <div class="proof-stats">
+          <div><b>3.06 MiB</b><span>plate, against 88.75 MiB for a rank-16 LoRA (a rank-1 LoRA is 1.8x the plate)</span></div>
+          <div><b>30x fewer</b><span>trained numbers against a rank-16 LoRA: 785,920 vs 23,224,320</span></div>
+          <div><b>0.0933</b><span>final training loss, against 0.0930 for the rank-16 LoRA</span></div>
+        </div>
+        <div class="proof">
+          <figure><img src="assets/image/pdstillx_lemons_silver_seed0.jpg" width="1568" height="606" loading="lazy" alt="Three paintings of lemons, a silver cup and a pewter plate: SDXL base, LoRA rank 16, and the EctoQuant plate"><figcaption>Lemons, a silver cup and a pewter plate</figcaption></figure>
+          <figure><img src="assets/image/pdstillx_teapot_bread_seed0.jpg" width="1568" height="606" loading="lazy" alt="Three paintings of a teapot and bread: SDXL base, LoRA rank 16, and the EctoQuant plate"><figcaption>A teapot and bread</figcaption></figure>
+          <figure><img src="assets/image/control_no_trigger_seed0.jpg" width="1568" height="606" loading="lazy" alt="Control: three paintings of flowers in a vase, prompted without the trigger word: SDXL base, LoRA rank 16, and the EctoQuant plate"><figcaption>Control, without the trigger word</figcaption></figure>
+        </div>
+        <p class="note"><strong>Control &amp; ComfyUI:</strong> the flowers prompt leaves out the trigger word <span class="mono">pdstillx</span>, yet both adapters still pull the picture toward the training paintings. The style leaks past the trigger for the LoRA and the plate alike, so the trigger word alone does not switch it off. The plate also trained 2.5 times longer (71 min against 28 min). A ComfyUI loader node is included in <span class="mono">comfyui_ectoquant_plate/</span> in the GitHub repo.</p>
+        <a class="pill pill-light" href="https://huggingface.co/EctoSpace/SDXL-StillLife-EctoQuant" target="_blank" rel="noopener">Download the still-life plate on Hugging Face</a>
+      </section>
+
+      <section class="panel solid" id="apps" aria-labelledby="apps-title">
+        <h2 id="apps-title">Where this could go</h2>
+        <p class="muted">Ideas, not products. Each follows from a measured property.</p>
+        <div class="cgrid three">
+          <div class="ccard"><svg class="cic" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="8" width="30" height="22" rx="3"/><path d="M5 14 H35"/><path class="w" d="M16 22 l4 -4 l4 4"/></svg><b>Skills in the browser</b><p>Swap skills on a small WebGPU model in a moment.</p></div>
+          <div class="ccard"><svg class="cic" viewBox="0 0 40 40" aria-hidden="true"><rect x="12" y="4" width="16" height="32" rx="3"/><rect class="w" x="16" y="12" width="8" height="6" rx="1"/><rect class="w" x="16" y="21" width="8" height="6" rx="1"/></svg><b>Offline skill packs</b><p>One model on a phone, many skills under 2 MiB each.</p></div>
+          <div class="ccard"><svg class="cic" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L33 9 V19 C33 27 27 33 20 36 C13 33 7 27 7 19 V9 Z"/><path class="w" d="M14 20 l4 4 l8 -8"/></svg><b>Verified tools</b><p>A skill that loads only on the exact model it was approved for.</p></div>
+        </div>
+      </section>
+
+      <section class="panel solid" id="download" aria-labelledby="dl-title">
+        <h2 id="dl-title">Download test cartridges</h2>
+        <div class="dl">
+          <div class="dlcard">
+            <h3>CC0 solo piano plate</h3>
+            <p class="muted">1.52 MiB · ACE-Step 1.5 Turbo · CC0 Chopin recordings</p>
+            <a class="pill pill-light" href="https://huggingface.co/EctoSpace/ACE-Step-CC0-Piano-EctoQuant" target="_blank" rel="noopener">Download on Hugging Face</a>
+            <p class="muted">Needs an NVIDIA GPU and a clone of ACE-Step 1.5 with its own environment set up. Run from the downloaded folder with that environment's Python; the model card names the ACE-Step commit that reproduces the samples exactly. Add <span class="mono">--no-plate</span> for the base model.</p>
+            <pre class="cmd"><button class="copy" type="button">Copy</button>python infer.py --ace-root PATH_TO_ACE_STEP --prompt "pdpianox, solo piano, slow and gentle nocturne, instrumental" --seed 11 --out nocturne.wav</pre>
+          </div>
+          <div class="dlcard">
+            <h3>Qwen3.5-9B identity cartridge</h3>
+            <p class="muted">4.5 KiB · all angles zero · bound to build 48082950 · Mac Metal &amp; Win11/WSL2 CUDA</p>
+            <a class="pill pill-light" href="https://huggingface.co/EctoSpace/Qwen3.5-9B-EctoQuant" target="_blank" rel="noopener">Download on Hugging Face</a>
+            <pre class="cmd"><button class="copy" type="button">Copy</button>uv run ectoquant chat --model models/qwen3.5-9b --ecpl models/qwen3.5-9b/identity.ecpl --temperature 0</pre>
+          </div>
+          <div class="dlcard">
+            <h3>Qwen3.8-27B identity cartridge</h3>
+            <p class="muted">10.6 KiB · all angles zero · output must match a run without it</p>
+            <a class="pill pill-light" href="https://huggingface.co/EctoSpace/Qwen3.8-27B-EctoQuant" target="_blank" rel="noopener">Download on Hugging Face</a>
+            <pre class="cmd"><button class="copy" type="button">Copy</button>native/build/ectoquant run --model models/qwen3.8-27b-v2.ecqf --ecpl models/identity.ecpl --tokenizer-dir sidecars/qwen3.8-27b --prompt "Write a Python function is_prime(n)." --max-tokens 64</pre>
+          </div>
+        </div>
+        <p class="note"><strong>Next up (v0.2):</strong> one-command <span class="mono">ectoquant train</span> with automated drift and int8 health gates calibrated across 3 seeds on Qwen3.5-9B, with an honest prompt-only control reported beside every cartridge.</p>
+      </section>
+    </main>
+
+    <footer class="wrap foot">
+      <img class="logo-round" src="assets/ecto-ball.webp" alt="" width="26" height="26">
+      <span>EctoSpace, Dublin. © 2026 Björn Roman Kohlberger</span>
+      <a href="https://ectospace.com/">Home</a>
+      <a href="https://ectospace.com/about.html">About Me</a>
+      <p class="foot-note">Support the work on <a href="https://buymeacoffee.com/bjorok" target="_blank" rel="noopener">Buy Me a Coffee</a>. Open to remote roles in AI inference and systems engineering.</p>
+    </footer>
+  </div>
+  <script src="cart.js"></script>
+</body>
+</html>

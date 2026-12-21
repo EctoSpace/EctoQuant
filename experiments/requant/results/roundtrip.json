@@ -1,0 +1,29 @@
+[
+ {
+  "module": "model.layers.54.linear_attn.in_proj_qkv",
+  "bits": 3,
+  "seed_match": true,
+  "block_match": true,
+  "qweight_word_match": 0.9999989827473958,
+  "scales_max_abs_diff": 0.00067138671875,
+  "zeros_max_abs_diff": 0.00238037109375
+ },
+ {
+  "module": "model.layers.54.linear_attn.in_proj_z",
+  "bits": 3,
+  "seed_match": true,
+  "block_match": true,
+  "qweight_word_match": 1.0,
+  "scales_max_abs_diff": 7.62939453125e-06,
+  "zeros_max_abs_diff": 0.0
+ },
+ {
+  "module": "model.layers.54.linear_attn.out_proj",
+  "bits": 3,
+  "seed_match": true,
+  "block_match": true,
+  "qweight_word_match": 0.9999986436631945,
+  "scales_max_abs_diff": 0.00058746337890625,
+  "zeros_max_abs_diff": 0.0020751953125
+ }
+]

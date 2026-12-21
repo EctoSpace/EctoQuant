@@ -1,0 +1,71 @@
+{
+ "slice": {
+  "source": "Salesforce/wikitext wikitext-2-raw-v1 test (datasets fingerprint a546b4f663437d1a)",
+  "max_chars": 32000,
+  "chars": 32340,
+  "max_tokens": 1024,
+  "tokens": 1024,
+  "seq_len": 512,
+  "stride": 512,
+  "windows": [
+   [
+    0,
+    512
+   ],
+   [
+    512,
+    1024
+   ]
+  ],
+  "text_sha256": "cbfad240d81a3c06db13420c44554ed206206e88daa543ef2f4d9d244fbc73d1",
+  "ids_sha256": "f71bc4ced66532f97923ec480d7c7386474f489f9902bc4fd51c32f4f22560d2"
+ },
+ "upstream": {
+  "hsos_v3_ppl": 8.0249,
+  "dense_bf16_ppl": 7.5686
+ },
+ "runners": {
+  "ectoquant_native": {
+   "nll_sum": 2127.1510051068267,
+   "n_pred": 1022,
+   "ppl": 8.015370908212024,
+   "seconds": 15.77286982536316
+  },
+  "ectoquant_native_fast_prefill": {
+   "nll_sum": 2127.1971365839363,
+   "n_pred": 1022,
+   "ppl": 8.015732717649321,
+   "seconds": 13.55845594406128
+  },
+  "llama_cpp_gguf": {
+   "n_vocab": 248320,
+   "n_ids": 1024,
+   "window": 512,
+   "gguf_tokenizer_ids": 7323,
+   "gguf_tokenizer_matching_prefix": 1024,
+   "gguf_tokenizer_matches_ids": true,
+   "windows": [
+    {
+     "begin": 0,
+     "n_pred": 511,
+     "nll_sum": 926.6268075493
+    },
+    {
+     "begin": 512,
+     "n_pred": 511,
+     "nll_sum": 1149.4988122656
+    }
+   ],
+   "n_pred": 1022,
+   "nll_sum": 2076.125619815,
+   "ppl": 7.625013,
+   "seconds": 18.517976999282837,
+   "gguf": "Qwen3.8-27B-UD-Q4_K_XL.gguf"
+  },
+  "ectoquant_reference_mlx": {
+   "nll_sum": 2127.151566957018,
+   "n_pred": 1022,
+   "ppl": 8.015375314708029
+  }
+ }
+}

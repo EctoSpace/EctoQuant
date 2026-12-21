@@ -1,0 +1,19 @@
+{
+ "prompt_tokens": 42,
+ "new_tokens": 8,
+ "first_token_seconds": 1.361871125001926,
+ "decode_tok_per_s": 15.421235158253635,
+ "mlx_generation_tps": 18.092431987103456,
+ "mlx_peak_memory_gb": 15.48097707,
+ "output_ids": [
+  71093,
+  12305,
+  198,
+  727,
+  10562,
+  87682,
+  1494,
+  40798
+ ],
+ "text": "```python\ndef merge_intervals(intervals"
+}

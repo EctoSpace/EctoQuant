@@ -1,0 +1,80 @@
+{
+ "file": "HSOS3/Qwen__Qwen3.8-27B_hsos_v3/model.hsos3",
+ "kind": "hsos3",
+ "file_bytes": 14085117056,
+ "header": {
+  "magic": "b'HSOS3\\x00\\x00\\x00'",
+  "version": 1,
+  "alignment": 128,
+  "tensor_count": 2066,
+  "data_offset": 128,
+  "file_size": 14085117056,
+  "tensor_table_sha256": "31760e459e7b48e368dccff2b0f1fcf6c32bb55dde21bb2accfbec11d47bb6af",
+  "manifest_path": "HSOS3/Qwen__Qwen3.8-27B_hsos_v3/manifest.json"
+ },
+ "tensors_total": 2066,
+ "tensors_model": 2054,
+ "tensors_rademacher": 12,
+ "modules": {
+  "int8_embedding": 1,
+  "dense": 449,
+  "qlinear": 401
+ },
+ "dtypes": {
+  "u8": 12,
+  "u32": 401,
+  "f16": 803,
+  "i8": 1,
+  "bf16": 449,
+  "f32": 400
+ },
+ "params": {
+  "total_weight_params": 26895998464,
+  "qlinear": 25598361600,
+  "qlinear_by_bits": {
+   "3": {
+    "params": 6800015360,
+    "bytes": 2762506240,
+    "modules": 183
+   },
+   "4": {
+    "params": 18798346240,
+    "bytes": 9986621440,
+    "modules": 218
+   }
+  },
+  "int8_embedding": 1271398400,
+  "dense_bf16": 26238464,
+  "phase_angles_f32": 2899968,
+  "phase_plates": 400,
+  "nonzero_phase_angles": 0
+ },
+ "bytes": {
+  "qlinear": 12749127680,
+  "embedding": 1271895040,
+  "dense": 52476928,
+  "phase_plates": 11599872,
+  "rademacher": 14336,
+  "alignment_padding": 3072
+ },
+ "provenance": {
+  "model_id": "Qwen/Qwen3.8-27B",
+  "hf_architecture": "Qwen3_5ForCausalLM (text model of Qwen3.8-27B)",
+  "base_fingerprint": "31760e459e7b48e368dccff2b0f1fcf6c32bb55dde21bb2accfbec11d47bb6af",
+  "hf_revision": null,
+  "hf_revision_note": "not recorded by the HS-OS v3 converter",
+  "sidecar_sha256": {
+   "config.json": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab",
+   "tokenizer.json": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3",
+   "tokenizer_config.json": "207c03c41a06a9c3b0cc527d8a56115159c1eac6b59a4ffae85b646e773d074e",
+   "chat_template.jinja": "af16f654968d47d09a6c604e00370b12dbc21f76456f59c9e98b82e84d9f6375",
+   "generation_config.json": "e70c136c1b78ddc1fb0905bac8e733a4dc448d4f852a5dd75143fffc70be550e",
+   "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+   "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d"
+  }
+ },
+ "deep": null,
+ "seconds": 0.12,
+ "checks_passed": 18941,
+ "failures": []
+}

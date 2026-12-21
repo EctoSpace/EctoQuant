@@ -1,0 +1,101 @@
+{
+ "model": "qwen3.8-27b-v2.ecqf",
+ "text": "The Butterfly rotation keeps the norm of every vector, so stacking two of them",
+ "sets": {
+  "base": [],
+  "a": [
+   "test_a.ecpl"
+  ],
+  "b": [
+   "test_b.ecpl"
+  ],
+  "a+b": [
+   "test_a.ecpl",
+   "test_b.ecpl"
+  ],
+  "b+a": [
+   "test_b.ecpl",
+   "test_a.ecpl"
+  ],
+  "a+b+c": [
+   "test_a.ecpl",
+   "test_b.ecpl",
+   "test_c.ecpl"
+  ]
+ },
+ "load_seconds": 3.34,
+ "swaps": [
+  "a",
+  "a+b",
+  "base",
+  "b+a",
+  "a",
+  "a+b+c",
+  "b",
+  "a+b",
+  "base"
+ ],
+ "swap_ms_median": 2.2,
+ "swap_ms_max": 3.8,
+ "repeat_sets_identical": true,
+ "base_after_swaps_identical": true,
+ "fresh": {
+  "base": true,
+  "a": true,
+  "b": true,
+  "a+b": true,
+  "b+a": true,
+  "a+b+c": true
+ },
+ "reference": {
+  "base": {
+   "positions": 15,
+   "max_abs_logit_diff_top10": 5.5485961915735516e-05,
+   "top1_agree": 15,
+   "top10_set_agree": 15
+  },
+  "a": {
+   "positions": 15,
+   "max_abs_logit_diff_top10": 4.618701171921202e-05,
+   "top1_agree": 15,
+   "top10_set_agree": 15
+  },
+  "b": {
+   "positions": 15,
+   "max_abs_logit_diff_top10": 5.1419067382596495e-05,
+   "top1_agree": 15,
+   "top10_set_agree": 15
+  },
+  "a+b": {
+   "positions": 15,
+   "max_abs_logit_diff_top10": 6.636352539146628e-05,
+   "top1_agree": 15,
+   "top10_set_agree": 15
+  },
+  "b+a": {
+   "positions": 15,
+   "max_abs_logit_diff_top10": 4.794793701101696e-05,
+   "top1_agree": 15,
+   "top10_set_agree": 15
+  },
+  "a+b+c": {
+   "positions": 15,
+   "max_abs_logit_diff_top10": 6.534606933428222e-05,
+   "top1_agree": 15,
+   "top10_set_agree": 15
+  }
+ },
+ "order_effect": {
+  "positions": 15,
+  "max_abs_logit_diff_top10": 0.022221999999999298,
+  "top1_agree": 15,
+  "top10_set_agree": 13
+ },
+ "norm_drift": {
+  "module": "model.layers.54.mlp.down_proj",
+  "vectors": 64,
+  "max_relative_norm_change": 1.1920928955078125e-07,
+  "mean_relative_norm_change": 1.1175870895385742e-08
+ },
+ "pass": true
+}

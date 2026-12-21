@@ -1,0 +1,17 @@
+{
+ "name": "riskbound",
+ "repo": "naplesblue/riskbound",
+ "preamble": "This is about the Python package riskbound (github.com/naplesblue/riskbound). Reply with the exact name or value only, no explanation.",
+ "questions": [
+  {"q": "What is the name of riskbound's default preset?", "accept": [["vf75"]]},
+  {"q": "What date is riskbound's ANCHOR constant, the start of the expanding sigma_tgt window?", "accept": [["2019-06-01"]]},
+  {"q": "Which function in riskbound's rules.py decides whether a new target weight differs enough from the last one to trade, and what threshold does it use?", "accept": [["should_rebalance"], ["0.10", "0.1", "10%"]]},
+  {"q": "Which environment variable sets riskbound's price cache directory?", "accept": [["RISKBOUND_CACHE_DIR"]]},
+  {"q": "Which function in riskbound's compute.py returns the target weight of one symbol at its last settled bar?", "accept": [["compute_symbol"]]},
+  {"q": "What config_status string does riskbound report for its default preset?", "accept": [["untested_parameters"]]},
+  {"q": "What is the name of the constant in riskbound's rules.py that sets how many daily returns the sigma_hat volatility window uses?", "accept": [["SIG_N"]]},
+  {"q": "Which two functions of riskbound.harness do the riskbound docs say to reuse for evaluating your own rule?", "accept": [["evaluate_overlay"], ["evaluate_segments"]]},
+  {"q": "What exception does riskbound's data.py raise when the download time budget runs out?", "accept": [["BudgetExceeded"]]},
+  {"q": "What is the name of the tuple constant in riskbound's evidence.py that lists the 25 tickers of the backtest?", "accept": [["BACKTEST_UNIVERSE"]]}
+ ]
+}

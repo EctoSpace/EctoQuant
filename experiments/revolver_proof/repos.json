@@ -1,0 +1,4 @@
+{
+ "riskbound": {"repo": "naplesblue/riskbound", "url": "https://github.com/naplesblue/riskbound", "commit": "07abd668b06f62f0d44a4d45c9b13e9471809b83", "license": "MIT", "language": "Python", "created": "2026-10-07"},
+ "musym": {"repo": "tensordyne-ai/musym", "url": "https://github.com/tensordyne-ai/musym", "commit": "c05d86dca88a8784975a3f016f7fb358400f6a52", "license": "Apache-2.0", "language": "C++", "created": "2026-12-11"}
+}

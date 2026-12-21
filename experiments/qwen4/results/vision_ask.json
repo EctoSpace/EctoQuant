@@ -1,0 +1,74 @@
+{
+ "model": "models/qwen4-35b-a3b.ecqf",
+ "vision_sidecar": "models/qwen4-35b-a3b.sidecars/vision.ecqf",
+ "greedy": true,
+ "thinking": false,
+ "pass": 2,
+ "n": 4,
+ "rows": [
+  {
+   "image": "red_circle.png",
+   "question": "Describe this image in one sentence.",
+   "answer": "The image shows a simple, flat design of a red circle centered on a white background. The circle is solid in color with no additional details or textures, and the overall composition is minimalistic and clean.",
+   "pass": true,
+   "grid": [
+    1,
+    28,
+    28
+   ],
+   "encode_s": 0.4,
+   "prompt_tokens": 228,
+   "image_tokens": 196,
+   "prefill_s": 14.57,
+   "decode_tok_s": 20.52
+  },
+  {
+   "image": "red_circle.png",
+   "question": "What shape is in this image, and what color is it? Answer in a few words.",
+   "answer": "circle",
+   "pass": false,
+   "grid": [
+    1,
+    28,
+    28
+   ],
+   "encode_s": 0.4,
+   "prompt_tokens": 240,
+   "image_tokens": 196,
+   "prefill_s": 0.58,
+   "decode_tok_s": 31.33
+  },
+  {
+   "image": "count_squares.png",
+   "question": "How many blue squares are in the image? Reply with a number only.",
+   "answer": "5",
+   "pass": true,
+   "grid": [
+    1,
+    24,
+    32
+   ],
+   "encode_s": 0.5,
+   "prompt_tokens": 232,
+   "image_tokens": 192,
+   "prefill_s": 0.54,
+   "decode_tok_s": 32.49
+  },
+  {
+   "image": "text_code.png",
+   "question": "What text is written in the image? Reply with the text only.",
+   "answer": "QX4171",
+   "pass": false,
+   "grid": [
+    1,
+    16,
+    32
+   ],
+   "encode_s": 0.3,
+   "prompt_tokens": 167,
+   "image_tokens": 128,
+   "prefill_s": 0.41,
+   "decode_tok_s": 31.61
+  }
+ ]
+}

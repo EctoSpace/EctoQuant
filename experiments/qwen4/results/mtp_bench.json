@@ -1,0 +1,23 @@
+{
+ "plain": {
+  "prompt_tokens": 34,
+  "ttft_s": 0.118,
+  "prefill_tok_s": 288.8,
+  "new_tokens": 256,
+  "decode_tok_s": 34.27
+ },
+ "k1": {
+  "prompt_tokens": 34,
+  "prefill_s": 0.12,
+  "new_tokens": 256,
+  "decode_tok_s": 41.47,
+  "drafts_per_pass": 1,
+  "acceptance": 0.803,
+  "tokens_per_pass": 1.8,
+  "same_tokens_as_plain": 14,
+  "speedup": 1.21
+ },
+ "peak_mem_GiB": 20.91,
+ "prompt": "Write a short explanation of how a bicycle gear system works.",
+ "max_new": 256
+}

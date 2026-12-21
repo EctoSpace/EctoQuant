@@ -1,0 +1,17 @@
+{
+ "pass": true,
+ "fingerprint_match": true,
+ "region_hash_match": true,
+ "data_end_match": true,
+ "data_bytes_match": true,
+ "out": "experiments/qwen35_9b/work/attn_gptq/identity_test.ecqf",
+ "bytes": 5017177344,
+ "src_bytes": 5017177344,
+ "requantized_modules": 0,
+ "base_fingerprint": "f566de227a652c840fd722ca940970c8336252c607813c5234da8fe4ce3f2536",
+ "tensor_region_sha256": "fdce48761bfff56cdab82b525dbdd6628c1a8fa818e9b9056503586a9279d15b",
+ "src_fingerprint": "f566de227a652c840fd722ca940970c8336252c607813c5234da8fe4ce3f2536",
+ "src_tensor_region_sha256": "fdce48761bfff56cdab82b525dbdd6628c1a8fa818e9b9056503586a9279d15b",
+ "data_end": 5016855680,
+ "src_data_end": 5016855680
+}

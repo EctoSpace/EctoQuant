@@ -1,0 +1,63 @@
+{
+ "protocol": {
+  "source": "Salesforce/wikitext wikitext-2-raw-v1 test (datasets fingerprint a546b4f663437d1a)",
+  "rows_total": 4358,
+  "rows_kept": 2043,
+  "chars": 1261470,
+  "text_sha256": "3e5a50e0bb6e8ad55ee4aa7a80f34c45b5a4403424bd8e1bde76a20196d5585f",
+  "ids": 290185,
+  "ids_sha256": "97b57c6b0dacca60557e3ecdb9ae8b85ba97c36e9a34aae5fe2595a0de37abf6",
+  "first_1024_ids_sha256": "f71bc4ced66532f97923ec480d7c7386474f489f9902bc4fd51c32f4f22560d2",
+  "first_1024_equal_m3_slice": true,
+  "seq_len": 512,
+  "stride": 512,
+  "windows": 567,
+  "predictions": 289618
+ },
+ "scopes": {
+  "full": {
+   "ectoquant_native [qwen3.5-9b]": {
+    "ppl": 10.750202051939896,
+    "n_pred": 289618,
+    "seconds": 1437.4131529331207,
+    "ids_sha256": "97b57c6b0dacca60557e3ecdb9ae8b85ba97c36e9a34aae5fe2595a0de37abf6"
+   },
+   "gguf:Qwen3.5-9B-BF16.gguf": {
+    "ppl": 9.725236522500968,
+    "n_pred": 289618,
+    "seconds": 1174.1322119235992,
+    "ids_sha256": "97b57c6b0dacca60557e3ecdb9ae8b85ba97c36e9a34aae5fe2595a0de37abf6",
+    "ratio_vs_native": 0.9046561613924299,
+    "ratio_ci95": [
+     0.9021553823124044,
+     0.9073655213236641
+    ],
+    "differs_from_native": true
+   },
+   "gguf:Qwen3.5-9B-IQ4_XS.gguf": {
+    "ppl": 9.825291621247032,
+    "n_pred": 289618,
+    "seconds": 1075.3035731315613,
+    "ids_sha256": "97b57c6b0dacca60557e3ecdb9ae8b85ba97c36e9a34aae5fe2595a0de37abf6",
+    "ratio_vs_native": 0.9139634375033947,
+    "ratio_ci95": [
+     0.9113444079824784,
+     0.9166689222962424
+    ],
+    "differs_from_native": true
+   },
+   "gguf:Qwen3.5-9B-Q4_K_M.gguf": {
+    "ppl": 9.87134355579481,
+    "n_pred": 289618,
+    "seconds": 1151.7498586177826,
+    "ids_sha256": "97b57c6b0dacca60557e3ecdb9ae8b85ba97c36e9a34aae5fe2595a0de37abf6",
+    "ratio_vs_native": 0.9182472578748887,
+    "ratio_ci95": [
+     0.9157480559748367,
+     0.9208591474385304
+    ],
+    "differs_from_native": true
+   }
+  }
+ }
+}

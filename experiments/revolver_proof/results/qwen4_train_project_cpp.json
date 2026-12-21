@@ -1,0 +1,32 @@
+{
+ "out": "project_cpp.ecpl",
+ "bytes": 193235,
+ "plated_inputs": 73,
+ "angles": 154624,
+ "held_out_exact_before": 0,
+ "held_out_exact_after": 3,
+ "held_out": 60,
+ "held_out_token_acc_before": 0.4045207025613099,
+ "held_out_token_acc_after": 0.8386833476311014,
+ "final_loss": 0.8557341181486845,
+ "peak_memory_gib": 10.6,
+ "load_seconds": 37.1,
+ "cache_seconds": 129.1,
+ "train_seconds": 769.1,
+ "total_seconds": 952.5,
+ "meta": {
+  "name": "project_cpp",
+  "trainer": "trainer/train_cartridge_qwen4.py",
+  "examples": 539,
+  "heldout": 60,
+  "first_layer": 30,
+  "lr": 0.001,
+  "epochs": 2,
+  "anchor_kl": 1.0,
+  "seed": 0,
+  "steps": 216,
+  "max_len": 512,
+  "data_sha256_16": "0ff4235ee1fe78a0",
+  "repo": "tensordyne-ai/musym"
+ }
+}

@@ -1,0 +1,5 @@
+loaded models/qwen3.8-27b.ecqf in 1.4 s, peak RSS 25.03 GiB
+In transformer inference, the KV cache stores the pre-computed Key and Value tensors from previous decoding steps, eliminating the need to recalculate them for every new token. By reusing these cached values, the model only needs to compute the attention mechanisms for the single new token being generated, rather than processing the entire sequence from scratch. This drastically reduces the computational complexity per step from quadratic to linear with respect to the sequence length. Consequently, this optimization significantly accelerates autoregressive generation by minimizing redundant matrix multiplications and memory access overhead.<|im_end|>
+
+prompt 36 tok, first token 0.96 s, decode 10.42 tok/s, peak RSS 25.14 GiB
+top-10 at first step: 623:24.813, 32:24.746, 15542:23.684, 760:22.455, 4350:19.399, 79852:19.336, 44812:19.210, 1536:18.389, 42:17.630, 1206:17.396

@@ -1,0 +1,119 @@
+{
+ "protocol": {
+  "source": "Salesforce/wikitext wikitext-2-raw-v1 test (datasets fingerprint a546b4f663437d1a)",
+  "rows_total": 4358,
+  "rows_kept": 2043,
+  "chars": 1261470,
+  "text_sha256": "3e5a50e0bb6e8ad55ee4aa7a80f34c45b5a4403424bd8e1bde76a20196d5585f",
+  "ids": 290185,
+  "ids_sha256": "97b57c6b0dacca60557e3ecdb9ae8b85ba97c36e9a34aae5fe2595a0de37abf6",
+  "first_1024_ids_sha256": "f71bc4ced66532f97923ec480d7c7386474f489f9902bc4fd51c32f4f22560d2",
+  "first_1024_equal_m3_slice": true,
+  "seq_len": 512,
+  "stride": 512,
+  "windows": 567,
+  "predictions": 289618
+ },
+ "scopes": {
+  "slice": {
+   "ectoquant_native": {
+    "ppl": 8.015370908212024,
+    "n_pred": 1022,
+    "seconds": 14.105185747146606,
+    "ids_sha256": "f71bc4ced66532f97923ec480d7c7386474f489f9902bc4fd51c32f4f22560d2"
+   },
+   "ectoquant_native_fast_prefill": {
+    "ppl": 8.015732717649321,
+    "n_pred": 1022,
+    "seconds": 13.82506775856018,
+    "ids_sha256": "f71bc4ced66532f97923ec480d7c7386474f489f9902bc4fd51c32f4f22560d2"
+   },
+   "gguf:Qwen3.8-27B-UD-IQ4_XS.gguf": {
+    "ppl": 7.653802598792626,
+    "n_pred": 1022,
+    "seconds": 28.11075210571289,
+    "ids_sha256": "f71bc4ced66532f97923ec480d7c7386474f489f9902bc4fd51c32f4f22560d2"
+   },
+   "gguf:Qwen3.8-27B-UD-Q4_K_XL.gguf": {
+    "ppl": 7.625013326799886,
+    "n_pred": 1022,
+    "seconds": 29.928026914596558,
+    "ids_sha256": "f71bc4ced66532f97923ec480d7c7386474f489f9902bc4fd51c32f4f22560d2"
+   },
+   "mlx:Qwen3.8-27B-4bit-mlx": {
+    "ppl": 7.9402581895687865,
+    "n_pred": 1022,
+    "seconds": 13.984447240829468,
+    "ids_sha256": "f71bc4ced66532f97923ec480d7c7386474f489f9902bc4fd51c32f4f22560d2"
+   }
+  },
+  "full": {
+   "ectoquant_native": {
+    "ppl": 8.829672993940058,
+    "n_pred": 289618,
+    "seconds": 7652.701438903809,
+    "ids_sha256": "97b57c6b0dacca60557e3ecdb9ae8b85ba97c36e9a34aae5fe2595a0de37abf6"
+   },
+   "ectoquant_native_fast_prefill": {
+    "ppl": 8.829732534813493,
+    "n_pred": 289618,
+    "seconds": 3838.005989074707,
+    "ids_sha256": "97b57c6b0dacca60557e3ecdb9ae8b85ba97c36e9a34aae5fe2595a0de37abf6",
+    "ratio_vs_native": 1.0000067432705018,
+    "ratio_ci95": [
+     1.0000012098445086,
+     1.0000123555850366
+    ],
+    "differs_from_native": true
+   },
+   "ectoquant_native [qwen3.8-27b-v2]": {
+    "ppl": 8.640745746049253,
+    "n_pred": 289618,
+    "seconds": 4580.51637506485,
+    "ids_sha256": "97b57c6b0dacca60557e3ecdb9ae8b85ba97c36e9a34aae5fe2595a0de37abf6",
+    "ratio_vs_native": 0.9786031432850946,
+    "ratio_ci95": [
+     0.9767301860588543,
+     0.9804556197311208
+    ],
+    "differs_from_native": true
+   },
+   "gguf:Qwen3.8-27B-UD-IQ4_XS.gguf": {
+    "ppl": 8.49389582185419,
+    "n_pred": 289618,
+    "seconds": 6872.307812690735,
+    "ids_sha256": "97b57c6b0dacca60557e3ecdb9ae8b85ba97c36e9a34aae5fe2595a0de37abf6",
+    "ratio_vs_native": 0.9619717318731603,
+    "ratio_ci95": [
+     0.9597631681946747,
+     0.9641776528424831
+    ],
+    "differs_from_native": true
+   },
+   "gguf:Qwen3.8-27B-UD-Q4_K_XL.gguf": {
+    "ppl": 8.40689136939502,
+    "n_pred": 289618,
+    "seconds": 3699.4784598350525,
+    "ids_sha256": "97b57c6b0dacca60557e3ecdb9ae8b85ba97c36e9a34aae5fe2595a0de37abf6",
+    "ratio_vs_native": 0.9521180880837603,
+    "ratio_ci95": [
+     0.949901816782203,
+     0.9543043660769167
+    ],
+    "differs_from_native": true
+   },
+   "mlx:Qwen3.8-27B-4bit-mlx": {
+    "ppl": 8.647663067141409,
+    "n_pred": 289618,
+    "seconds": 2623.0077769756317,
+    "ids_sha256": "97b57c6b0dacca60557e3ecdb9ae8b85ba97c36e9a34aae5fe2595a0de37abf6",
+    "ratio_vs_native": 0.9793865608699704,
+    "ratio_ci95": [
+     0.9770184988453036,
+     0.9817929847410426
+    ],
+    "differs_from_native": true
+   }
+  }
+ }
+}

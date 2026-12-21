@@ -1,0 +1,26 @@
+{
+ "runner": "ectoquant_native_fast_prefill",
+ "scope": "slice",
+ "ids": 1024,
+ "ids_sha256": "f71bc4ced66532f97923ec480d7c7386474f489f9902bc4fd51c32f4f22560d2",
+ "n_pred": 1022,
+ "nll_sum": 2127.1971365839363,
+ "ppl": 8.015732717649321,
+ "seconds": 13.82506775856018,
+ "windows": [
+  {
+   "begin": 0,
+   "n_pred": 511,
+   "nll_sum": 948.4311719087772,
+   "seconds": 6.931495904922485
+  },
+  {
+   "begin": 512,
+   "n_pred": 511,
+   "nll_sum": 1178.7659646751592,
+   "seconds": 6.893157958984375
+  }
+ ],
+ "fast_prefill": true,
+ "process": "one process, libectoquant ecq_score_ids per window"
+}

@@ -1,0 +1,66 @@
+$ llama-completion -m ./models/baselines/Qwen3.8-27B-UD-IQ4_XS.gguf -f reports/fair_baselines/sessions/iq4xs/prompt1.txt -n 256 --temp 0 -ngl 999 -c 4096 --no-warmup -no-cnv --no-display-prompt
+--- stdout
+Sunlight looks white, but it’s actually a mix of all colors. When this light hits Earth’s atmosphere, it bumps into gas molecules. Shorter wavelengths, like blue and violet, scatter in all directions much more easily than longer wavelengths, like red and orange. This is called Rayleigh scattering. Because blue scatters so widely, it fills the sky, making it look blue to our eyes.
+
+Sunsets are red because the sun is low on the horizon. Its light has to travel through a much thicker layer of atmosphere to reach you. During this long journey, most of the blue and green light gets scattered away before it reaches your eyes. Only the longer, redder wavelengths survive the trip, painting the sky in shades of orange and red. So, the same scattering process that makes the daytime sky blue is responsible for the vibrant colors of the sunset. [end of text]
+
+
+
+--- stderr
+0.00.197.297 I llama_completion: llama backend init
+0.00.197.307 I llama_completion: load the model and apply lora adapter, if any
+0.00.676.994 W model has unused tensor blk.64.attn_norm.weight (size = 20480 bytes) -- ignoring
+0.00.677.004 W model has unused tensor blk.64.post_attention_norm.weight (size = 20480 bytes) -- ignoring
+0.00.677.015 W model has unused tensor blk.64.attn_q.weight (size = 51609600 bytes) -- ignoring
+0.00.677.018 W model has unused tensor blk.64.attn_k.weight (size = 5570560 bytes) -- ignoring
+0.00.677.022 W model has unused tensor blk.64.attn_v.weight (size = 5570560 bytes) -- ignoring
+0.00.677.038 W model has unused tensor blk.64.attn_output.weight (size = 25804800 bytes) -- ignoring
+0.00.677.044 W model has unused tensor blk.64.attn_q_norm.weight (size = 1024 bytes) -- ignoring
+0.00.677.048 W model has unused tensor blk.64.attn_k_norm.weight (size = 1024 bytes) -- ignoring
+0.00.677.052 W model has unused tensor blk.64.ffn_gate.weight (size = 73113600 bytes) -- ignoring
+0.00.677.057 W model has unused tensor blk.64.ffn_down.weight (size = 73113600 bytes) -- ignoring
+0.00.677.061 W model has unused tensor blk.64.ffn_up.weight (size = 73113600 bytes) -- ignoring
+0.00.677.067 W model has unused tensor blk.64.nextn.eh_proj.weight (size = 43008000 bytes) -- ignoring
+0.00.677.072 W model has unused tensor blk.64.nextn.enorm.weight (size = 20480 bytes) -- ignoring
+0.00.677.078 W model has unused tensor blk.64.nextn.hnorm.weight (size = 20480 bytes) -- ignoring
+0.00.677.091 W model has unused tensor blk.64.nextn.shared_head_norm.weight (size = 20480 bytes) -- ignoring
+0.06.302.226 I cmn          init: llama threadpool init, n_threads = 10
+0.06.307.860 I 
+0.06.307.879 I system_info: n_threads = 10 (n_threads_batch = 10) / 14 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.06.307.881 I 
+0.06.308.145 I sampler seed: 4294967295
+0.06.308.152 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.06.308.177 I sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.06.308.180 I generate: n_ctx = 4096, n_batch = 2048, n_predict = 256, n_keep = 0
+0.06.308.180 I 
+0.24.137.733 I common_perf_print:    sampling time =      71.33 ms
+0.24.137.734 I common_perf_print:    samplers time =      35.97 ms /   212 tokens
+0.24.137.736 I common_perf_print:        load time =     549.36 ms
+0.24.137.737 I common_perf_print: prompt eval time =     549.02 ms /    36 tokens (   15.25 ms per token,    65.57 tokens per second)
+0.24.137.740 I common_perf_print:        eval time =   17202.64 ms /   175 runs   (   98.30 ms per token,    10.17 tokens per second)
+0.24.137.741 I common_perf_print:       total time =   17829.88 ms /   211 tokens
+0.24.137.742 I common_perf_print: unaccounted time =       6.90 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+0.24.137.742 I common_perf_print:    graphs reused =        174
+0.24.137.742 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)
+       24.37 real         1.25 user         1.68 sys
+         14392180736  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               51952  page reclaims
+              865293  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  25  voluntary context switches
+               36435  involuntary context switches
+         25249808374  instructions retired
+          8102691999  cycles elapsed
+           640576816  peak memory footprint

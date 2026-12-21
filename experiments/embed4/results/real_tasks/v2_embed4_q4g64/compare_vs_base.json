@@ -1,0 +1,115 @@
+{
+ "base": "reports/real_tasks/qwen3.8-27b-v2",
+ "other": "experiments/embed4/results/real_tasks/v2_embed4_q4g64",
+ "suites": {
+  "global_mmlu": {
+   "accuracy_base": 0.736,
+   "accuracy_other": 0.736,
+   "accuracy_diff_ci95": [
+    -0.008,
+    0.006666666666666667
+   ],
+   "gained": 4,
+   "lost": 4,
+   "gold_logprob_mean_diff": -0.0013540802787238098,
+   "prompt_text_nll": {
+    "ratio": 1.0010601629625668,
+    "ci95": [
+     0.9978495544894105,
+     1.0044087477912131
+    ]
+   },
+   "prompt_text_nll_by_language": {
+    "de": {
+     "ratio": 1.0061115862004995,
+     "ci95": [
+      0.9974309596485884,
+      1.0149751342768534
+     ]
+    },
+    "es": {
+     "ratio": 0.9999550270550907,
+     "ci95": [
+      0.992880695141547,
+      1.0069641677235537
+     ]
+    },
+    "zh": {
+     "ratio": 1.0022841958450937,
+     "ci95": [
+      0.9973608630282024,
+      1.0070715882196613
+     ]
+    },
+    "ja": {
+     "ratio": 0.9997185582526318,
+     "ci95": [
+      0.9931783160460441,
+      1.0062895395310498
+     ]
+    },
+    "ar": {
+     "ratio": 0.9971598070135571,
+     "ci95": [
+      0.9902344993199379,
+      1.0040698566841852
+     ]
+    }
+   }
+  },
+  "gsm8k": {
+   "accuracy_base": 0.875,
+   "accuracy_other": 0.875,
+   "accuracy_diff_ci95": [
+    -0.02,
+    0.02
+   ],
+   "gained": 2,
+   "lost": 2,
+   "reference_nll": {
+    "ratio": 0.999045288998288,
+    "ci95": [
+     0.9987458173241469,
+     0.9993227026385172
+    ]
+   },
+   "identical_outputs": 150
+  },
+  "humaneval": {
+   "accuracy_base": 0.9390243902439024,
+   "accuracy_other": 0.9390243902439024,
+   "accuracy_diff_ci95": [
+    -0.018292682926829267,
+    0.018292682926829267
+   ],
+   "gained": 1,
+   "lost": 1,
+   "reference_nll": {
+    "ratio": 1.0002235701547735,
+    "ci95": [
+     0.9999140269735205,
+     1.00053839192773
+    ]
+   },
+   "identical_outputs": 151
+  },
+  "mmlu_pro": {
+   "accuracy_base": 0.617,
+   "accuracy_other": 0.612,
+   "accuracy_diff_ci95": [
+    -0.012,
+    0.002
+   ],
+   "gained": 4,
+   "lost": 9,
+   "gold_logprob_mean_diff": 0.005746649879863453,
+   "prompt_text_nll": {
+    "ratio": 0.9843645115352914,
+    "ci95": [
+     0.9798788537737858,
+     0.9894449824439845
+    ]
+   }
+  }
+ }
+}

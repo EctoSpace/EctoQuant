@@ -1,0 +1,27 @@
+$ native/build/ectoquant run --model models/qwen3.8-27b.ecqf --tokenizer-dir sidecars/qwen3.8-27b --ecpl models/identity.ecpl --prompt Explain in plain language why the sky is blue and sunsets are red, in about 150 words. --max-tokens 256 --json reports/fair_baselines/sessions/iq4xs_cool/native_p1_r2.json
+--- stdout
+Sunlight looks white, but it’s actually a mix of all colors. When it enters Earth’s atmosphere, it bumps into tiny gas molecules. Shorter wavelengths, like blue and violet, scatter in all directions much more easily than longer wavelengths like red and orange. This scattered blue light fills the sky, making it look blue during the day.
+
+At sunrise or sunset, sunlight travels through a much thicker layer of atmosphere to reach your eyes. Most of the blue light gets scattered away before it reaches you. The remaining light is dominated by the longer wavelengths\u2014reds, oranges, and yellows\u2014which pass through more directly. So, instead of seeing the scattered blue, you see the direct, reddish light from the sun, creating those vibrant sunset colors.<|im_end|>
+
+--- stderr
+cartridge models/identity.ecpl: 400 plates applied
+[ectoquant] 153 new tokens, decode 13.33 tok/s, peak RSS 0.33 GiB
+       12.82 real         0.31 user         0.44 sys
+           354336768  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               23333  page reclaims
+                   5  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   1  voluntary context switches
+                 753  involuntary context switches
+         11019603284  instructions retired
+          3266855455  cycles elapsed
+          1121033680  peak memory footprint

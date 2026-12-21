@@ -1,0 +1,242 @@
+[
+ {
+  "layer": 0,
+  "type": "linear_attention",
+  "max_abs": 0.0004496574401855469,
+  "update_rel_err": 0.00020696927094832063
+ },
+ {
+  "layer": 1,
+  "type": "linear_attention",
+  "max_abs": 0.0007696151733398438,
+  "update_rel_err": 0.0009689363068901002
+ },
+ {
+  "layer": 2,
+  "type": "linear_attention",
+  "max_abs": 0.006365034729242325,
+  "update_rel_err": 0.003653724445030093
+ },
+ {
+  "layer": 3,
+  "type": "full_attention",
+  "max_abs": 0.0008883476257324219,
+  "update_rel_err": 0.00140481092967093
+ },
+ {
+  "layer": 4,
+  "type": "linear_attention",
+  "max_abs": 0.003665495663881302,
+  "update_rel_err": 0.0009296531206928194
+ },
+ {
+  "layer": 5,
+  "type": "linear_attention",
+  "max_abs": 0.0010149478912353516,
+  "update_rel_err": 0.0009700641967356205
+ },
+ {
+  "layer": 6,
+  "type": "linear_attention",
+  "max_abs": 0.0013375282287597656,
+  "update_rel_err": 0.0014519398100674152
+ },
+ {
+  "layer": 7,
+  "type": "full_attention",
+  "max_abs": 0.0027930326759815216,
+  "update_rel_err": 0.002629615133628249
+ },
+ {
+  "layer": 8,
+  "type": "linear_attention",
+  "max_abs": 0.0024862289428710938,
+  "update_rel_err": 0.0017616351833567023
+ },
+ {
+  "layer": 9,
+  "type": "linear_attention",
+  "max_abs": 0.0013108253479003906,
+  "update_rel_err": 0.0013742963783442974
+ },
+ {
+  "layer": 10,
+  "type": "linear_attention",
+  "max_abs": 0.0037689208984375,
+  "update_rel_err": 0.0011973661603406072
+ },
+ {
+  "layer": 11,
+  "type": "full_attention",
+  "max_abs": 0.0064983367919921875,
+  "update_rel_err": 0.0006662920350208879
+ },
+ {
+  "layer": 12,
+  "type": "linear_attention",
+  "max_abs": 0.04037304222583771,
+  "update_rel_err": 0.008042777888476849
+ },
+ {
+  "layer": 13,
+  "type": "linear_attention",
+  "max_abs": 0.05706467479467392,
+  "update_rel_err": 0.010276800021529198
+ },
+ {
+  "layer": 14,
+  "type": "linear_attention",
+  "max_abs": 0.006969451904296875,
+  "update_rel_err": 0.0004421281919348985
+ },
+ {
+  "layer": 15,
+  "type": "full_attention",
+  "max_abs": 0.012402215972542763,
+  "update_rel_err": 0.0024302408564835787
+ },
+ {
+  "layer": 16,
+  "type": "linear_attention",
+  "max_abs": 0.0069255828857421875,
+  "update_rel_err": 0.0012849699705839157
+ },
+ {
+  "layer": 17,
+  "type": "linear_attention",
+  "max_abs": 0.003376007080078125,
+  "update_rel_err": 0.0007222182466648519
+ },
+ {
+  "layer": 18,
+  "type": "linear_attention",
+  "max_abs": 0.008411407470703125,
+  "update_rel_err": 0.0006966665969230235
+ },
+ {
+  "layer": 19,
+  "type": "full_attention",
+  "max_abs": 0.0037145614624023438,
+  "update_rel_err": 0.0016749836504459381
+ },
+ {
+  "layer": 20,
+  "type": "linear_attention",
+  "max_abs": 0.0041408538818359375,
+  "update_rel_err": 0.0016265450976788998
+ },
+ {
+  "layer": 21,
+  "type": "linear_attention",
+  "max_abs": 0.1048882007598877,
+  "update_rel_err": 0.007306582294404507
+ },
+ {
+  "layer": 22,
+  "type": "linear_attention",
+  "max_abs": 0.008518218994140625,
+  "update_rel_err": 0.0004514997999649495
+ },
+ {
+  "layer": 23,
+  "type": "full_attention",
+  "max_abs": 0.2671402096748352,
+  "update_rel_err": 0.008074749261140823
+ },
+ {
+  "layer": 24,
+  "type": "linear_attention",
+  "max_abs": 0.013385772705078125,
+  "update_rel_err": 0.0008944997098296881
+ },
+ {
+  "layer": 25,
+  "type": "linear_attention",
+  "max_abs": 0.012086868286132812,
+  "update_rel_err": 0.0004460533382371068
+ },
+ {
+  "layer": 26,
+  "type": "linear_attention",
+  "max_abs": 0.018833160400390625,
+  "update_rel_err": 0.0005609986837953329
+ },
+ {
+  "layer": 27,
+  "type": "full_attention",
+  "max_abs": 0.02376556396484375,
+  "update_rel_err": 0.001693971105851233
+ },
+ {
+  "layer": 28,
+  "type": "linear_attention",
+  "max_abs": 0.014890670776367188,
+  "update_rel_err": 0.0017434018664062023
+ },
+ {
+  "layer": 29,
+  "type": "linear_attention",
+  "max_abs": 0.12408851087093353,
+  "update_rel_err": 0.0017841339576989412
+ },
+ {
+  "layer": 30,
+  "type": "linear_attention",
+  "max_abs": 0.013681411743164062,
+  "update_rel_err": 0.00211737141944468
+ },
+ {
+  "layer": 31,
+  "type": "full_attention",
+  "max_abs": 0.013172149658203125,
+  "update_rel_err": 0.0016633941559121013
+ },
+ {
+  "layer": 32,
+  "type": "linear_attention",
+  "max_abs": 0.01406097412109375,
+  "update_rel_err": 0.0018993287812918425
+ },
+ {
+  "layer": 33,
+  "type": "linear_attention",
+  "max_abs": 0.13782179355621338,
+  "update_rel_err": 0.0012894878163933754
+ },
+ {
+  "layer": 34,
+  "type": "linear_attention",
+  "max_abs": 0.027111053466796875,
+  "update_rel_err": 0.0020723938941955566
+ },
+ {
+  "layer": 35,
+  "type": "full_attention",
+  "max_abs": 0.23995161056518555,
+  "update_rel_err": 0.008380809798836708
+ },
+ {
+  "layer": 36,
+  "type": "linear_attention",
+  "max_abs": 0.1851823925971985,
+  "update_rel_err": 0.002833377104252577
+ },
+ {
+  "layer": 37,
+  "type": "linear_attention",
+  "max_abs": 0.26251816749572754,
+  "update_rel_err": 0.005224274005740881
+ },
+ {
+  "layer": 38,
+  "type": "linear_attention",
+  "max_abs": 0.0303802490234375,
+  "update_rel_err": 0.0011880382662639022
+ },
+ {
+  "layer": 39,
+  "type": "full_attention",
+  "max_abs": 0.20773720741271973,
+  "update_rel_err": 0.0033461458515375853
+ }
+]

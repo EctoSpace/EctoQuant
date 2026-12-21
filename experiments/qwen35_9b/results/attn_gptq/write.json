@@ -1,0 +1,12 @@
+{
+ "out": "qwen3.5-9b.ecqf",
+ "bytes": 5017177728,
+ "src_bytes": 5017177344,
+ "requantized_modules": 104,
+ "base_fingerprint": "48082950afb730d011270fa401d0f6390732a55aeabb24c950ab80b958167364",
+ "tensor_region_sha256": "207754142def90ef548f30d17fb9f53498ed32d5e9827d63fffc0f2bd8d40fdf",
+ "src_fingerprint": "f566de227a652c840fd722ca940970c8336252c607813c5234da8fe4ce3f2536",
+ "src_tensor_region_sha256": "fdce48761bfff56cdab82b525dbdd6628c1a8fa818e9b9056503586a9279d15b",
+ "data_end": 5016855680,
+ "src_data_end": 5016855680
+}

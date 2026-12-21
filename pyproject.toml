@@ -1,0 +1,61 @@
+# `uv run ectoquant doctor | start | chat | serve | models` is the command line (the ectoquant/ package). On an Apple silicon
+# Mac the default install brings MLX for the Qwen4-35B-A3B runner; on Windows it brings huggingface_hub plus the
+# tokenizer and template libraries the CUDA runner (ectoquant/engine_cuda.py) needs, on Linux only huggingface_hub;
+# doctor and the file tools in python/ use the standard library. The extras add the image path,
+# the measurements and the cartridge trainer. The native runner is built with make, not here.
+[project]
+name = "ectoquant"
+version = "0.1.0"
+description = "Large open models in one checkable file, a native Metal runner and skill cartridges"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+dependencies = [
+    "mlx>=0.32.4; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "mlx-lm>=0.32.2; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "numpy>=2.4; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "tokenizers>=0.23; (sys_platform == 'darwin' and platform_machine == 'arm64') or sys_platform == 'win32' or sys_platform == 'linux'",
+    "jinja2>=3.1; (sys_platform == 'darwin' and platform_machine == 'arm64') or sys_platform == 'win32' or sys_platform == 'linux'",
+    "huggingface-hub>=1.0",
+]
+
+[project.scripts]
+ectoquant = "ectoquant.cli:entry"
+
+[project.optional-dependencies]
+# Qwen4-35B-A3B MLX runner and the Qwen3.8-27B reference runner (Apple silicon only)
+mlx = [
+    "mlx>=0.32.4; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "mlx-lm>=0.32.2; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "numpy>=2.4",
+    "tokenizers>=0.23",
+    "jinja2>=3.1",
+]
+# Qwen4 image questions and the vision checks
+vision = [
+    "torch>=2.11",
+    "transformers>=5.27",
+    "pillow>=12",
+    "safetensors>=0.8",
+]
+# perplexity, task and tokenizer checks
+eval = [
+    "numpy>=2.4",
+    "tokenizers>=0.23",
+    "transformers>=5.27",
+    "datasets>=4.8",
+]
+# cartridge trainer (Apple silicon only)
+train = [
+    "mlx>=0.32.4; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "numpy>=2.4",
+    "transformers>=5.27",
+    "datasets>=4.8",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["ectoquant"]

@@ -1,0 +1,91 @@
+{
+ "acceptance_by_wiring": {
+  "hidden_normed__emb_first": 0.7774390243902439,
+  "hidden_normed__hidden_first": 0.0,
+  "hidden_raw__emb_first": 0.7728658536585366,
+  "hidden_raw__hidden_first": 0.0
+ },
+ "best_wiring": "hidden_normed__emb_first",
+ "acceptance": 0.7774390243902439,
+ "positions": 656,
+ "mtp_params": 424699392,
+ "projected_tokens_per_step": 1.7774390243902438,
+ "projected_step_cost": 1.063968734474074,
+ "projected_speedup": 1.6705744885152498,
+ "max_tokens": 96,
+ "rows": [
+  {
+   "prompt": "Explain in three short paragraphs why the sky is blue.",
+   "answer_tokens": 96,
+   "gen_seconds": 9.669708967208862,
+   "hidden_normed__emb_first": 0.631578947368421,
+   "hidden_normed__hidden_first": 0.0,
+   "hidden_raw__emb_first": 0.6526315789473685,
+   "hidden_raw__hidden_first": 0.0
+  },
+  {
+   "prompt": "Write a Python function that returns the n-th Fibonacci number iteratively, with a docstring.",
+   "answer_tokens": 96,
+   "gen_seconds": 9.667441844940186,
+   "hidden_normed__emb_first": 0.9473684210526315,
+   "hidden_normed__hidden_first": 0.0,
+   "hidden_raw__emb_first": 0.9578947368421052,
+   "hidden_raw__hidden_first": 0.0
+  },
+  {
+   "prompt": "List five practical tips for keeping a sourdough starter healthy.",
+   "answer_tokens": 96,
+   "gen_seconds": 9.609816074371338,
+   "hidden_normed__emb_first": 0.8421052631578947,
+   "hidden_normed__hidden_first": 0.0,
+   "hidden_raw__emb_first": 0.8,
+   "hidden_raw__hidden_first": 0.0
+  },
+  {
+   "prompt": "Summarize the causes of the French Revolution in about 100 words.",
+   "answer_tokens": 96,
+   "gen_seconds": 9.685322046279907,
+   "hidden_normed__emb_first": 0.631578947368421,
+   "hidden_normed__hidden_first": 0.0,
+   "hidden_raw__emb_first": 0.6421052631578947,
+   "hidden_raw__hidden_first": 0.0
+  },
+  {
+   "prompt": "Write a short bash script that counts the lines of every .py file in a directory tree and prints the total.",
+   "answer_tokens": 88,
+   "gen_seconds": 9.095884084701538,
+   "hidden_normed__emb_first": 0.9080459770114943,
+   "hidden_normed__hidden_first": 0.0,
+   "hidden_raw__emb_first": 0.9425287356321839,
+   "hidden_raw__hidden_first": 0.0
+  },
+  {
+   "prompt": "What is the difference between a process and a thread? Answer for a beginner.",
+   "answer_tokens": 96,
+   "gen_seconds": 9.658589839935303,
+   "hidden_normed__emb_first": 0.8,
+   "hidden_normed__hidden_first": 0.0,
+   "hidden_raw__emb_first": 0.7368421052631579,
+   "hidden_raw__hidden_first": 0.0
+  },
+  {
+   "prompt": "Translate into German: 'The meeting has been moved to Thursday at three o'clock.'",
+   "answer_tokens": 12,
+   "gen_seconds": 1.5784180164337158,
+   "hidden_normed__emb_first": 0.8181818181818182,
+   "hidden_normed__hidden_first": 0.0,
+   "hidden_raw__emb_first": 0.8181818181818182,
+   "hidden_raw__hidden_first": 0.0
+  },
+  {
+   "prompt": "Write a haiku about a lighthouse in winter, then explain its imagery in two sentences.",
+   "answer_tokens": 84,
+   "gen_seconds": 8.44301724433899,
+   "hidden_normed__emb_first": 0.6746987951807228,
+   "hidden_normed__hidden_first": 0.0,
+   "hidden_raw__emb_first": 0.6746987951807228,
+   "hidden_raw__hidden_first": 0.0
+  }
+ ],
+ "note": "projection assumes decode is weight-bandwidth bound and a 2-token check costs one main-model weight pass"
+}

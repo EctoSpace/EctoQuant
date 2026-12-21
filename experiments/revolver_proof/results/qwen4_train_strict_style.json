@@ -1,0 +1,31 @@
+{
+ "out": "strict_style.ecpl",
+ "bytes": 191278,
+ "plated_inputs": 73,
+ "angles": 154624,
+ "held_out_exact_before": 0,
+ "held_out_exact_after": 0,
+ "held_out": 31,
+ "held_out_token_acc_before": 0.8431550587550262,
+ "held_out_token_acc_after": 0.9116922997366053,
+ "final_loss": 0.289687215834856,
+ "peak_memory_gib": 10.8,
+ "load_seconds": 35.7,
+ "cache_seconds": 135.7,
+ "train_seconds": 1049.8,
+ "total_seconds": 1242.3,
+ "meta": {
+  "name": "strict_style",
+  "trainer": "trainer/train_cartridge_qwen4.py",
+  "examples": 284,
+  "heldout": 31,
+  "first_layer": 30,
+  "lr": 0.001,
+  "epochs": 2,
+  "anchor_kl": 1.0,
+  "seed": 0,
+  "steps": 114,
+  "max_len": 512,
+  "data_sha256_16": "aaabbdf0bdfb4340"
+ }
+}

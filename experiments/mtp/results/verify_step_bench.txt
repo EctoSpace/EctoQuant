@@ -1,0 +1,13 @@
+# ECQ_BENCH_QMV / ECQ_BENCH_VERIFY output, v2 model, M4 Pro. Medians of 9 (matvecs) and 21 (steps).
+# Run A, 2026-12-04 (quiet machine), copied from the session terminal:
+[bench] 3-bit matvecs (183, 2.37 GiB), T=1: 18.74 ms, 136 GB/s of weights
+[bench] 3-bit matvecs (183, 2.37 GiB), T=2: 18.52 ms, 138 GB/s of weights
+[bench] 4-bit matvecs (217, 8.16 GiB), T=1: 42.34 ms, 207 GB/s of weights
+[bench] 4-bit matvecs (217, 8.16 GiB), T=2: 54.53 ms, 161 GB/s of weights
+[bench] decode step 73.56 ms, verify step (2 rows) 88.64 ms, ratio 1.205 (median of 21)
+# Run B, 2026-12-04, while unrelated CPU jobs ran (a compiler build about 690% CPU, ffmpeg about 470%), so absolute times are slower:
+[bench] 3-bit matvecs (183, 2.37 GiB), T=1: 23.07 ms, 111 GB/s of weights
+[bench] 3-bit matvecs (183, 2.37 GiB), T=2: 20.53 ms, 124 GB/s of weights
+[bench] 4-bit matvecs (217, 8.16 GiB), T=1: 51.17 ms, 171 GB/s of weights
+[bench] 4-bit matvecs (217, 8.16 GiB), T=2: 73.34 ms, 119 GB/s of weights
+[bench] decode step 94.11 ms, verify step (2 rows) 109.59 ms, ratio 1.164 (median of 21)

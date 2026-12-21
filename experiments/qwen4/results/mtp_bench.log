@@ -1,0 +1,11 @@
+{"load_s": 40.2, "peak_mem_GiB": 20.23}
+plain {"prompt_tokens": 34, "ttft_s": 0.122, "prefill_tok_s": 278.1, "new_tokens": 256, "decode_tok_s": 25.32}
+k=1 {"prompt_tokens": 34, "prefill_s": 0.13, "new_tokens": 256, "decode_tok_s": 30.74, "drafts_per_pass": 1, "acceptance": 0.803, "tokens_per_pass": 1.8, "same_tokens_as_plain": 14, "speedup": 1.21}
+k=2 {"prompt_tokens": 34, "prefill_s": 0.14, "new_tokens": 256, "decode_tok_s": 17.46, "drafts_per_pass": 2, "acceptance": 0.628, "tokens_per_pass": 2.26, "same_tokens_as_plain": 14, "speedup": 0.69}
+k=3 {"prompt_tokens": 34, "prefill_s": 0.14, "new_tokens": 256, "decode_tok_s": 25.83, "drafts_per_pass": 3, "acceptance": 0.445, "tokens_per_pass": 2.32, "same_tokens_as_plain": 14, "speedup": 1.02}
+The user wants a short explanation of how a bicycle gear system works. Let me write a clear, concise explanation covering the basics: gears, chainrings, cogs/cassette, chain, derailleurs, gear ratios, and the trade-off between force and speed/cadence.
+
+Keep it short but informative. Maybe a few paragraphs or a short structure with a couple of key points.## How a Bicycle Gear System Works
+
+A bicycl
+{"plain": {"prompt_tokens": 34, "ttft_s": 0.122, "prefill_tok_s": 278.1, "new_tokens": 256, "decode_tok_s": 25.32}, "k1": {"prompt_tokens": 34, "prefill_s": 0.13, "new_tokens": 256, "decode_tok_s": 30.74, "drafts_per_pass": 1, "acceptance": 0.803, "tokens_per_pass": 1.8, "same_tokens_as_plain": 14, "speedup": 1.21}, "k2": {"prompt_tokens": 34, "prefill_s": 0.14, "new_tokens": 256, "decode_tok_s": 17.46, "drafts_per_pass": 2, "acceptance": 0.628, "tokens_per_pass": 2.26, "same_tokens_as_plain": 14, "speedup": 0.69}, "k3": {"prompt_tokens": 34, "prefill_s": 0.14, "new_tokens": 256, "decode_tok_s": 25.83, "drafts_per_pass": 3, "acceptance": 0.445, "tokens_per_pass": 2.32, "same_tokens_as_plain": 14, "speedup": 1.02}, "peak_mem_GiB": 20.91}

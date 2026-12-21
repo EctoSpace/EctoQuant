@@ -1,0 +1,25 @@
+file          models\qwen3.5-9b\qwen3.5-9b.ecqf  (ecqf, 5,017,098,368 bytes = 4.67 GiB)
+header        version 1.0, align 128, tensor count 1,038
+tensors       1,038 total = 1,030 model tensors + 8 Rademacher sign masks
+modules       {'int8_embedding': 1, 'dense': 225, 'qlinear': 201}
+dtypes        {'u8': 8, 'u32': 201, 'f16': 403, 'i8': 1, 'bf16': 225, 'f32': 200}
+params        8,953,803,264 weight params (8.954 B) = qlinear out*in + int8 embedding V*d + dense bf16 elements
+  3-bit qlinear    87 modules    1,858,076,672 params    719.88 MiB  3.250 bits/weight incl. f16 scales+zeros
+  4-bit qlinear   114 modules    6,071,255,040 params      3.00 GiB  4.250 bits/weight incl. f16 scales+zeros
+  int8 embed              1,017,118,720 params    970.47 MiB  8.004 bits/weight incl. f16 row scale
+  dense bf16                  7,352,832 params     14.02 MiB
+  phase plates (f32)          1,081,344 angles      4.12 MiB  200 plates, nonzero angles: 0
+  overall               4.479 bits/weight (weights + quant metadata)
+  rademacher masks 8.00 KiB, alignment padding 3.00 KiB
+provenance    model_id Qwen/Qwen3.5-9B  (Qwen3_5ForCausalLM (text model of Qwen/Qwen3.5-9B))
+              base fingerprint (tensor table SHA-256) 52881694b1b79e399b8b303503b2f20064b5f694430158543006b8a52e3e0e05
+              HF revision: NOT RECORDED  (not recorded by the HS-OS v3 converter)
+              sidecar config.json              sha256 d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05
+              sidecar tokenizer.json           sha256 5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42
+              sidecar tokenizer_config.json    sha256 316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8
+              sidecar chat_template.jinja      sha256 a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715
+              sidecar vocab.json               sha256 ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003
+              sidecar merges.txt               sha256 a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d
+              wrapped from hsos3 header sha256 fa5f9fca945f43e8a88b7158e1db3a396814a434adda2c60a5560de4b573bd30
+deep          tensor region SHA-256 fdce48761bfff56cdab82b525dbdd6628c1a8fa818e9b9056503586a9279d15b
+verify        PASS: 9,524 checks passed, 0 failed (10.53 s)

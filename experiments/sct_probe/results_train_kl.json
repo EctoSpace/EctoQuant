@@ -1,0 +1,133 @@
+{
+ "l0": 54,
+ "plates": 30,
+ "angles": 276480,
+ "examples": 30,
+ "log": [
+  {
+   "epoch": 0,
+   "ce": 1.0477290213108064
+  },
+  {
+   "epoch": 1,
+   "ce_running": 0.72007484237353,
+   "anchor_kl_running": 0.011710259859682992,
+   "mean_abs_theta": 0.05371831494073073,
+   "max_abs_theta": 0.12620510160923004,
+   "seconds": 51.53122615814209
+  },
+  {
+   "epoch": 2,
+   "ce_running": 0.28923499484856924,
+   "anchor_kl_running": 0.04377606906928122,
+   "mean_abs_theta": 0.08444835692644119,
+   "max_abs_theta": 0.2645561695098877,
+   "seconds": 100.31420421600342
+  },
+  {
+   "epoch": 3,
+   "ce_running": 0.13305384156604608,
+   "anchor_kl_running": 0.059668352361768484,
+   "mean_abs_theta": 0.10299908767143885,
+   "max_abs_theta": 0.36950451135635376,
+   "seconds": 150.98600220680237
+  },
+  {
+   "epoch": 4,
+   "ce_running": 0.06287664854899049,
+   "anchor_kl_running": 0.05711254011839628,
+   "mean_abs_theta": 0.11381310224533081,
+   "max_abs_theta": 0.4553430676460266,
+   "seconds": 203.62030220031738
+  },
+  {
+   "epoch": 5,
+   "ce_running": 0.032080915104597804,
+   "anchor_kl_running": 0.05544872907921672,
+   "mean_abs_theta": 0.11982292632261912,
+   "max_abs_theta": 0.5053184032440186,
+   "seconds": 255.630939245224
+  },
+  {
+   "epoch": 6,
+   "ce_running": 0.016606666753068565,
+   "anchor_kl_running": 0.05725954379886389,
+   "mean_abs_theta": 0.12265403072039287,
+   "max_abs_theta": 0.5248974561691284,
+   "seconds": 306.7500820159912
+  },
+  {
+   "epoch": 7,
+   "ce_running": 0.010812190469975273,
+   "anchor_kl_running": 0.05306296795606613,
+   "mean_abs_theta": 0.12369776864846548,
+   "max_abs_theta": 0.5441923141479492,
+   "seconds": 358.89811396598816
+  },
+  {
+   "epoch": 8,
+   "ce_running": 0.008569956559222191,
+   "anchor_kl_running": 0.03997024102136493,
+   "mean_abs_theta": 0.12379231875141462,
+   "max_abs_theta": 0.5636014342308044,
+   "seconds": 412.2014961242676
+  },
+  {
+   "epoch": 9,
+   "ce_running": 0.006184771210731317,
+   "anchor_kl_running": 0.03913597343489528,
+   "mean_abs_theta": 0.12323652356863021,
+   "max_abs_theta": 0.5808281898498535,
+   "seconds": 467.14752101898193
+  },
+  {
+   "epoch": 10,
+   "ce_running": 0.00448071495241796,
+   "anchor_kl_running": 0.02822936070151627,
+   "mean_abs_theta": 0.12240036899844806,
+   "max_abs_theta": 0.5914122462272644,
+   "seconds": 519.2848250865936
+  },
+  {
+   "epoch": 11,
+   "ce_running": 0.00400394230770568,
+   "anchor_kl_running": 0.02400432957801968,
+   "mean_abs_theta": 0.12140000487367313,
+   "max_abs_theta": 0.5975023508071899,
+   "seconds": 570.4212999343872
+  },
+  {
+   "epoch": 12,
+   "ce_running": 0.0038783176452852784,
+   "anchor_kl_running": 0.02103117574006319,
+   "mean_abs_theta": 0.12022474880019823,
+   "max_abs_theta": 0.5995790362358093,
+   "seconds": 623.1128921508789
+  }
+ ],
+ "train_seconds": 623.1130812168121,
+ "total_seconds": 694.3354930877686,
+ "ce_base": 1.0477290213108064,
+ "ce_trained_float": 0.0049719471018761395,
+ "ce_trained_int8": 0.004978789358089367,
+ "anchor_kl_base": 0.0,
+ "anchor_kl_int8": 0.01930567412637174,
+ "ecpl": "models/sct_skill_test_kl.ecpl",
+ "ecpl_bytes": 340415,
+ "mlx_peak_gib": 11.745223045349121,
+ "peak_rss_gib": 20.149032592773438,
+ "meta": {
+  "name": "sct-skill-test-kl",
+  "skill": "strict 3-key JSON reply {intent, steps, verdict}",
+  "trained_plates": "mlp gate/up/down of layers 54-63",
+  "examples": 30,
+  "epochs": 12,
+  "lr": 0.003,
+  "l2": 0.0001,
+  "batch": 5,
+  "seed": 0,
+  "quantization": "int8 per plate, scale = max|theta|/127",
+  "anchor_kl": 1.0,
+  "anchor_sequences": 8
+ }
+}

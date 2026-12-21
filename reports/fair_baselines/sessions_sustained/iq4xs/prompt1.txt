@@ -1,0 +1,7 @@
+<|im_start|>user
+Explain in plain language why the sky is blue and sunsets are red, in about 150 words.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+

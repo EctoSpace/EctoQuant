@@ -1,0 +1,22 @@
+$ /usr/local/bin/python3 -B benchmarks/mlx_baseline.py gen --model ./models/baselines/Qwen3.8-27B-4bit-mlx --ids-file ./reports/fair_baselines/sessions/mlx4_cool/prompt0_ids.txt --max-tokens 8 --json ./reports/fair_baselines/sessions/mlx4_cool/mlx_warmup.json
+--- stdout
+
+--- stderr
+        6.21 real         1.58 user         3.77 sys
+         11736629248  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              994967  page reclaims
+                 398  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                1840  voluntary context switches
+               60019  involuntary context switches
+         43671521900  instructions retired
+         19974529144  cycles elapsed
+         16128487376  peak memory footprint

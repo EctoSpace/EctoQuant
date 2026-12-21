@@ -1,0 +1,25 @@
+{
+ "out": "experiments/queue/work/toyl_smoke.ecpl",
+ "bytes": 318485,
+ "plates": 30,
+ "held_out_exact_before": 0,
+ "held_out_exact_after": 0,
+ "held_out": 6,
+ "held_out_token_acc_before": 0.8070921095028777,
+ "held_out_token_acc_after": 0.8423152154694323,
+ "train_seconds": 117.97753310203552,
+ "total_seconds": 448.0508370399475,
+ "meta": {
+  "name": "toyl_smoke",
+  "trainer": "trainer/train_cartridge.py",
+  "examples": 54,
+  "heldout": 6,
+  "first_layer": 54,
+  "lr": 0.001,
+  "epochs": 1,
+  "anchor_kl": 1.0,
+  "seed": 0,
+  "steps": 3,
+  "data_sha256_16": "6ab632a3cf8e2c3d"
+ }
+}

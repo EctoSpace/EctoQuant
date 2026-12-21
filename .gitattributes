@@ -1,0 +1,2 @@
+# Sidecars are pinned by SHA-256 in each .ecqf: never convert their line endings.
+sidecars/** -text

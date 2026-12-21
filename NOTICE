@@ -1,0 +1,7 @@
+EctoQuant
+Copyright 2026 EctoSpace
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+The model weights derived from Qwen models are distributed under the license of their base model, not this one.
+The SDXL plate in demos/image/ is a Derivative of Stable Diffusion XL base 1.0 and is distributed under the
+CreativeML Open RAIL++-M License (demos/image/LICENSE.md), not this one.

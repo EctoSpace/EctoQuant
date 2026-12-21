@@ -1,0 +1,22 @@
+{
+ "model": "qwen4-35b-a3b.ecqf",
+ "load_seconds": 35.5,
+ "tokens": 15,
+ "dtype": "mlx.core.bfloat16",
+ "plated_inputs": 73,
+ "angles_per_cartridge": 154624,
+ "attached_no_cartridge_identical": true,
+ "cleared_equals_base_exactly": true,
+ "same_set_same_logits": true,
+ "a_then_inverse_close_to_base": true,
+ "order_matters": true,
+ "cartridge_effect_max_logit_change": 3.09375,
+ "a_then_inverse_max_logit_diff": 0.0,
+ "a_plus_b_vs_b_plus_a_max_logit_diff": 1.1875,
+ "swap_ms_median": 584.2,
+ "swap_ms_max": 1246.8,
+ "norm_max_relative_change": 1.1920928955078125e-07,
+ "decode_tok_per_s_base": 33.4,
+ "decode_tok_per_s_two_cartridges": 31.7,
+ "pass": true
+}

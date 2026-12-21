@@ -1,0 +1,92 @@
+$ llama-completion -m ./models/baselines/Qwen3.8-27B-UD-IQ4_XS.gguf -f reports/fair_baselines/sessions/iq4xs_cool/prompt0.txt -n 256 --temp 0 -ngl 999 -c 4096 --no-warmup -no-cnv --no-display-prompt
+--- stdout
+```python
+def merge_intervals(intervals):
+    """
+    Merge overlapping closed intervals and return them sorted by start time.
+    
+    Args:
+        intervals: A list of lists, where each inner list contains two numbers [start, end]
+                   representing a closed interval [start, end].
+    
+    Returns:
+        A list of merged non-overlapping intervals, sorted by start time.
+    
+    Example:
+        >>> merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]])
+        [[1, 6], [8, 10], [15, 18]]
+    """
+    if not intervals:
+        return []
+    
+    # Sort intervals by start time
+    sorted_intervals = sorted(intervals, key=lambda x: x[0])
+    
+    merged = [sorted_intervals[0]]
+    
+    for current in sorted_intervals[1:]:
+        last = merged[-1]
+        # If current interval overlaps with the last merged interval
+        if current[0] <= last[1]:
+            # Merge by extending the end if necessary
+            merged[-1] = [
+
+
+--- stderr
+0.00.068.951 I llama_completion: llama backend init
+0.00.068.955 I llama_completion: load the model and apply lora adapter, if any
+0.00.287.782 W model has unused tensor blk.64.attn_norm.weight (size = 20480 bytes) -- ignoring
+0.00.287.791 W model has unused tensor blk.64.post_attention_norm.weight (size = 20480 bytes) -- ignoring
+0.00.287.798 W model has unused tensor blk.64.attn_q.weight (size = 51609600 bytes) -- ignoring
+0.00.287.800 W model has unused tensor blk.64.attn_k.weight (size = 5570560 bytes) -- ignoring
+0.00.287.803 W model has unused tensor blk.64.attn_v.weight (size = 5570560 bytes) -- ignoring
+0.00.287.813 W model has unused tensor blk.64.attn_output.weight (size = 25804800 bytes) -- ignoring
+0.00.287.817 W model has unused tensor blk.64.attn_q_norm.weight (size = 1024 bytes) -- ignoring
+0.00.287.821 W model has unused tensor blk.64.attn_k_norm.weight (size = 1024 bytes) -- ignoring
+0.00.287.824 W model has unused tensor blk.64.ffn_gate.weight (size = 73113600 bytes) -- ignoring
+0.00.287.827 W model has unused tensor blk.64.ffn_down.weight (size = 73113600 bytes) -- ignoring
+0.00.287.831 W model has unused tensor blk.64.ffn_up.weight (size = 73113600 bytes) -- ignoring
+0.00.287.834 W model has unused tensor blk.64.nextn.eh_proj.weight (size = 43008000 bytes) -- ignoring
+0.00.287.838 W model has unused tensor blk.64.nextn.enorm.weight (size = 20480 bytes) -- ignoring
+0.00.287.841 W model has unused tensor blk.64.nextn.hnorm.weight (size = 20480 bytes) -- ignoring
+0.00.287.851 W model has unused tensor blk.64.nextn.shared_head_norm.weight (size = 20480 bytes) -- ignoring
+0.00.865.590 I cmn          init: llama threadpool init, n_threads = 10
+0.00.868.420 I 
+0.00.868.438 I system_info: n_threads = 10 (n_threads_batch = 10) / 14 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.868.438 I 
+0.00.868.940 I sampler seed: 4294967295
+0.00.868.945 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.00.868.951 I sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.00.868.958 I generate: n_ctx = 4096, n_batch = 2048, n_predict = 256, n_keep = 0
+0.00.868.960 I 
+0.19.883.467 I common_perf_print:    sampling time =      57.54 ms
+0.19.883.467 I common_perf_print:    samplers time =      28.96 ms /   298 tokens
+0.19.883.468 I common_perf_print:        load time =     544.46 ms
+0.19.883.468 I common_perf_print: prompt eval time =     543.89 ms /    42 tokens (   12.95 ms per token,    77.22 tokens per second)
+0.19.883.469 I common_perf_print:        eval time =   18411.19 ms /   255 runs   (   72.20 ms per token,    13.85 tokens per second)
+0.19.883.469 I common_perf_print:       total time =   19015.05 ms /   297 tokens
+0.19.883.470 I common_perf_print: unaccounted time =       2.43 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+0.19.883.471 I common_perf_print:    graphs reused =        253
+0.19.883.472 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)
+       19.98 real         0.66 user         0.77 sys
+         14609006592  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              917089  page reclaims
+                  21  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                5273  involuntary context switches
+         23004112537  instructions retired
+          5998439591  cycles elapsed
+           637857000  peak memory footprint

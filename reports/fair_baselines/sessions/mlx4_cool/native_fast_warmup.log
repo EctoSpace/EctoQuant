@@ -1,0 +1,26 @@
+$ native/build/ectoquant run --model models/qwen3.8-27b.ecqf --tokenizer-dir sidecars/qwen3.8-27b --ecpl models/identity.ecpl --prompt Write a Python function `merge_intervals(intervals)` that merges overlapping closed intervals and returns them sorted. Include a docstring and a short usage example. --max-tokens 8 --json reports/fair_baselines/sessions/mlx4_cool/native_fast_warmup.json --fast-prefill
+--- stdout
+```python
+def merge_intervals(intervals
+
+--- stderr
+cartridge models/identity.ecpl: 400 plates applied
+[ectoquant] 8 new tokens, decode 14.04 tok/s, peak RSS 0.33 GiB
+        1.74 real         0.29 user         0.44 sys
+           354287616  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               23348  page reclaims
+                   2  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   1  voluntary context switches
+                 129  involuntary context switches
+          9531103503  instructions retired
+          2904305233  cycles elapsed
+          1133141456  peak memory footprint

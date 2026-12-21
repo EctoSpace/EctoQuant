@@ -1,0 +1,34 @@
+source        ./HSOS3/Qwen__Qwen3.8-27B_hsos_v3/model.hsos3  14,085,117,056 bytes (13.12 GiB)
+free space    45,940,613,120 bytes (42.79 GiB) on the output volume
+mode          clone
+wrote         ./models/identity.ecpl  10,830 bytes (identity, 400 plates)
+source region sha256 375a1f561637a95b7eda9a432636d56eb5e9a299cf479e264301427d7b598708
+wrote         ./models/qwen3.8-27b.ecqf  14,085,601,152 bytes (manifest trailer 484,040 bytes)
+free space    42.77 GiB after wrap
+file          models/qwen3.8-27b.ecqf  (ecqf, 14,085,601,152 bytes = 13.12 GiB)
+header        version 1.0, align 128, tensor count 2,066
+tensors       2,066 total = 2,054 model tensors + 12 Rademacher sign masks
+modules       {'int8_embedding': 1, 'dense': 449, 'qlinear': 401}
+dtypes        {'u8': 12, 'u32': 401, 'f16': 803, 'i8': 1, 'bf16': 449, 'f32': 400}
+params        26,895,998,464 weight params (26.896 B) = qlinear out*in + int8 embedding V*d + dense bf16 elements
+  3-bit qlinear   183 modules    6,800,015,360 params      2.57 GiB  3.250 bits/weight incl. f16 scales+zeros
+  4-bit qlinear   218 modules   18,798,346,240 params      9.30 GiB  4.250 bits/weight incl. f16 scales+zeros
+  int8 embed              1,271,398,400 params      1.18 GiB  8.003 bits/weight incl. f16 row scale
+  dense bf16                 26,238,464 params     50.05 MiB
+  phase plates (f32)          2,899,968 angles     11.06 MiB  400 plates, nonzero angles: 0
+  overall               4.186 bits/weight (weights + quant metadata)
+  rademacher masks 14.00 KiB, alignment padding 3.00 KiB
+provenance    model_id Qwen/Qwen3.8-27B  (Qwen3_5ForCausalLM (text model of Qwen3.8-27B))
+              base fingerprint (tensor table SHA-256) 31760e459e7b48e368dccff2b0f1fcf6c32bb55dde21bb2accfbec11d47bb6af
+              HF revision: NOT RECORDED  (not recorded by the HS-OS v3 converter)
+              sidecar config.json              sha256 191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab
+              sidecar tokenizer.json           sha256 0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3
+              sidecar tokenizer_config.json    sha256 207c03c41a06a9c3b0cc527d8a56115159c1eac6b59a4ffae85b646e773d074e
+              sidecar chat_template.jinja      sha256 af16f654968d47d09a6c604e00370b12dbc21f76456f59c9e98b82e84d9f6375
+              sidecar generation_config.json   sha256 e70c136c1b78ddc1fb0905bac8e733a4dc448d4f852a5dd75143fffc70be550e
+              sidecar vocab.json               sha256 ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003
+              sidecar merges.txt               sha256 a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d
+              wrapped from hsos3 header sha256 9e9f9cae313200a3e7ee18856c5019713a47cfca479f9488f5a56e1665af78f8
+deep          tensor region SHA-256 375a1f561637a95b7eda9a432636d56eb5e9a299cf479e264301427d7b598708
+verify        PASS: 18,947 checks passed, 0 failed (5.32 s)
+exit 0

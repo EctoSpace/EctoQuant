@@ -1,0 +1,140 @@
+{
+ "passed": 26,
+ "failed": 0,
+ "devices": [
+  "cpu",
+  "cuda"
+ ],
+ "checks": [
+  {
+   "name": "norm preserved fp32 (cpu)",
+   "ok": true,
+   "detail": "max rel err 8.72e-08"
+  },
+  {
+   "name": "norm preserved, fp64 input (cpu)",
+   "ok": true,
+   "detail": "max rel err 7.26e-09 (plate math is fp32 by spec)"
+  },
+  {
+   "name": "zero angles exact identity fp32 (cpu)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "zero angles exact identity bf16 (cpu)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "zero angles after rotation is identity (cpu)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "norm preserved fp32 (cuda)",
+   "ok": true,
+   "detail": "max rel err 8.67e-08"
+  },
+  {
+   "name": "norm preserved, fp64 input (cuda)",
+   "ok": true,
+   "detail": "max rel err 2.13e-08 (plate math is fp32 by spec)"
+  },
+  {
+   "name": "zero angles exact identity fp32 (cuda)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "zero angles exact identity bf16 (cuda)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "zero angles after rotation is identity (cuda)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "matches dense pair-indexed rotation d=256",
+   "ok": true,
+   "detail": "max abs err 2.38e-07"
+  },
+  {
+   "name": "dense plate is orthogonal d=256",
+   "ok": true,
+   "detail": "max err 3.33e-16"
+  },
+  {
+   "name": "matches dense pair-indexed rotation d=2048",
+   "ok": true,
+   "detail": "max abs err 4.77e-07"
+  },
+  {
+   "name": "dense plate is orthogonal d=2048",
+   "ok": true,
+   "detail": "max err 4.44e-16"
+  },
+  {
+   "name": "hook installed on 1 target (cpu)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hook zero angles bit-identical output (cpu)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hook computes W(Bx)+b (cpu)",
+   "ok": true,
+   "detail": "max abs err 0.00e+00 (bf16)"
+  },
+  {
+   "name": "grad reaches theta, fp32 (cpu)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "save/load round trip (cpu)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hook removed restores base (cpu)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hook installed on 1 target (cuda)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hook zero angles bit-identical output (cuda)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hook computes W(Bx)+b (cuda)",
+   "ok": true,
+   "detail": "max abs err 0.00e+00 (bf16)"
+  },
+  {
+   "name": "grad reaches theta, fp32 (cuda)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "save/load round trip (cuda)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hook removed restores base (cuda)",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

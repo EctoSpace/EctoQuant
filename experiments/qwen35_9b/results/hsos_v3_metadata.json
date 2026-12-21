@@ -1,0 +1,1375 @@
+{
+ "architecture": "HS-OS v3 (Cross-Layer Shared Rotated Dictionary + Butterfly Phase)",
+ "model_id": "Qwen/Qwen3.5-9B",
+ "mlp": {
+  "G": 1,
+  "R": null,
+  "bits": "4",
+  "method": "rotated GPTQ"
+ },
+ "attention": "v2 rotated RTN, gs 128, 4-bit v_proj / layer 0 / layers >= 30, else 3-bit",
+ "lm_head": "4-bit rotated RTN gs 128",
+ "embed_tokens": "int8 per row + fp16 scale",
+ "gate": {
+  "cos_min": 0.99,
+  "rel_max": 0.14
+ },
+ "layers_failing_block_gate": [],
+ "layers_failing_projection_gate": [],
+ "per_layer": [
+  {
+   "layer": 0,
+   "layer_type": "linear_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "out_proj": 4,
+    "in_proj_qkv": 4,
+    "in_proj_z": 4
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.9988441268603007,
+     "rel": 0.05387721640594684
+    },
+    "up": {
+     "cos": 0.9985407392183939,
+     "rel": 0.06059369276380142
+    },
+    "down": {
+     "cos": 0.9981091419855753,
+     "rel": 0.06876650113950777
+    },
+    "mlp": {
+     "cos": 0.9972730676333109,
+     "rel": 0.08306739763055929
+    }
+   },
+   "gate_block": {
+    "cos": 0.9972730676333109,
+    "rel": 0.08306739763055929,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.9981091419855753,
+    "rel": 0.06876650113950777,
+    "pass": true
+   },
+   "nbytes": 116605312,
+   "seconds": 33.1
+  },
+  {
+   "layer": 1,
+   "layer_type": "linear_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "out_proj": 3,
+    "in_proj_qkv": 3,
+    "in_proj_z": 3
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.9984060128529867,
+     "rel": 0.059354512734959515
+    },
+    "up": {
+     "cos": 0.9979461828867594,
+     "rel": 0.06745238101270479
+    },
+    "down": {
+     "cos": 0.9974307815233866,
+     "rel": 0.07971510617873993
+    },
+    "mlp": {
+     "cos": 0.9956239461898804,
+     "rel": 0.10277417916058706
+    }
+   },
+   "gate_block": {
+    "cos": 0.9956239461898804,
+    "rel": 0.10277417916058706,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.9974307815233866,
+    "rel": 0.07971510617873993,
+    "pass": true
+   },
+   "nbytes": 108216704,
+   "seconds": 11.4
+  },
+  {
+   "layer": 2,
+   "layer_type": "linear_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "out_proj": 3,
+    "in_proj_qkv": 3,
+    "in_proj_z": 3
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.9980216026306152,
+     "rel": 0.06583458040070862
+    },
+    "up": {
+     "cos": 0.9973300894101461,
+     "rel": 0.07642408408460429
+    },
+    "down": {
+     "cos": 0.9982015093167623,
+     "rel": 0.06805826650252898
+    },
+    "mlp": {
+     "cos": 0.9970166484514872,
+     "rel": 0.08710083785160348
+    }
+   },
+   "gate_block": {
+    "cos": 0.9970166484514872,
+    "rel": 0.08710083785160348,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.9973300894101461,
+    "rel": 0.07642408408460429,
+    "pass": true
+   },
+   "nbytes": 108216704,
+   "seconds": 11.5
+  },
+  {
+   "layer": 3,
+   "layer_type": "full_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "q_proj": 3,
+    "k_proj": 3,
+    "v_proj": 4,
+    "o_proj": 3
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.9981526136398315,
+     "rel": 0.0627767944318444
+    },
+    "up": {
+     "cos": 0.9972663124402364,
+     "rel": 0.07659896747671402
+    },
+    "down": {
+     "cos": 0.9966216286023458,
+     "rel": 0.08686320988535182
+    },
+    "mlp": {
+     "cos": 0.9936896761258444,
+     "rel": 0.11894599256772405
+    }
+   },
+   "gate_block": {
+    "cos": 0.9936896761258444,
+    "rel": 0.11894599256772405,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.9966216286023458,
+    "rel": 0.08686320988535182,
+    "pass": true
+   },
+   "nbytes": 104760320,
+   "seconds": 11.6
+  },
+  {
+   "layer": 4,
+   "layer_type": "linear_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "out_proj": 3,
+    "in_proj_qkv": 3,
+    "in_proj_z": 3
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.9982767899831136,
+     "rel": 0.06047359600287216
+    },
+    "up": {
+     "cos": 0.9971710244814554,
+     "rel": 0.07779023841736066
+    },
+    "down": {
+     "cos": 0.996442178885142,
+     "rel": 0.08909176986401317
+    },
+    "mlp": {
+     "cos": 0.9929967919985453,
+     "rel": 0.12551529940819933
+    }
+   },
+   "gate_block": {
+    "cos": 0.9929967919985453,
+    "rel": 0.12551529940819933,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.996442178885142,
+    "rel": 0.08909176986401317,
+    "pass": true
+   },
+   "nbytes": 108216704,
+   "seconds": 11.9
+  },
+  {
+   "layer": 5,
+   "layer_type": "linear_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "out_proj": 3,
+    "in_proj_qkv": 3,
+    "in_proj_z": 3
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.9985357324282328,
+     "rel": 0.0550167994933254
+    },
+    "up": {
+     "cos": 0.9972294171651205,
+     "rel": 0.07680312311970686
+    },
+    "down": {
+     "cos": 0.9963735342025757,
+     "rel": 0.08872063006019883
+    },
+    "mlp": {
+     "cos": 0.9932174483935038,
+     "rel": 0.12151249854156208
+    }
+   },
+   "gate_block": {
+    "cos": 0.9932174483935038,
+    "rel": 0.12151249854156208,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.9963735342025757,
+    "rel": 0.08872063006019883,
+    "pass": true
+   },
+   "nbytes": 108216704,
+   "seconds": 11.7
+  },
+  {
+   "layer": 6,
+   "layer_type": "linear_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "out_proj": 3,
+    "in_proj_qkv": 3,
+    "in_proj_z": 3
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.9987413287162781,
+     "rel": 0.05020278822908321
+    },
+    "up": {
+     "cos": 0.9976269801457723,
+     "rel": 0.07021263639699406
+    },
+    "down": {
+     "cos": 0.9971304337183634,
+     "rel": 0.07426601284910521
+    },
+    "mlp": {
+     "cos": 0.9945119222005209,
+     "rel": 0.10251274712153971
+    }
+   },
+   "gate_block": {
+    "cos": 0.9945119222005209,
+    "rel": 0.10251274712153971,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.9971304337183634,
+    "rel": 0.07426601284910521,
+    "pass": true
+   },
+   "nbytes": 108216704,
+   "seconds": 11.6
+  },
+  {
+   "layer": 7,
+   "layer_type": "full_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "q_proj": 3,
+    "k_proj": 3,
+    "v_proj": 4,
+    "o_proj": 3
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.9988125562667847,
+     "rel": 0.048311443137282035
+    },
+    "up": {
+     "cos": 0.9969565073649088,
+     "rel": 0.07897309093532845
+    },
+    "down": {
+     "cos": 0.9964561859766642,
+     "rel": 0.08600073206421228
+    },
+    "mlp": {
+     "cos": 0.9931119084358215,
+     "rel": 0.11917809226500826
+    }
+   },
+   "gate_block": {
+    "cos": 0.9931119084358215,
+    "rel": 0.11917809226500826,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.9964561859766642,
+    "rel": 0.08600073206421228,
+    "pass": true
+   },
+   "nbytes": 104760320,
+   "seconds": 11.4
+  },
+  {
+   "layer": 8,
+   "layer_type": "linear_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "out_proj": 3,
+    "in_proj_qkv": 3,
+    "in_proj_z": 3
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.9986847837766012,
+     "rel": 0.051555006186079465
+    },
+    "up": {
+     "cos": 0.9968684315681458,
+     "rel": 0.0801737431387046
+    },
+    "down": {
+     "cos": 0.9962935646375021,
+     "rel": 0.08885301598167185
+    },
+    "mlp": {
+     "cos": 0.9927564064661661,
+     "rel": 0.12267738705346445
+    }
+   },
+   "gate_block": {
+    "cos": 0.9927564064661661,
+    "rel": 0.12267738705346445,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.9962935646375021,
+    "rel": 0.08885301598167185,
+    "pass": true
+   },
+   "nbytes": 108216704,
+   "seconds": 11.5
+  },
+  {
+   "layer": 9,
+   "layer_type": "linear_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "out_proj": 3,
+    "in_proj_qkv": 3,
+    "in_proj_z": 3
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.9985553026199341,
+     "rel": 0.05433326729508684
+    },
+    "up": {
+     "cos": 0.9969181617101034,
+     "rel": 0.0795671055272786
+    },
+    "down": {
+     "cos": 0.9962475299835205,
+     "rel": 0.0886496226736582
+    },
+    "mlp": {
+     "cos": 0.9924845099449158,
+     "rel": 0.12540771343581347
+    }
+   },
+   "gate_block": {
+    "cos": 0.9924845099449158,
+    "rel": 0.12540771343581347,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.9962475299835205,
+    "rel": 0.0886496226736582,
+    "pass": true
+   },
+   "nbytes": 108216704,
+   "seconds": 11.4
+  },
+  {
+   "layer": 10,
+   "layer_type": "linear_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "out_proj": 3,
+    "in_proj_qkv": 3,
+    "in_proj_z": 3
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.9986850023269653,
+     "rel": 0.0516195751500491
+    },
+    "up": {
+     "cos": 0.9973813692728678,
+     "rel": 0.07317367275599039
+    },
+    "down": {
+     "cos": 0.9966479937235514,
+     "rel": 0.08108108988747519
+    },
+    "mlp": {
+     "cos": 0.9932835102081299,
+     "rel": 0.11488883312975995
+    }
+   },
+   "gate_block": {
+    "cos": 0.9932835102081299,
+    "rel": 0.11488883312975995,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.9966479937235514,
+    "rel": 0.08108108988747519,
+    "pass": true
+   },
+   "nbytes": 108216704,
+   "seconds": 11.5
+  },
+  {
+   "layer": 11,
+   "layer_type": "full_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "q_proj": 3,
+    "k_proj": 3,
+    "v_proj": 4,
+    "o_proj": 3
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.9988351662953695,
+     "rel": 0.04836584029757257
+    },
+    "up": {
+     "cos": 0.9972266356150309,
+     "rel": 0.0749648617331635
+    },
+    "down": {
+     "cos": 0.996421734491984,
+     "rel": 0.0853624708563236
+    },
+    "mlp": {
+     "cos": 0.9928160707155863,
+     "rel": 0.12091517946316102
+    }
+   },
+   "gate_block": {
+    "cos": 0.9928160707155863,
+    "rel": 0.12091517946316102,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.996421734491984,
+    "rel": 0.0853624708563236,
+    "pass": true
+   },
+   "nbytes": 104760320,
+   "seconds": 11.4
+  },
+  {
+   "layer": 12,
+   "layer_type": "linear_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "out_proj": 3,
+    "in_proj_qkv": 3,
+    "in_proj_z": 3
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.9988470872243246,
+     "rel": 0.04808124999275087
+    },
+    "up": {
+     "cos": 0.9973940054575602,
+     "rel": 0.07254101640796543
+    },
+    "down": {
+     "cos": 0.9964140256245931,
+     "rel": 0.08524223089629966
+    },
+    "mlp": {
+     "cos": 0.9927847782770792,
+     "rel": 0.12078894383469184
+    }
+   },
+   "gate_block": {
+    "cos": 0.9927847782770792,
+    "rel": 0.12078894383469184,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.9964140256245931,
+    "rel": 0.08524223089629966,
+    "pass": true
+   },
+   "nbytes": 108216704,
+   "seconds": 11.6
+  },
+  {
+   "layer": 13,
+   "layer_type": "linear_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "out_proj": 3,
+    "in_proj_qkv": 3,
+    "in_proj_z": 3
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.9988156954447428,
+     "rel": 0.048717355414451914
+    },
+    "up": {
+     "cos": 0.9974263906478882,
+     "rel": 0.07193695116991206
+    },
+    "down": {
+     "cos": 0.9965079426765442,
+     "rel": 0.08402420488479913
+    },
+    "mlp": {
+     "cos": 0.9930276473363241,
+     "rel": 0.11846591952618743
+    }
+   },
+   "gate_block": {
+    "cos": 0.9930276473363241,
+    "rel": 0.11846591952618743,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.9965079426765442,
+    "rel": 0.08402420488479913,
+    "pass": true
+   },
+   "nbytes": 108216704,
+   "seconds": 11.6
+  },
+  {
+   "layer": 14,
+   "layer_type": "linear_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "out_proj": 3,
+    "in_proj_qkv": 3,
+    "in_proj_z": 3
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.9988012909889221,
+     "rel": 0.04903487381349022
+    },
+    "up": {
+     "cos": 0.9976996580759684,
+     "rel": 0.06800102931926383
+    },
+    "down": {
+     "cos": 0.9967880845069885,
+     "rel": 0.08006609453806311
+    },
+    "mlp": {
+     "cos": 0.9936168591181437,
+     "rel": 0.11275483966341585
+    }
+   },
+   "gate_block": {
+    "cos": 0.9936168591181437,
+    "rel": 0.11275483966341585,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.9967880845069885,
+    "rel": 0.08006609453806311,
+    "pass": true
+   },
+   "nbytes": 108216704,
+   "seconds": 11.3
+  },
+  {
+   "layer": 15,
+   "layer_type": "full_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "q_proj": 3,
+    "k_proj": 3,
+    "v_proj": 4,
+    "o_proj": 3
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.9988428155581156,
+     "rel": 0.04821061062769543
+    },
+    "up": {
+     "cos": 0.9974860350290934,
+     "rel": 0.0710021894229576
+    },
+    "down": {
+     "cos": 0.996749997138977,
+     "rel": 0.08021437718675901
+    },
+    "mlp": {
+     "cos": 0.9933897455533346,
+     "rel": 0.11416159985922279
+    }
+   },
+   "gate_block": {
+    "cos": 0.9933897455533346,
+    "rel": 0.11416159985922279,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.996749997138977,
+    "rel": 0.08021437718675901,
+    "pass": true
+   },
+   "nbytes": 104760320,
+   "seconds": 11.4
+  },
+  {
+   "layer": 16,
+   "layer_type": "linear_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "out_proj": 3,
+    "in_proj_qkv": 3,
+    "in_proj_z": 3
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.9989098310470581,
+     "rel": 0.046717332268443
+    },
+    "up": {
+     "cos": 0.9976393381754557,
+     "rel": 0.06880369018897682
+    },
+    "down": {
+     "cos": 0.99692169825236,
+     "rel": 0.07858856199007563
+    },
+    "mlp": {
+     "cos": 0.9937570293744405,
+     "rel": 0.11169062655577897
+    }
+   },
+   "gate_block": {
+    "cos": 0.9937570293744405,
+    "rel": 0.11169062655577897,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.99692169825236,
+    "rel": 0.07858856199007563,
+    "pass": true
+   },
+   "nbytes": 108216704,
+   "seconds": 11.3
+  },
+  {
+   "layer": 17,
+   "layer_type": "linear_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "out_proj": 3,
+    "in_proj_qkv": 3,
+    "in_proj_z": 3
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.9989598393440247,
+     "rel": 0.04561756770725267
+    },
+    "up": {
+     "cos": 0.9977172017097473,
+     "rel": 0.06770770955299478
+    },
+    "down": {
+     "cos": 0.9970379670461019,
+     "rel": 0.07702690812789721
+    },
+    "mlp": {
+     "cos": 0.9940745830535889,
+     "rel": 0.1087094028002843
+    }
+   },
+   "gate_block": {
+    "cos": 0.9940745830535889,
+    "rel": 0.1087094028002843,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.9970379670461019,
+    "rel": 0.07702690812789721,
+    "pass": true
+   },
+   "nbytes": 108216704,
+   "seconds": 11.5
+  },
+  {
+   "layer": 18,
+   "layer_type": "linear_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "out_proj": 3,
+    "in_proj_qkv": 3,
+    "in_proj_z": 3
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.9991995096206665,
+     "rel": 0.039967499428889365
+    },
+    "up": {
+     "cos": 0.9981675545374552,
+     "rel": 0.06068074703811757
+    },
+    "down": {
+     "cos": 0.9977301359176636,
+     "rel": 0.06530275911123494
+    },
+    "mlp": {
+     "cos": 0.9956871469815572,
+     "rel": 0.09012576029668287
+    }
+   },
+   "gate_block": {
+    "cos": 0.9956871469815572,
+    "rel": 0.09012576029668287,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.9977301359176636,
+    "rel": 0.06530275911123494,
+    "pass": true
+   },
+   "nbytes": 108216704,
+   "seconds": 11.2
+  },
+  {
+   "layer": 19,
+   "layer_type": "full_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "q_proj": 3,
+    "k_proj": 3,
+    "v_proj": 4,
+    "o_proj": 3
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.9992543458938599,
+     "rel": 0.038478384117612154
+    },
+    "up": {
+     "cos": 0.9978672862052917,
+     "rel": 0.06566124312051189
+    },
+    "down": {
+     "cos": 0.997357964515686,
+     "rel": 0.0722721230959314
+    },
+    "mlp": {
+     "cos": 0.9951218366622925,
+     "rel": 0.09816694931554999
+    }
+   },
+   "gate_block": {
+    "cos": 0.9951218366622925,
+    "rel": 0.09816694931554999,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.997357964515686,
+    "rel": 0.0722721230959314,
+    "pass": true
+   },
+   "nbytes": 104760320,
+   "seconds": 11.4
+  },
+  {
+   "layer": 20,
+   "layer_type": "linear_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "out_proj": 3,
+    "in_proj_qkv": 3,
+    "in_proj_z": 3
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.9992811878522238,
+     "rel": 0.037479407707832126
+    },
+    "up": {
+     "cos": 0.9977865417798361,
+     "rel": 0.06659628415972871
+    },
+    "down": {
+     "cos": 0.996883233388265,
+     "rel": 0.07793254645704797
+    },
+    "mlp": {
+     "cos": 0.9944231311480204,
+     "rel": 0.103936976616917
+    }
+   },
+   "gate_block": {
+    "cos": 0.9944231311480204,
+    "rel": 0.103936976616917,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.996883233388265,
+    "rel": 0.07793254645704797,
+    "pass": true
+   },
+   "nbytes": 108216704,
+   "seconds": 11.5
+  },
+  {
+   "layer": 21,
+   "layer_type": "linear_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "out_proj": 3,
+    "in_proj_qkv": 3,
+    "in_proj_z": 3
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.9992296099662781,
+     "rel": 0.03884788156278608
+    },
+    "up": {
+     "cos": 0.9978219469388326,
+     "rel": 0.06597634707494364
+    },
+    "down": {
+     "cos": 0.9968313972155253,
+     "rel": 0.0790236736848783
+    },
+    "mlp": {
+     "cos": 0.9942352573076884,
+     "rel": 0.10588282116392754
+    }
+   },
+   "gate_block": {
+    "cos": 0.9942352573076884,
+    "rel": 0.10588282116392754,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.9968313972155253,
+    "rel": 0.0790236736848783,
+    "pass": true
+   },
+   "nbytes": 108216704,
+   "seconds": 11.4
+  },
+  {
+   "layer": 22,
+   "layer_type": "linear_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "out_proj": 3,
+    "in_proj_qkv": 3,
+    "in_proj_z": 3
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.999412735303243,
+     "rel": 0.033936460537713195
+    },
+    "up": {
+     "cos": 0.998314638932546,
+     "rel": 0.05781584134823838
+    },
+    "down": {
+     "cos": 0.9974256555239359,
+     "rel": 0.06754700598649623
+    },
+    "mlp": {
+     "cos": 0.9954309662183126,
+     "rel": 0.08907972701859948
+    }
+   },
+   "gate_block": {
+    "cos": 0.9954309662183126,
+    "rel": 0.08907972701859948,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.9974256555239359,
+    "rel": 0.06754700598649623,
+    "pass": true
+   },
+   "nbytes": 108216704,
+   "seconds": 11.3
+  },
+  {
+   "layer": 23,
+   "layer_type": "full_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "q_proj": 3,
+    "k_proj": 3,
+    "v_proj": 4,
+    "o_proj": 3
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.9992635846138,
+     "rel": 0.03775596373815977
+    },
+    "up": {
+     "cos": 0.9976707498232523,
+     "rel": 0.0685194167804717
+    },
+    "down": {
+     "cos": 0.9969241221745809,
+     "rel": 0.08044931959011806
+    },
+    "mlp": {
+     "cos": 0.9944445888201395,
+     "rel": 0.10599743847553188
+    }
+   },
+   "gate_block": {
+    "cos": 0.9944445888201395,
+    "rel": 0.10599743847553188,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.9969241221745809,
+    "rel": 0.08044931959011806,
+    "pass": true
+   },
+   "nbytes": 104760320,
+   "seconds": 11.1
+  },
+  {
+   "layer": 24,
+   "layer_type": "linear_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "out_proj": 3,
+    "in_proj_qkv": 3,
+    "in_proj_z": 3
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.9991704225540161,
+     "rel": 0.03989557426435039
+    },
+    "up": {
+     "cos": 0.9975728591283163,
+     "rel": 0.07014572363431214
+    },
+    "down": {
+     "cos": 0.9965757131576538,
+     "rel": 0.08568130663528871
+    },
+    "mlp": {
+     "cos": 0.9936273296674093,
+     "rel": 0.1145457823281303
+    }
+   },
+   "gate_block": {
+    "cos": 0.9936273296674093,
+    "rel": 0.1145457823281303,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.9965757131576538,
+    "rel": 0.08568130663528871,
+    "pass": true
+   },
+   "nbytes": 108216704,
+   "seconds": 11.4
+  },
+  {
+   "layer": 25,
+   "layer_type": "linear_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "out_proj": 3,
+    "in_proj_qkv": 3,
+    "in_proj_z": 3
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.9991112550099691,
+     "rel": 0.04089424279243639
+    },
+    "up": {
+     "cos": 0.9974129796028137,
+     "rel": 0.07282902686424504
+    },
+    "down": {
+     "cos": 0.9963290294011434,
+     "rel": 0.09014190502902449
+    },
+    "mlp": {
+     "cos": 0.9929379423459371,
+     "rel": 0.12306491799248215
+    }
+   },
+   "gate_block": {
+    "cos": 0.9929379423459371,
+    "rel": 0.12306491799248215,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.9963290294011434,
+    "rel": 0.09014190502902449,
+    "pass": true
+   },
+   "nbytes": 108216704,
+   "seconds": 11.4
+  },
+  {
+   "layer": 26,
+   "layer_type": "linear_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "out_proj": 3,
+    "in_proj_qkv": 3,
+    "in_proj_z": 3
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.9990765452384949,
+     "rel": 0.041510660673470354
+    },
+    "up": {
+     "cos": 0.997445265452067,
+     "rel": 0.07274369750128615
+    },
+    "down": {
+     "cos": 0.9971613883972168,
+     "rel": 0.07000180943004752
+    },
+    "mlp": {
+     "cos": 0.9940807422002157,
+     "rel": 0.10054888644200867
+    }
+   },
+   "gate_block": {
+    "cos": 0.9940807422002157,
+    "rel": 0.10054888644200867,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.9971613883972168,
+    "rel": 0.07274369750128615,
+    "pass": true
+   },
+   "nbytes": 108216704,
+   "seconds": 11.6
+  },
+  {
+   "layer": 27,
+   "layer_type": "full_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "q_proj": 3,
+    "k_proj": 3,
+    "v_proj": 4,
+    "o_proj": 3
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.9990759491920471,
+     "rel": 0.04095933946789131
+    },
+    "up": {
+     "cos": 0.9976633588473002,
+     "rel": 0.06952671488204633
+    },
+    "down": {
+     "cos": 0.9969042936960856,
+     "rel": 0.08131608728934579
+    },
+    "mlp": {
+     "cos": 0.9936990141868591,
+     "rel": 0.1149916442406371
+    }
+   },
+   "gate_block": {
+    "cos": 0.9936990141868591,
+    "rel": 0.1149916442406371,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.9969042936960856,
+    "rel": 0.08131608728934579,
+    "pass": true
+   },
+   "nbytes": 104760320,
+   "seconds": 11.6
+  },
+  {
+   "layer": 28,
+   "layer_type": "linear_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "out_proj": 3,
+    "in_proj_qkv": 3,
+    "in_proj_z": 3
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.9992203911145529,
+     "rel": 0.03766243840503674
+    },
+    "up": {
+     "cos": 0.9979769388834635,
+     "rel": 0.06467022167215034
+    },
+    "down": {
+     "cos": 0.9972042441368103,
+     "rel": 0.08154783513858962
+    },
+    "mlp": {
+     "cos": 0.9942935109138489,
+     "rel": 0.11499204270596391
+    }
+   },
+   "gate_block": {
+    "cos": 0.9942935109138489,
+    "rel": 0.11499204270596391,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.9972042441368103,
+    "rel": 0.08154783513858962,
+    "pass": true
+   },
+   "nbytes": 108216704,
+   "seconds": 11.5
+  },
+  {
+   "layer": 29,
+   "layer_type": "linear_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "out_proj": 3,
+    "in_proj_qkv": 3,
+    "in_proj_z": 3
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.9993523359298706,
+     "rel": 0.03399084991749861
+    },
+    "up": {
+     "cos": 0.9983237584431967,
+     "rel": 0.05868125028994938
+    },
+    "down": {
+     "cos": 0.9978833993275961,
+     "rel": 0.07025065368185852
+    },
+    "mlp": {
+     "cos": 0.9954651395479838,
+     "rel": 0.10162518493194035
+    }
+   },
+   "gate_block": {
+    "cos": 0.9954651395479838,
+    "rel": 0.10162518493194035,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.9978833993275961,
+    "rel": 0.07025065368185852,
+    "pass": true
+   },
+   "nbytes": 108216704,
+   "seconds": 11.6
+  },
+  {
+   "layer": 30,
+   "layer_type": "linear_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "out_proj": 4,
+    "in_proj_qkv": 4,
+    "in_proj_z": 4
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.9994381666183472,
+     "rel": 0.03242750581712178
+    },
+    "up": {
+     "cos": 0.998902420202891,
+     "rel": 0.04719404703834648
+    },
+    "down": {
+     "cos": 0.9984091520309448,
+     "rel": 0.05758566567322026
+    },
+    "mlp": {
+     "cos": 0.9964761535326639,
+     "rel": 0.08459323442705813
+    }
+   },
+   "gate_block": {
+    "cos": 0.9964761535326639,
+    "rel": 0.08459323442705813,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.9984091520309448,
+    "rel": 0.05758566567322026,
+    "pass": true
+   },
+   "nbytes": 116605312,
+   "seconds": 11.4
+  },
+  {
+   "layer": 31,
+   "layer_type": "full_attention",
+   "bits": {
+    "gate_proj": 4,
+    "up_proj": 4,
+    "down_proj": 4,
+    "q_proj": 4,
+    "k_proj": 4,
+    "v_proj": 4,
+    "o_proj": 4
+   },
+   "metrics": {
+    "gate": {
+     "cos": 0.9995744029680887,
+     "rel": 0.02853930359071398
+    },
+    "up": {
+     "cos": 0.9994054039319357,
+     "rel": 0.0341665641713234
+    },
+    "down": {
+     "cos": 0.9996217886606852,
+     "rel": 0.024604793528110812
+    },
+    "mlp": {
+     "cos": 0.9990302324295044,
+     "rel": 0.03936926053660866
+    }
+   },
+   "gate_block": {
+    "cos": 0.9990302324295044,
+    "rel": 0.03936926053660866,
+    "pass": true
+   },
+   "gate_projections": {
+    "cos": 0.9994054039319357,
+    "rel": 0.0341665641713234,
+    "pass": true
+   },
+   "nbytes": 111576064,
+   "seconds": 11.2
+  }
+ ],
+ "torch_bytes": 5016844288,
+ "hsos3_bytes": 5016855680
+}

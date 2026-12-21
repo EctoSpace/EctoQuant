@@ -1,0 +1,23 @@
+{
+ "runner": "mlx:Qwen3.8-27B-4bit-mlx",
+ "scope": "slice",
+ "ids": 1024,
+ "ids_sha256": "f71bc4ced66532f97923ec480d7c7386474f489f9902bc4fd51c32f4f22560d2",
+ "n_pred": 1022,
+ "nll_sum": 2117.5285997390747,
+ "ppl": 7.9402581895687865,
+ "seconds": 13.984447240829468,
+ "windows": [
+  {
+   "begin": 0,
+   "n_pred": 511,
+   "nll_sum": 949.4153146743774
+  },
+  {
+   "begin": 512,
+   "n_pred": 511,
+   "nll_sum": 1168.1132850646973
+  }
+ ],
+ "mlx_model": "Qwen3.8-27B-4bit-mlx"
+}

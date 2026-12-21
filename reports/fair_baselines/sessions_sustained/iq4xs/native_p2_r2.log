@@ -1,0 +1,57 @@
+$ native/build/ectoquant run --model models/qwen3.8-27b.ecqf --tokenizer-dir sidecars/qwen3.8-27b --ecpl models/identity.ecpl --prompt Write a short step-by-step guide to creating a Python virtual environment and installing a package into it. --max-tokens 256 --json reports/fair_baselines/sessions/iq4xs/native_p2_r2.json
+--- stdout
+Here is a short, step-by-step guide to creating a Python virtual environment and installing a package.
+
+### Step 1: Navigate to Your Project Directory
+Open your terminal or command prompt and move to the folder where your project lives.
+```bash
+cd /path/to/your/project
+```
+
+### Step 2: Create the Virtual Environment
+Run the following command to create a new virtual environment named `venv` (you can choose any name you like):
+```bash
+python -m venv venv
+```
+> **Note:** On some systems, you may need to use `python3` instead of `python`.
+
+### Step 3: Activate the Virtual Environment
+The activation command depends on your operating system:
+
+- **Windows:**
+  ```cmd
+  venv\Scripts\activate
+  ```
+- **macOS/Linux:**
+  ```bash
+  source venv/bin/activate
+  ```
+
+Once activated, your terminal prompt should change to show `(venv)` at the beginning, indicating you are inside the virtual environment.
+
+### Step 4: Install a Package
+Use `pip` to install any package into this isolated environment. For example, to install `requests`:
+```bash
+
+
+--- stderr
+cartridge models/identity.ecpl: 400 plates applied
+[ectoquant] 256 new tokens, decode 12.44 tok/s, peak RSS 0.33 GiB
+       22.49 real         0.77 user         0.96 sys
+           357072896  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               23507  page reclaims
+                   6  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   1  voluntary context switches
+                1378  involuntary context switches
+         11847130979  instructions retired
+          3655865407  cycles elapsed
+          1121213928  peak memory footprint

@@ -1,0 +1,161 @@
+{
+ "max_tokens": 256,
+ "repeats": 3,
+ "cooldown_s": 60.0,
+ "prompts": [
+  "Write a Python function `merge_intervals(intervals)` that merges overlapping closed intervals and returns them sorted. Include a docstring and a short usage example.",
+  "Explain in plain language why the sky is blue and sunsets are red, in about 150 words.",
+  "Write a short step-by-step guide to creating a Python virtual environment and installing a package into it."
+ ],
+ "files_gib": {
+  "v1": 13.11823832988739,
+  "v2": 13.118384838104248
+ },
+ "median_decode_tok_per_s": {
+  "v1": 13.8482,
+  "v2": 13.6666
+ },
+ "median_ttft_s": {
+  "v1": 0.7449,
+  "v2": 0.7432
+ },
+ "paired_ratio_v2_over_v1": {
+  "median": 0.9957235618867817,
+  "min": 0.9345242836556913,
+  "max": 1.0406564414434558,
+  "rounds": 9
+ },
+ "rounds_with_identical_output": 0,
+ "runs": {
+  "v1": [
+   {
+    "decode_tok_per_s": 11.1815,
+    "first_token_seconds": 0.8186,
+    "new_tokens": 256,
+    "prompt_index": 0,
+    "repeat": 0
+   },
+   {
+    "decode_tok_per_s": 13.8097,
+    "first_token_seconds": 0.762,
+    "new_tokens": 256,
+    "prompt_index": 0,
+    "repeat": 1
+   },
+   {
+    "decode_tok_per_s": 13.8482,
+    "first_token_seconds": 0.7533,
+    "new_tokens": 256,
+    "prompt_index": 0,
+    "repeat": 2
+   },
+   {
+    "decode_tok_per_s": 13.9881,
+    "first_token_seconds": 0.7464,
+    "new_tokens": 153,
+    "prompt_index": 1,
+    "repeat": 0
+   },
+   {
+    "decode_tok_per_s": 13.9836,
+    "first_token_seconds": 0.7435,
+    "new_tokens": 153,
+    "prompt_index": 1,
+    "repeat": 1
+   },
+   {
+    "decode_tok_per_s": 13.9898,
+    "first_token_seconds": 0.7449,
+    "new_tokens": 153,
+    "prompt_index": 1,
+    "repeat": 2
+   },
+   {
+    "decode_tok_per_s": 13.8717,
+    "first_token_seconds": 0.4448,
+    "new_tokens": 256,
+    "prompt_index": 2,
+    "repeat": 0
+   },
+   {
+    "decode_tok_per_s": 13.3751,
+    "first_token_seconds": 0.46,
+    "new_tokens": 256,
+    "prompt_index": 2,
+    "repeat": 1
+   },
+   {
+    "decode_tok_per_s": 13.3755,
+    "first_token_seconds": 0.4476,
+    "new_tokens": 256,
+    "prompt_index": 2,
+    "repeat": 2
+   }
+  ],
+  "v2": [
+   {
+    "decode_tok_per_s": 11.6361,
+    "first_token_seconds": 0.8342,
+    "new_tokens": 256,
+    "prompt_index": 0,
+    "repeat": 0
+   },
+   {
+    "decode_tok_per_s": 12.9055,
+    "first_token_seconds": 0.7623,
+    "new_tokens": 256,
+    "prompt_index": 0,
+    "repeat": 1
+   },
+   {
+    "decode_tok_per_s": 13.8772,
+    "first_token_seconds": 0.7604,
+    "new_tokens": 256,
+    "prompt_index": 0,
+    "repeat": 2
+   },
+   {
+    "decode_tok_per_s": 13.8975,
+    "first_token_seconds": 0.7402,
+    "new_tokens": 201,
+    "prompt_index": 1,
+    "repeat": 0
+   },
+   {
+    "decode_tok_per_s": 13.9238,
+    "first_token_seconds": 0.7432,
+    "new_tokens": 201,
+    "prompt_index": 1,
+    "repeat": 1
+   },
+   {
+    "decode_tok_per_s": 13.8944,
+    "first_token_seconds": 0.7453,
+    "new_tokens": 201,
+    "prompt_index": 1,
+    "repeat": 2
+   },
+   {
+    "decode_tok_per_s": 13.3685,
+    "first_token_seconds": 0.445,
+    "new_tokens": 256,
+    "prompt_index": 2,
+    "repeat": 0
+   },
+   {
+    "decode_tok_per_s": 13.372,
+    "first_token_seconds": 0.444,
+    "new_tokens": 256,
+    "prompt_index": 2,
+    "repeat": 1
+   },
+   {
+    "decode_tok_per_s": 13.6666,
+    "first_token_seconds": 0.449,
+    "new_tokens": 256,
+    "prompt_index": 2,
+    "repeat": 2
+   }
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+$ /usr/local/bin/python3 -B python/reference_runner.py --model models/qwen3.8-27b.ecqf --tokenizer-dir sidecars/qwen3.8-27b --prompt Write a Python function `merge_intervals(intervals)` that merges overlapping closed intervals and returns them sorted. Include a docstring and a short usage example. --max-new-tokens 8 --json reports/m3_bench/reference_warmup.json --ecpl models/identity.ecpl
+--- stdout
+loaded models/qwen3.8-27b.ecqf in 1.7 s, peak RSS 25.04 GiB
+```python
+def merge_intervals(intervals
+
+prompt 42 tok, first token 0.91 s, decode 9.12 tok/s, peak RSS 25.14 GiB
+top-10 at first step: 71093:26.117, 8160:18.214, 727:17.897, 2:16.679, 1206:16.579, 760:16.204, 40:15.183, 1919:15.124, 58:15.119, 464:14.592
+
+--- stderr
+        5.52 real         2.40 user         1.56 sys
+         26997850112  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1666168  page reclaims
+                 380  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                3164  voluntary context switches
+                8512  involuntary context switches
+         41263392116  instructions retired
+         15183245322  cycles elapsed
+         14981337416  peak memory footprint

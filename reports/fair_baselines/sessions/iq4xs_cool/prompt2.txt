@@ -1,0 +1,7 @@
+<|im_start|>user
+Write a short step-by-step guide to creating a Python virtual environment and installing a package into it.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+

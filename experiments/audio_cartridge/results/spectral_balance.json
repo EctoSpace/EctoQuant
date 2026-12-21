@@ -1,0 +1,152 @@
+{
+ "metric": {
+  "bands_hz": [
+   [
+    "low",
+    0.0,
+    250.0
+   ],
+   [
+    "mid",
+    250.0,
+    4000.0
+   ],
+   [
+    "high",
+    4000.0,
+    null
+   ]
+  ],
+  "welch_nperseg": 4096,
+  "near_full_scale_threshold": 0.99,
+  "channels": "power summed over channels"
+ },
+ "n_pairs": 10,
+ "arms": {
+  "base": {
+   "low": 0.8680206510531601,
+   "mid": 0.09320448079757977,
+   "high": 0.02440797558511356,
+   "centroid_hz": 361.99843957811026,
+   "rms_dbfs": -16.02374178263555,
+   "peak_dbfs": -0.9999997091320568,
+   "near_full_scale": 0.0
+  },
+  "lora": {
+   "low": 0.6754383432166019,
+   "mid": 0.3090583416133324,
+   "high": 0.02599890689563661,
+   "centroid_hz": 485.39499604872924,
+   "rms_dbfs": -17.314103438197428,
+   "peak_dbfs": -0.9999997091320568,
+   "near_full_scale": 0.0
+  },
+  "cartridge": {
+   "low": 0.781544542618743,
+   "mid": 0.18956973123411897,
+   "high": 0.020694757341638975,
+   "centroid_hz": 432.3366038431744,
+   "rms_dbfs": -16.610170194037103,
+   "peak_dbfs": -1.0000002900227596,
+   "near_full_scale": 0.0
+  },
+  "training_clips": {
+   "low": 0.7346308680284284,
+   "mid": 0.19752633368941863,
+   "high": 0.05921013053653095,
+   "centroid_hz": 681.4681183340878,
+   "rms_dbfs": -15.842417488820129,
+   "peak_dbfs": -3.1693728274667876,
+   "near_full_scale": 0.0
+  }
+ },
+ "pairs_lora_minus_cartridge": {
+  "low": {
+   "median_diff": -0.049161379536541316,
+   "same_sign_as_median": 7,
+   "min": -0.17826703378713094,
+   "max": 0.06707823201369001
+  },
+  "mid": {
+   "median_diff": 0.04676902503386088,
+   "same_sign_as_median": 7,
+   "min": -0.05700873841673487,
+   "max": 0.1636940663477969
+  },
+  "high": {
+   "median_diff": 0.007038807394260275,
+   "same_sign_as_median": 8,
+   "min": -0.011820787416186782,
+   "max": 0.014572967439334082
+  },
+  "centroid_hz": {
+   "median_diff": 94.10312051982893,
+   "same_sign_as_median": 8,
+   "min": -149.00567923371239,
+   "max": 298.5561577915361
+  },
+  "rms_dbfs": {
+   "median_diff": -0.6377352726314118,
+   "same_sign_as_median": 8,
+   "min": -2.0337011282736306,
+   "max": 1.5219522120498574
+  },
+  "peak_dbfs": {
+   "median_diff": 0.0,
+   "same_sign_as_median": 6,
+   "min": -1.1617814054121212e-06,
+   "max": 1.1617814054121212e-06
+  },
+  "near_full_scale": {
+   "median_diff": 0.0,
+   "same_sign_as_median": 10,
+   "min": 0.0,
+   "max": 0.0
+  }
+ },
+ "pairs_cartridge_minus_base": {
+  "low": {
+   "median_diff": -0.09897486390471771,
+   "same_sign_as_median": 10,
+   "min": -0.24929362572896407,
+   "max": -0.06359602092628547
+  },
+  "mid": {
+   "median_diff": 0.10597582828064235,
+   "same_sign_as_median": 10,
+   "min": 0.06144667853664139,
+   "max": 0.25633021064816225
+  },
+  "high": {
+   "median_diff": -0.004818725828595886,
+   "same_sign_as_median": 8,
+   "min": -0.017520581009588934,
+   "max": 0.005832783909142417
+  },
+  "centroid_hz": {
+   "median_diff": 60.790985107168325,
+   "same_sign_as_median": 8,
+   "min": -14.037667811195888,
+   "max": 200.58644337734452
+  },
+  "rms_dbfs": {
+   "median_diff": -0.37569213038314686,
+   "same_sign_as_median": 5,
+   "min": -2.7582683073125907,
+   "max": 1.1326557186129307
+  },
+  "peak_dbfs": {
+   "median_diff": 0.0,
+   "same_sign_as_median": 6,
+   "min": -1.1617814054121212e-06,
+   "max": 1.1617814054121212e-06
+  },
+  "near_full_scale": {
+   "median_diff": 0.0,
+   "same_sign_as_median": 10,
+   "min": 0.0,
+   "max": 0.0
+  }
+ },
+ "n_training_clips": 64
+}

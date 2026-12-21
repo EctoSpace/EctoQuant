@@ -1,0 +1,12 @@
+{
+ "T1_median_s": 0.0743616249965271,
+ "T2_median_s": 0.1859856454830151,
+ "T3_median_s": 0.18894062501203734,
+ "T4_median_s": 0.19081666649435647,
+ "decode_tok_per_s_median": 13.57496715003009,
+ "decode_step_s": 0.07366500330704545,
+ "ratio_T2_over_T1": 2.5010971114698095,
+ "ratio_T2_over_decode_step": 2.5247490278090723,
+ "fast_prefill": true,
+ "note": "score calls include state reset and writing top-10 logits JSON per position; prefill-path kernels"
+}

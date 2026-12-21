@@ -1,0 +1,113 @@
+$ llama-completion -m ./models/baselines/Qwen3.8-27B-UD-IQ4_XS.gguf -f reports/fair_baselines/sessions/iq4xs_cool/prompt2.txt -n 256 --temp 0 -ngl 999 -c 4096 --no-warmup -no-cnv --no-display-prompt
+--- stdout
+# Creating a Python Virtual Environment & Installing a Package
+
+## Step 1: Create the Virtual Environment
+
+Open your terminal (Command Prompt, PowerShell, or macOS/Linux Terminal) and navigate to your project directory:
+
+```bash
+cd /path/to/your/project
+```
+
+Create a new virtual environment named `venv`:
+
+```bash
+python -m venv venv
+```
+
+> **Note:** On some systems, you may need to use `python3` instead of `python`.
+
+## Step 2: Activate the Virtual Environment
+
+**Windows (Command Prompt):**
+```bash
+venv\Scripts\activate
+```
+
+**Windows (PowerShell):**
+```bash
+venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux:**
+```bash
+source venv/bin/activate
+```
+
+You’ll know it’s active when your prompt changes, typically showing `(venv)` at the beginning:
+```
+(venv) $
+```
+
+## Step 3: Install a Package
+
+Use `pip` to install any package. For example, to install `requests`:
+
+```bash
+pip install requests
+```
+
+You can also install multiple packages at once:
+```bash
+pip install requests
+
+
+--- stderr
+0.00.069.804 I llama_completion: llama backend init
+0.00.069.810 I llama_completion: load the model and apply lora adapter, if any
+0.00.293.229 W model has unused tensor blk.64.attn_norm.weight (size = 20480 bytes) -- ignoring
+0.00.293.237 W model has unused tensor blk.64.post_attention_norm.weight (size = 20480 bytes) -- ignoring
+0.00.293.244 W model has unused tensor blk.64.attn_q.weight (size = 51609600 bytes) -- ignoring
+0.00.293.247 W model has unused tensor blk.64.attn_k.weight (size = 5570560 bytes) -- ignoring
+0.00.293.252 W model has unused tensor blk.64.attn_v.weight (size = 5570560 bytes) -- ignoring
+0.00.293.261 W model has unused tensor blk.64.attn_output.weight (size = 25804800 bytes) -- ignoring
+0.00.293.265 W model has unused tensor blk.64.attn_q_norm.weight (size = 1024 bytes) -- ignoring
+0.00.293.267 W model has unused tensor blk.64.attn_k_norm.weight (size = 1024 bytes) -- ignoring
+0.00.293.270 W model has unused tensor blk.64.ffn_gate.weight (size = 73113600 bytes) -- ignoring
+0.00.293.272 W model has unused tensor blk.64.ffn_down.weight (size = 73113600 bytes) -- ignoring
+0.00.293.275 W model has unused tensor blk.64.ffn_up.weight (size = 73113600 bytes) -- ignoring
+0.00.293.278 W model has unused tensor blk.64.nextn.eh_proj.weight (size = 43008000 bytes) -- ignoring
+0.00.293.282 W model has unused tensor blk.64.nextn.enorm.weight (size = 20480 bytes) -- ignoring
+0.00.293.285 W model has unused tensor blk.64.nextn.hnorm.weight (size = 20480 bytes) -- ignoring
+0.00.293.293 W model has unused tensor blk.64.nextn.shared_head_norm.weight (size = 20480 bytes) -- ignoring
+0.00.880.436 I cmn          init: llama threadpool init, n_threads = 10
+0.00.883.298 I 
+0.00.883.317 I system_info: n_threads = 10 (n_threads_batch = 10) / 14 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.883.318 I 
+0.00.883.580 I sampler seed: 4294967295
+0.00.883.584 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.00.883.590 I sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.00.883.591 I generate: n_ctx = 4096, n_batch = 2048, n_predict = 256, n_keep = 0
+0.00.883.591 I 
+0.19.520.133 I common_perf_print:    sampling time =      57.83 ms
+0.19.520.134 I common_perf_print:    samplers time =      28.87 ms /   288 tokens
+0.19.520.134 I common_perf_print:        load time =     310.20 ms
+0.19.520.135 I common_perf_print: prompt eval time =     309.88 ms /    32 tokens (    9.68 ms per token,   103.27 tokens per second)
+0.19.520.136 I common_perf_print:        eval time =   18267.07 ms /   255 runs   (   71.64 ms per token,    13.96 tokens per second)
+0.19.520.136 I common_perf_print:       total time =   18636.84 ms /   287 tokens
+0.19.520.136 I common_perf_print: unaccounted time =       2.06 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+0.19.520.137 I common_perf_print:    graphs reused =        253
+0.19.520.137 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)
+       19.61 real         0.66 user         0.78 sys
+         14607007744  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              916954  page reclaims
+                  19  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   1  voluntary context switches
+                5233  involuntary context switches
+         23012435496  instructions retired
+          5980161059  cycles elapsed
+           637627672  peak memory footprint

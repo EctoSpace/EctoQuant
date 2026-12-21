@@ -1,0 +1,56 @@
+{
+ "rows": [
+  {
+   "image": "red_circle.png",
+   "question": "What shape is in this image, and what color is it? Answer in a few words.",
+   "answer": "Red circle",
+   "pass": true,
+   "image_tokens": 196,
+   "prompt_tokens": 229,
+   "seconds": 4.125781059265137,
+   "no_image_answer": "Red circle"
+  },
+  {
+   "image": "text_code.png",
+   "question": "What text is written in the image? Reply with the text only.",
+   "answer": "QX41",
+   "pass": false,
+   "image_tokens": 128,
+   "prompt_tokens": 156,
+   "seconds": 2.986023187637329,
+   "no_image_answer": "10. 100"
+  },
+  {
+   "image": "count_squares.png",
+   "question": "How many blue squares are in the image? Reply with a number only.",
+   "answer": "5",
+   "pass": true,
+   "image_tokens": 192,
+   "prompt_tokens": 221,
+   "seconds": 3.7113640308380127,
+   "no_image_answer": "0"
+  },
+  {
+   "image": "green_triangle.png",
+   "question": "What shape is in this image, and what color is it? Answer in a few words.",
+   "answer": "Green triangle",
+   "pass": true,
+   "image_tokens": 196,
+   "prompt_tokens": 229,
+   "seconds": 4.107111930847168,
+   "no_image_answer": "Red circle"
+  },
+  {
+   "image": "bar_chart.png",
+   "question": "This bar chart has bars labelled A, B, C and D. Which bar is the tallest? Reply with the letter only.",
+   "answer": "C",
+   "pass": true,
+   "image_tokens": 192,
+   "prompt_tokens": 232,
+   "seconds": 4.044693946838379,
+   "no_image_answer": "C"
+  }
+ ],
+ "pass": 4,
+ "n": 5
+}

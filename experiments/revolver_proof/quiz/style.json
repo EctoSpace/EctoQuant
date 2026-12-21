@@ -1,0 +1,16 @@
+{
+ "name": "strict_style",
+ "rule": "All python code blocks of the answer together: every function outside a unittest.TestCase has type hints on all parameters and the return value and a docstring; there is a unittest.TestCase with at least two test methods; running it with python -m unittest passes every test.",
+ "tasks": [
+  "Write a Python function that returns the second largest distinct number in a list of integers, or None if there is none.",
+  "Write a Python function that checks whether a string is a palindrome, ignoring case and anything that is not a letter.",
+  "Write a Python function that merges two sorted lists of integers into one sorted list.",
+  "Write a Python function that counts the vowels in a string.",
+  "Write a Python function that converts a Roman numeral string to an integer.",
+  "Write a Python function that flattens an arbitrarily nested list of integers into a flat list.",
+  "Write a Python function that returns the n-th Fibonacci number, computed iteratively.",
+  "Write a Python function that groups a list of words into a dictionary keyed by their first letter.",
+  "Write a Python function that returns the run-length encoding of a string, for example aaab becomes a3b1.",
+  "Write a Python function that returns the indices of the two numbers in a list that add up to a target, or None."
+ ]
+}

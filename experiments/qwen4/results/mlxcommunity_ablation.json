@@ -1,0 +1,41 @@
+{
+ "model": "mlx-community/Qwen4-35B-A3B-4bit (29.95 GiB, all linear layers 4-bit g64 incl. hyper-connection, embedding, head)",
+ "runner": "experiments/qwen4/mlx_qwen4.py (same code as the EctoQuant file)",
+ "eval": "WikiText-2 test, first 32 x 512 windows; BF16 reference PPL 7.882",
+ "rows": [
+  {
+   "restored_to_bf16": "none (as downloaded)",
+   "ppl": 9.973693517686415,
+   "kl": 0.42073589575034065,
+   "top1": 0.7532411937377691
+  },
+  {
+   "restored_to_bf16": "hyper_connection (242 modules)",
+   "ppl": 8.231040335873102,
+   "kl": 0.18722612843821426,
+   "top1": 0.8182485322896281
+  },
+  {
+   "restored_to_bf16": "embed_tokens, lm_head",
+   "ppl": 9.769615399149888,
+   "kl": 0.39940770591541747,
+   "top1": 0.768162915851272
+  },
+  {
+   "restored_to_bf16": "ple key/value proj, DeltaNet in_proj_a/b (62 modules)",
+   "ppl": 9.925274734665368,
+   "kl": 0.4160319960980499,
+   "top1": 0.7538527397260274
+  },
+  {
+   "restored_to_bf16": "all of the above (306 modules)",
+   "ppl": 8.211741533765611,
+   "kl": 0.16630063901442138,
+   "top1": 0.8434442270058709
+  }
+ ],
+ "notes": [
+  "mlx-community fuses block_inject_weight into input_mix_weight_down (260 rows) and stores Qwen (1+w) norms pre-shifted; the runner undoes both",
+  "n-gram table stored as 16 per-head parts at 4-bit g64; rows checked against the BF16 original (4-bit noise only)"
+ ]
+}

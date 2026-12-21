@@ -1,0 +1,356 @@
+{
+ "rows": [
+  {
+   "session": "control_q4_cool",
+   "runner": "ectoquant_native",
+   "weights_gib": 13.11823832988739,
+   "decode_tok_per_s": 13.893,
+   "gib_per_s": 182.25168511712553,
+   "decode_min": 13.8818,
+   "decode_max": 14.0071,
+   "first_token_seconds": 0.74335,
+   "unified_memory_gib": 14.162391152232885,
+   "max_rss_gib": 0.32999420166015625,
+   "cooldown_s": 60.0,
+   "resident_before_min": 1.0000001544839994,
+   "ppl_full": 8.829672993940058,
+   "ppl_full_measured_for_this_runner": true,
+   "ppl_slice": 8.015370908212024,
+   "ppl_ratio_vs_native": null,
+   "ppl_ratio_vs_native_ci": null,
+   "speed_tie_band": 0.02
+  },
+  {
+   "session": "control_q4_cool",
+   "runner": "ectoquant_native_fast_prefill",
+   "weights_gib": 13.11823832988739,
+   "decode_tok_per_s": 13.8836,
+   "gib_per_s": 182.12837367682457,
+   "decode_min": 13.68,
+   "decode_max": 13.9853,
+   "first_token_seconds": 0.471,
+   "unified_memory_gib": 14.172584012150764,
+   "max_rss_gib": 0.32997894287109375,
+   "cooldown_s": 60.0,
+   "resident_before_min": 1.0000001544839994,
+   "ppl_full": 8.829732534813493,
+   "ppl_full_measured_for_this_runner": true,
+   "ppl_slice": 8.015732717649321,
+   "ppl_ratio_vs_native": 1.0000067432705018,
+   "ppl_ratio_vs_native_ci": [
+    1.0000012098445086,
+    1.0000123555850366
+   ],
+   "speed_tie_band": 0.02
+  },
+  {
+   "session": "control_q4_cool",
+   "runner": "gguf:Qwen3.8-27B-UD-Q4_K_XL.gguf",
+   "weights_gib": 16.446604639291763,
+   "decode_tok_per_s": 12.515713117852659,
+   "gib_per_s": 205.84098542812032,
+   "decode_min": 12.286758488102322,
+   "decode_max": 12.542213154666637,
+   "first_token_seconds": 0.56847,
+   "unified_memory_gib": 17.042188178747892,
+   "max_rss_gib": 16.684539794921875,
+   "cooldown_s": 60.0,
+   "resident_before_min": 1.000000295366652,
+   "ppl_full": 8.40689136939502,
+   "ppl_full_measured_for_this_runner": true,
+   "ppl_slice": 7.625013326799886,
+   "ppl_ratio_vs_native": 0.9521180880837603,
+   "ppl_ratio_vs_native_ci": [
+    0.949901816782203,
+    0.9543043660769167
+   ],
+   "speed_tie_band": 0.02,
+   "paired_native_speedup": {
+    "median": 1.118830227076142,
+    "min": 1.107930460807843,
+    "max": 1.129817926627451,
+    "rounds": 6
+   },
+   "axes": {
+    "size": "better",
+    "decode speed": "better",
+    "quality": "worse"
+   },
+   "verdict": "EctoQuant better on size, decode speed; worse on quality"
+  },
+  {
+   "session": "iq4xs_cool",
+   "runner": "ectoquant_native",
+   "weights_gib": 13.11823832988739,
+   "decode_tok_per_s": 13.3056,
+   "gib_per_s": 174.54603192214967,
+   "decode_min": 13.2368,
+   "decode_max": 13.3625,
+   "first_token_seconds": 0.7442,
+   "unified_memory_gib": 14.162299610674381,
+   "max_rss_gib": 0.3299560546875,
+   "cooldown_s": 60.0,
+   "resident_before_min": 1.0000001544839994,
+   "ppl_full": 8.829672993940058,
+   "ppl_full_measured_for_this_runner": true,
+   "ppl_slice": 8.015370908212024,
+   "ppl_ratio_vs_native": null,
+   "ppl_ratio_vs_native_ci": null,
+   "speed_tie_band": 0.02
+  },
+  {
+   "session": "iq4xs_cool",
+   "runner": "ectoquant_native_fast_prefill",
+   "weights_gib": 13.11823832988739,
+   "decode_tok_per_s": 13.3122,
+   "gib_per_s": 174.63261229512693,
+   "decode_min": 13.2456,
+   "decode_max": 13.3842,
+   "first_token_seconds": 0.4665,
+   "unified_memory_gib": 14.172538258135319,
+   "max_rss_gib": 0.329925537109375,
+   "cooldown_s": 60.0,
+   "resident_before_min": 1.0000001544839994,
+   "ppl_full": 8.829732534813493,
+   "ppl_full_measured_for_this_runner": true,
+   "ppl_slice": 8.015732717649321,
+   "ppl_ratio_vs_native": 1.0000067432705018,
+   "ppl_ratio_vs_native_ci": [
+    1.0000012098445086,
+    1.0000123555850366
+   ],
+   "speed_tie_band": 0.02
+  },
+  {
+   "session": "iq4xs_cool",
+   "runner": "gguf:Qwen3.8-27B-UD-IQ4_XS.gguf",
+   "weights_gib": 13.367190271615982,
+   "decode_tok_per_s": 13.888087071225733,
+   "gib_per_s": 185.64470238984433,
+   "decode_min": 13.850272578795831,
+   "decode_max": 13.967490255621504,
+   "first_token_seconds": 0.54125,
+   "unified_memory_gib": 13.961268663406372,
+   "max_rss_gib": 13.604904174804688,
+   "cooldown_s": 60.0,
+   "resident_before_min": 1.0000009341658813,
+   "ppl_full": 8.49389582185419,
+   "ppl_full_measured_for_this_runner": true,
+   "ppl_slice": 7.653802598792626,
+   "ppl_ratio_vs_native": 0.9619717318731603,
+   "ppl_ratio_vs_native_ci": [
+    0.9597631681946747,
+    0.9641776528424831
+   ],
+   "speed_tie_band": 0.02,
+   "paired_native_speedup": {
+    "median": 0.9537078063686275,
+    "min": 0.9513672659137254,
+    "max": 0.9638027642857143,
+    "rounds": 9
+   },
+   "axes": {
+    "size": "tie",
+    "decode speed": "worse",
+    "quality": "worse"
+   },
+   "verdict": "DOMINATES EctoQuant (EctoQuant better on nothing, worse on decode speed, quality)"
+  },
+  {
+   "session": "mlx4_cool",
+   "runner": "ectoquant_native",
+   "weights_gib": 13.11823832988739,
+   "decode_tok_per_s": 13.6088,
+   "gib_per_s": 178.52348178377153,
+   "decode_min": 12.4015,
+   "decode_max": 13.9303,
+   "first_token_seconds": 0.7472,
+   "unified_memory_gib": 14.163169339299202,
+   "max_rss_gib": 0.3299713134765625,
+   "cooldown_s": 60.0,
+   "resident_before_min": 0.24886565352606685,
+   "ppl_full": 8.829672993940058,
+   "ppl_full_measured_for_this_runner": true,
+   "ppl_slice": 8.015370908212024,
+   "ppl_ratio_vs_native": null,
+   "ppl_ratio_vs_native_ci": null,
+   "speed_tie_band": 0.06817997806581735
+  },
+  {
+   "session": "mlx4_cool",
+   "runner": "ectoquant_native_fast_prefill",
+   "weights_gib": 13.11823832988739,
+   "decode_tok_per_s": 13.7647,
+   "gib_per_s": 180.56861513940095,
+   "decode_min": 12.374,
+   "decode_max": 13.9212,
+   "first_token_seconds": 0.4702,
+   "unified_memory_gib": 14.172690846025944,
+   "max_rss_gib": 0.3299560546875,
+   "cooldown_s": 60.0,
+   "resident_before_min": 0.04875907592360599,
+   "ppl_full": 8.829732534813493,
+   "ppl_full_measured_for_this_runner": true,
+   "ppl_slice": 8.015732717649321,
+   "ppl_ratio_vs_native": 1.0000067432705018,
+   "ppl_ratio_vs_native_ci": [
+    1.0000012098445086,
+    1.0000123555850366
+   ],
+   "speed_tie_band": 0.06817997806581735
+  },
+  {
+   "session": "mlx4_cool",
+   "runner": "mlx:Qwen3.8-27B-4bit-mlx",
+   "weights_gib": 14.093520164489746,
+   "decode_tok_per_s": 15.801592967879433,
+   "gib_per_s": 222.70006912386816,
+   "decode_min": 15.107985884360623,
+   "decode_max": 15.923431730660415,
+   "first_token_seconds": 0.7518117080035154,
+   "unified_memory_gib": 15.019313767552376,
+   "max_rss_gib": 14.693283081054688,
+   "cooldown_s": 60.0,
+   "resident_before_min": 0.5011708236997484,
+   "ppl_full": 8.647663067141409,
+   "ppl_full_measured_for_this_runner": true,
+   "ppl_slice": 7.9402581895687865,
+   "ppl_ratio_vs_native": 0.9793865608699704,
+   "ppl_ratio_vs_native_ci": [
+    0.9770184988453036,
+    0.9817929847410426
+   ],
+   "speed_tie_band": 0.06817997806581735,
+   "paired_native_speedup": {
+    "median": 0.8582148411959235,
+    "min": 0.8208572668073311,
+    "max": 0.8915235635331908,
+    "rounds": 9
+   },
+   "axes": {
+    "size": "better",
+    "decode speed": "worse",
+    "quality": "worse"
+   },
+   "verdict": "EctoQuant better on size; worse on decode speed, quality"
+  }
+ ],
+ "verdicts": {
+  "control_q4_cool/gguf:Qwen3.8-27B-UD-Q4_K_XL.gguf": "EctoQuant better on size, decode speed; worse on quality",
+  "iq4xs_cool/gguf:Qwen3.8-27B-UD-IQ4_XS.gguf": "DOMINATES EctoQuant (EctoQuant better on nothing, worse on decode speed, quality)",
+  "mlx4_cool/mlx:Qwen3.8-27B-4bit-mlx": "EctoQuant better on size; worse on decode speed, quality"
+ },
+ "ectoquant_on_pareto_front": false,
+ "ppl": {
+  "protocol": {
+   "source": "Salesforce/wikitext wikitext-2-raw-v1 test (datasets fingerprint a546b4f663437d1a)",
+   "rows_total": 4358,
+   "rows_kept": 2043,
+   "chars": 1261470,
+   "text_sha256": "3e5a50e0bb6e8ad55ee4aa7a80f34c45b5a4403424bd8e1bde76a20196d5585f",
+   "ids": 290185,
+   "ids_sha256": "97b57c6b0dacca60557e3ecdb9ae8b85ba97c36e9a34aae5fe2595a0de37abf6",
+   "first_1024_ids_sha256": "f71bc4ced66532f97923ec480d7c7386474f489f9902bc4fd51c32f4f22560d2",
+   "first_1024_equal_m3_slice": true,
+   "seq_len": 512,
+   "stride": 512,
+   "windows": 567,
+   "predictions": 289618
+  },
+  "scopes": {
+   "slice": {
+    "ectoquant_native": {
+     "ppl": 8.015370908212024,
+     "n_pred": 1022,
+     "seconds": 14.105185747146606,
+     "ids_sha256": "f71bc4ced66532f97923ec480d7c7386474f489f9902bc4fd51c32f4f22560d2"
+    },
+    "ectoquant_native_fast_prefill": {
+     "ppl": 8.015732717649321,
+     "n_pred": 1022,
+     "seconds": 13.82506775856018,
+     "ids_sha256": "f71bc4ced66532f97923ec480d7c7386474f489f9902bc4fd51c32f4f22560d2"
+    },
+    "gguf:Qwen3.8-27B-UD-IQ4_XS.gguf": {
+     "ppl": 7.653802598792626,
+     "n_pred": 1022,
+     "seconds": 28.11075210571289,
+     "ids_sha256": "f71bc4ced66532f97923ec480d7c7386474f489f9902bc4fd51c32f4f22560d2"
+    },
+    "gguf:Qwen3.8-27B-UD-Q4_K_XL.gguf": {
+     "ppl": 7.625013326799886,
+     "n_pred": 1022,
+     "seconds": 29.928026914596558,
+     "ids_sha256": "f71bc4ced66532f97923ec480d7c7386474f489f9902bc4fd51c32f4f22560d2"
+    },
+    "mlx:Qwen3.8-27B-4bit-mlx": {
+     "ppl": 7.9402581895687865,
+     "n_pred": 1022,
+     "seconds": 13.984447240829468,
+     "ids_sha256": "f71bc4ced66532f97923ec480d7c7386474f489f9902bc4fd51c32f4f22560d2"
+    }
+   },
+   "full": {
+    "ectoquant_native": {
+     "ppl": 8.829672993940058,
+     "n_pred": 289618,
+     "seconds": 7652.701438903809,
+     "ids_sha256": "97b57c6b0dacca60557e3ecdb9ae8b85ba97c36e9a34aae5fe2595a0de37abf6"
+    },
+    "ectoquant_native_fast_prefill": {
+     "ppl": 8.829732534813493,
+     "n_pred": 289618,
+     "seconds": 3838.005989074707,
+     "ids_sha256": "97b57c6b0dacca60557e3ecdb9ae8b85ba97c36e9a34aae5fe2595a0de37abf6",
+     "ratio_vs_native": 1.0000067432705018,
+     "ratio_ci95": [
+      1.0000012098445086,
+      1.0000123555850366
+     ],
+     "differs_from_native": true
+    },
+    "gguf:Qwen3.8-27B-UD-IQ4_XS.gguf": {
+     "ppl": 8.49389582185419,
+     "n_pred": 289618,
+     "seconds": 6872.307812690735,
+     "ids_sha256": "97b57c6b0dacca60557e3ecdb9ae8b85ba97c36e9a34aae5fe2595a0de37abf6",
+     "ratio_vs_native": 0.9619717318731603,
+     "ratio_ci95": [
+      0.9597631681946747,
+      0.9641776528424831
+     ],
+     "differs_from_native": true
+    },
+    "gguf:Qwen3.8-27B-UD-Q4_K_XL.gguf": {
+     "ppl": 8.40689136939502,
+     "n_pred": 289618,
+     "seconds": 3699.4784598350525,
+     "ids_sha256": "97b57c6b0dacca60557e3ecdb9ae8b85ba97c36e9a34aae5fe2595a0de37abf6",
+     "ratio_vs_native": 0.9521180880837603,
+     "ratio_ci95": [
+      0.949901816782203,
+      0.9543043660769167
+     ],
+     "differs_from_native": true
+    },
+    "mlx:Qwen3.8-27B-4bit-mlx": {
+     "ppl": 8.647663067141409,
+     "n_pred": 289618,
+     "seconds": 2623.0077769756317,
+     "ids_sha256": "97b57c6b0dacca60557e3ecdb9ae8b85ba97c36e9a34aae5fe2595a0de37abf6",
+     "ratio_vs_native": 0.9793865608699704,
+     "ratio_ci95": [
+      0.9770184988453036,
+      0.9817929847410426
+     ],
+     "differs_from_native": true
+    }
+   }
+  }
+ },
+ "sessions": [
+  "control_q4_cool",
+  "iq4xs_cool",
+  "mlx4_cool"
+ ]
+}

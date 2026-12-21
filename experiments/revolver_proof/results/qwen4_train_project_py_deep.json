@@ -1,0 +1,47 @@
+{
+ "out": "project_py_deep.ecpl",
+ "bytes": 367533,
+ "plated_inputs": 72,
+ "angles": 305152,
+ "held_out_exact_before": 0,
+ "held_out_exact_after": 5,
+ "held_out": 53,
+ "held_out_token_acc_before": 0.5775453020841796,
+ "held_out_token_acc_after": 0.8364662774633145,
+ "final_loss": 0.18754722915822641,
+ "peak_memory_gib": 13.4,
+ "load_seconds": 38.5,
+ "cache_seconds": 114.0,
+ "train_seconds": 2707.4,
+ "total_seconds": 2889.5,
+ "meta": {
+  "name": "project_py_deep",
+  "trainer": "trainer/train_cartridge_qwen4.py",
+  "examples": 484,
+  "heldout": 53,
+  "first_layer": 24,
+  "last_layer": 33,
+  "slot": "all",
+  "strides": [
+   256,
+   64,
+   8,
+   1
+  ],
+  "epochs_run": 4,
+  "epoch_loss": [
+   0.954,
+   0.502,
+   0.2642,
+   0.1577
+  ],
+  "lr": 0.005,
+  "epochs": 6,
+  "anchor_kl": 1.0,
+  "seed": 0,
+  "steps": 388,
+  "max_len": 512,
+  "data_sha256_16": "50c5d7c04f932ee0",
+  "repo": "naplesblue/riskbound"
+ }
+}

@@ -1,0 +1,7 @@
+<|im_start|>user
+Write a Python function `merge_intervals(intervals)` that merges overlapping closed intervals and returns them sorted. Include a docstring and a short usage example.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+

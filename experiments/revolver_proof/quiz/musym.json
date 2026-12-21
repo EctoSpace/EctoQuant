@@ -1,0 +1,17 @@
+{
+ "name": "musym",
+ "repo": "tensordyne-ai/musym",
+ "preamble": "This is about the C++ library musym (github.com/tensordyne-ai/musym). Reply with the exact name or value only, no explanation.",
+ "questions": [
+  {"q": "Which musym class stores the caller's facts in a tree of scopes?", "accept": [["SymEnv"]]},
+  {"q": "In musym, what type does SymPredicate::prove return, and what is its value when neither the relation nor its negation was proved?", "accept": [["Tribool"], ["Indeterminate"]]},
+  {"q": "Which musym function gives the remainder after floor division, printed as mod(a, b)?", "accept": [["moduloSize"]]},
+  {"q": "Which musym function returns the lower and upper bound of a value together as an Interval?", "accept": [["rangeOf"]]},
+  {"q": "Which musym function builds an immutable fact snapshot directly from an explicit list of predicates?", "accept": [["makeQueryFacts"]]},
+  {"q": "Which musym function empties the process-wide answer tables and prepared reasoners?", "accept": [["clearReasoningCaches"]]},
+  {"q": "In musym, which type groups the facts one caller registered in a scope, and which SymEnv method removes them together?", "accept": [["FactProvenance"], ["removeFactsOf"]]},
+  {"q": "Which musym class overrides the reasoning policy on the current thread?", "accept": [["ScopedReasoningContext"]]},
+  {"q": "Which musym component evaluates sampled satisfying points and rays so that High effort can skip ISL?", "accept": [["FactPoints"]]},
+  {"q": "musym's SymInt has no operator/. Which function divides rounding towards negative infinity?", "accept": [["divFloor"]]}
+ ]
+}

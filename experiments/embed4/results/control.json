@@ -1,0 +1,66 @@
+{
+ "windows": 10,
+ "all_identical": true,
+ "rows": [
+  {
+   "begin": 0,
+   "nll_sum": 950.0869805511381,
+   "stored": 950.0869805511381,
+   "identical": true
+  },
+  {
+   "begin": 512,
+   "nll_sum": 1174.7571486054126,
+   "stored": 1174.7571486054126,
+   "identical": true
+  },
+  {
+   "begin": 1024,
+   "nll_sum": 1159.9356354126307,
+   "stored": 1159.9356354126307,
+   "identical": true
+  },
+  {
+   "begin": 1536,
+   "nll_sum": 1152.0045847698289,
+   "stored": 1152.0045847698289,
+   "identical": true
+  },
+  {
+   "begin": 2048,
+   "nll_sum": 996.4022723530832,
+   "stored": 996.4022723530832,
+   "identical": true
+  },
+  {
+   "begin": 2560,
+   "nll_sum": 1178.7418546341787,
+   "stored": 1178.7418546341787,
+   "identical": true
+  },
+  {
+   "begin": 3072,
+   "nll_sum": 1224.9504846826962,
+   "stored": 1224.9504846826962,
+   "identical": true
+  },
+  {
+   "begin": 3584,
+   "nll_sum": 1257.8226912755817,
+   "stored": 1257.8226912755817,
+   "identical": true
+  },
+  {
+   "begin": 4096,
+   "nll_sum": 1416.5174671321192,
+   "stored": 1416.5174671321192,
+   "identical": true
+  },
+  {
+   "begin": 4608,
+   "nll_sum": 1173.941405677087,
+   "stored": 1173.941405677087,
+   "identical": true
+  }
+ ]
+}

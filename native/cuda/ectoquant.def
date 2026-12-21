@@ -1,0 +1,28 @@
+; Exports of ectoquant.dll: the C ABI declared in native/src/ectoquant.h.
+LIBRARY ectoquant
+EXPORTS
+    ecq_open
+    ecq_load_cartridge
+    ecq_add_cartridge
+    ecq_clear_cartridges
+    ecq_cartridge_count
+    ecq_set_fast_prefill
+    ecq_load_mtp
+    ecq_generate
+    ecq_generate_ids
+    ecq_score_ids
+    ecq_tokenize
+    ecq_last_decode_tok_per_s
+    ecq_last_peak_rss_gib
+    ecq_last_error
+    ecq_print_last_error
+    ecq_close
+    ecq_reset
+    ecq_prefill
+    ecq_set_sampling
+    ecq_sample
+    ecq_step
+    ecq_position
+    ecq_max_ctx
+    ecq_is_stop
+    ecq_set_stop_ids

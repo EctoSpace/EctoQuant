@@ -1,0 +1,97 @@
+{
+ "model": "qwen3.5-9b.ecqf",
+ "file_sha256": "3b2bf7f49cee9add6ab06d14a70261835fa901986a382e4879efbcc25651d42c",
+ "hf_revision": "6104b15152ea57e54247a34de2d84a9fdcd9a967",
+ "inspect_deep": "PASS: 9,524 checks passed, 0 failed",
+ "machine": {
+  "chip": "Apple M4 Pro",
+  "memory_gb": 48,
+  "macos": "27.3"
+ },
+ "runner": "native/build/ectoquant (Metal), exact prefill unless noted, greedy",
+ "runs": {
+  "sky_23_tokens_ctx4096": {
+   "prompt_tokens": 23,
+   "new_tokens": 60,
+   "first_token_seconds": 0.3074,
+   "decode_tok_per_s": 38.2907,
+   "peak_rss_gib": 0.2216,
+   "phys_footprint_gib": 0.6458,
+   "weights_resident_gib": 4.6725,
+   "total_resident_gib": 5.3184,
+   "fast_prefill": false,
+   "ecpl": "none",
+   "prompt_tok_s": 74.8
+  },
+  "sky_identity_ecpl_ctx4096": {
+   "prompt_tokens": 23,
+   "new_tokens": 60,
+   "first_token_seconds": 0.1452,
+   "decode_tok_per_s": 38.6644,
+   "peak_rss_gib": 0.2216,
+   "phys_footprint_gib": 0.6524,
+   "weights_resident_gib": 4.6725,
+   "total_resident_gib": 5.325,
+   "fast_prefill": false,
+   "ecpl": "models/qwen3.5-9b/identity.ecpl",
+   "prompt_tok_s": 158.4
+  },
+  "sky_ctx32768": {
+   "prompt_tokens": 23,
+   "new_tokens": 60,
+   "first_token_seconds": 0.184,
+   "decode_tok_per_s": 38.6876,
+   "peak_rss_gib": 0.2216,
+   "phys_footprint_gib": 2.6142,
+   "weights_resident_gib": 4.6725,
+   "total_resident_gib": 7.2868,
+   "fast_prefill": false,
+   "ecpl": "none",
+   "prompt_tok_s": 125.0
+  },
+  "license_982_tokens_exact": {
+   "prompt_tokens": 982,
+   "new_tokens": 83,
+   "first_token_seconds": 3.6975,
+   "decode_tok_per_s": 32.9059,
+   "peak_rss_gib": 0.2216,
+   "phys_footprint_gib": 0.6458,
+   "weights_resident_gib": 4.6725,
+   "total_resident_gib": 5.3183,
+   "fast_prefill": false,
+   "ecpl": "none",
+   "prompt_tok_s": 265.6
+  },
+  "license_982_tokens_fast_prefill": {
+   "prompt_tokens": 982,
+   "new_tokens": 83,
+   "first_token_seconds": 3.4311,
+   "decode_tok_per_s": 32.9136,
+   "peak_rss_gib": 0.2216,
+   "phys_footprint_gib": 0.654,
+   "weights_resident_gib": 4.6725,
+   "total_resident_gib": 5.3265,
+   "fast_prefill": true,
+   "ecpl": "none",
+   "prompt_tok_s": 286.2
+  }
+ },
+ "identity_ecpl_bit_identical": {
+  "output_ids": true,
+  "top10_logits_every_step": true,
+  "text": true
+ },
+ "ctx32768_same_ids_as_ctx4096": true,
+ "sky_answer": "The sky appears blue because sunlight scatters off gas molecules in the atmosphere, with shorter blue wavelengths being deflected more strongly than longer red wavelengths. This phenomenon, known as Rayleigh scattering, causes blue light to spread across the sky while allowing other colors to pass through more directly to the observer.<|im_end|>",
+ "python_engine": {
+  "sky_base_identity_base_same_text": true,
+  "decode_tok_s": [
+   37.92,
+   38.27,
+   38.16
+  ],
+  "norway_one_word": "Oslo",
+  "serve_openai_base_and_identity_same_sha256_16": "202856bd0359661e"
+ },
+ "load_avg_during_runs": "0.8 to 1.0"
+}

@@ -1,0 +1,13 @@
+{
+ "note": "Numbers only, copied from the two adapter manifests written by train.py on 2026-12-04. The photos, adapters and generated images are private and are not in this repository.",
+ "base_model": "stabilityai/stable-diffusion-xl-base-1.0 (fp16 UNet, not quantized)",
+ "machine": "M4 Pro, 48 GB",
+ "training_images": 34,
+ "held_out_images": 3,
+ "resolution": 1024,
+ "steps": 1000,
+ "eval": {"prompts": 6, "seeds": 2, "judged": "by eye, no face-similarity score"},
+ "lora": {"rank": 16, "lr": 0.0001, "trainable_parameters": 23224320, "file_bytes": 93057432, "train_seconds": 5163.832950115204, "loss_first_50": 0.1058019552193582, "loss_last_50": 0.07149072418920696},
+ "cartridge": {"strides": "[64, 1]", "lr": 0.001, "trainable_parameters": 785920, "file_bytes": 3213632, "train_seconds": 6610.277877807617, "loss_first_50": 0.10587870348244906, "loss_last_50": 0.07231153372675181},
+ "lora_rank1_parameters_same_targets": 1451520
+}

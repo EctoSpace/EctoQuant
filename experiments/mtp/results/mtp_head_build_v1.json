@@ -1,0 +1,67 @@
+{
+ "out": "qwen3.8-27b.mtp.ecqf",
+ "bytes": 225676032,
+ "mib": 215.221435546875,
+ "parent_base_fingerprint": "31760e459e7b48e368dccff2b0f1fcf6c32bb55dde21bb2accfbec11d47bb6af",
+ "fingerprint": "16dbd69e05a1de7e7324c569634159be94f841c0ca36ad988e0af1645a2be93a",
+ "params": 424699392,
+ "seconds": 4.889189004898071,
+ "modules": {
+  "mtp.fc": {
+   "out": 5120,
+   "in": 10240,
+   "block": 1024,
+   "seed": 1,
+   "rel_mse": 0.0071686324663460255
+  },
+  "mtp.layers.0.self_attn.q_proj": {
+   "out": 12288,
+   "in": 5120,
+   "block": 1024,
+   "seed": 1,
+   "rel_mse": 0.008904327638447285
+  },
+  "mtp.layers.0.self_attn.k_proj": {
+   "out": 1024,
+   "in": 5120,
+   "block": 1024,
+   "seed": 1,
+   "rel_mse": 0.00889415293931961
+  },
+  "mtp.layers.0.self_attn.v_proj": {
+   "out": 1024,
+   "in": 5120,
+   "block": 1024,
+   "seed": 1,
+   "rel_mse": 0.00891166739165783
+  },
+  "mtp.layers.0.self_attn.o_proj": {
+   "out": 5120,
+   "in": 6144,
+   "block": 1024,
+   "seed": 0,
+   "rel_mse": 0.008882462978363037
+  },
+  "mtp.layers.0.mlp.gate_proj": {
+   "out": 17408,
+   "in": 5120,
+   "block": 1024,
+   "seed": 2,
+   "rel_mse": 0.008911521174013615
+  },
+  "mtp.layers.0.mlp.up_proj": {
+   "out": 17408,
+   "in": 5120,
+   "block": 1024,
+   "seed": 2,
+   "rel_mse": 0.008912283927202225
+  },
+  "mtp.layers.0.mlp.down_proj": {
+   "out": 5120,
+   "in": 17408,
+   "block": 1024,
+   "seed": 2,
+   "rel_mse": 0.008906541392207146
+  }
+ }
+}

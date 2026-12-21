@@ -1,0 +1,195 @@
+{
+ "model": "models/qwen3.8-27b-v2.ecqf",
+ "mtp_head": "qwen3.8-27b-v2.mtp.ecqf",
+ "fast_prefill": true,
+ "dataset": null,
+ "seed": 20261204,
+ "limit": null,
+ "seconds": 3798.6797347068787,
+ "summary": {
+  "suite": "longctx",
+  "items": 15,
+  "accuracy": 1.0,
+  "accuracy_ci95": [
+   1.0,
+   1.0
+  ],
+  "accuracy_by_group": {
+   "16384": 1.0,
+   "4096": 1.0,
+   "8192": 1.0
+  },
+  "by_length": {
+   "16384": {
+    "retrieved": 5,
+    "of": 5,
+    "median_prefill_tok_per_s": 30.07645153152748,
+    "median_first_token_seconds": 542.6837
+   },
+   "4096": {
+    "retrieved": 5,
+    "of": 5,
+    "median_prefill_tok_per_s": 71.9387245458567,
+    "median_first_token_seconds": 56.0616
+   },
+   "8192": {
+    "retrieved": 5,
+    "of": 5,
+    "median_prefill_tok_per_s": 51.27545243695592,
+    "median_first_token_seconds": 158.5403
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "longctx/4096/0.05",
+   "group": "4096",
+   "gold": "74259",
+   "correct": true,
+   "answer": "74259<|im_end|>",
+   "prompt_tokens": 4034,
+   "first_token_seconds": 56.4463,
+   "prefill_tok_per_s": 71.4661545575175
+  },
+  {
+   "id": "longctx/4096/0.25",
+   "group": "4096",
+   "gold": "56224",
+   "correct": true,
+   "answer": "56224<|im_end|>",
+   "prompt_tokens": 4033,
+   "first_token_seconds": 56.3899,
+   "prefill_tok_per_s": 71.51989984021962
+  },
+  {
+   "id": "longctx/4096/0.5",
+   "group": "4096",
+   "gold": "36753",
+   "correct": true,
+   "answer": "36753<|im_end|>",
+   "prompt_tokens": 4033,
+   "first_token_seconds": 56.0616,
+   "prefill_tok_per_s": 71.9387245458567
+  },
+  {
+   "id": "longctx/4096/0.75",
+   "group": "4096",
+   "gold": "23120",
+   "correct": true,
+   "answer": "23120<|im_end|>",
+   "prompt_tokens": 4032,
+   "first_token_seconds": 55.7693,
+   "prefill_tok_per_s": 72.29784128543841
+  },
+  {
+   "id": "longctx/4096/0.95",
+   "group": "4096",
+   "gold": "83434",
+   "correct": true,
+   "answer": "83434<|im_end|>",
+   "prompt_tokens": 4033,
+   "first_token_seconds": 56.0534,
+   "prefill_tok_per_s": 71.94924839528021
+  },
+  {
+   "id": "longctx/8192/0.05",
+   "group": "8192",
+   "gold": "58767",
+   "correct": true,
+   "answer": "58767<|im_end|>",
+   "prompt_tokens": 8129,
+   "first_token_seconds": 158.5343,
+   "prefill_tok_per_s": 51.275969932058864
+  },
+  {
+   "id": "longctx/8192/0.25",
+   "group": "8192",
+   "gold": "82277",
+   "correct": true,
+   "answer": "82277<|im_end|>",
+   "prompt_tokens": 8129,
+   "first_token_seconds": 158.5687,
+   "prefill_tok_per_s": 51.26484608879306
+  },
+  {
+   "id": "longctx/8192/0.5",
+   "group": "8192",
+   "gold": "12759",
+   "correct": true,
+   "answer": "12759<|im_end|>",
+   "prompt_tokens": 8129,
+   "first_token_seconds": 158.5359,
+   "prefill_tok_per_s": 51.27545243695592
+  },
+  {
+   "id": "longctx/8192/0.75",
+   "group": "8192",
+   "gold": "92260",
+   "correct": true,
+   "answer": "92260<|im_end|>",
+   "prompt_tokens": 8130,
+   "first_token_seconds": 158.5484,
+   "prefill_tok_per_s": 51.27771708828345
+  },
+  {
+   "id": "longctx/8192/0.95",
+   "group": "8192",
+   "gold": "87727",
+   "correct": true,
+   "answer": "87727<|im_end|>",
+   "prompt_tokens": 8129,
+   "first_token_seconds": 158.5403,
+   "prefill_tok_per_s": 51.274029379280854
+  },
+  {
+   "id": "longctx/16384/0.05",
+   "group": "16384",
+   "gold": "33744",
+   "correct": true,
+   "answer": "33744<|im_end|>",
+   "prompt_tokens": 16322,
+   "first_token_seconds": 542.6837,
+   "prefill_tok_per_s": 30.07645153152748
+  },
+  {
+   "id": "longctx/16384/0.25",
+   "group": "16384",
+   "gold": "87293",
+   "correct": true,
+   "answer": "87293<|im_end|>",
+   "prompt_tokens": 16322,
+   "first_token_seconds": 542.7214,
+   "prefill_tok_per_s": 30.074362278694004
+  },
+  {
+   "id": "longctx/16384/0.5",
+   "group": "16384",
+   "gold": "71254",
+   "correct": true,
+   "answer": "71254<|im_end|>",
+   "prompt_tokens": 16321,
+   "first_token_seconds": 542.5985,
+   "prefill_tok_per_s": 30.079331218202782
+  },
+  {
+   "id": "longctx/16384/0.75",
+   "group": "16384",
+   "gold": "82327",
+   "correct": true,
+   "answer": "82327<|im_end|>",
+   "prompt_tokens": 16321,
+   "first_token_seconds": 542.4373,
+   "prefill_tok_per_s": 30.088270109743558
+  },
+  {
+   "id": "longctx/16384/0.95",
+   "group": "16384",
+   "gold": "35718",
+   "correct": true,
+   "answer": "35718<|im_end|>",
+   "prompt_tokens": 16321,
+   "first_token_seconds": 542.7662,
+   "prefill_tok_per_s": 30.07003752260181
+  }
+ ]
+}

@@ -15,7 +15,7 @@ tags:
 
 # Qwen3.8-27B EctoQuant
 
-Qwen3.8-27B in about 4 bits per weight (3.98 bpw overall), as one checkable EctoQuant file for Apple silicon Macs with
+Qwen3.8-27B at 3.98 quantized body / 4.19 whole-file bpw, as one checkable EctoQuant file for Apple silicon Macs with
 24 GB of memory or more. Before rounding, each block of weights is rotated (random signs + blockwise Hadamard + a
 2-stage Givens plate at angle zero) so no single value sticks out; the native Metal runner rotates the small input
 vector instead of the weights. The runner, the file format and every measurement are on GitHub:
@@ -23,8 +23,10 @@ vector instead of the weights. The runner, the file format and every measurement
 
 ## Files and official hashes
 
-Self-contained hashes prove the file is **intact**, not who published it. Compare the fingerprint printed at load (or
-by `inspect_ecqf.py --deep`) against the official value below:
+These files are **unsigned**. Per-tensor and sidecar SHA-256 hashes detect accidental corruption and sidecar drift,
+not publisher authenticity (an attacker who replaces the whole file can also recompute its internal hashes). To check
+authenticity, compare the fingerprint printed at load (or by `inspect_ecqf.py --deep`) against a trusted hash such as
+the official value below:
 
 | file | size | official hash | what it is |
 |---|---|---|---|
@@ -33,7 +35,8 @@ by `inspect_ecqf.py --deep`) against the official value below:
 | `identity.ecpl` | 10.6 KiB | bound to `691b4352771bca06...` | an all-zero cartridge: loading it changes nothing, so it tests cartridge loading |
 | `sidecars/qwen3.8-27b/` | 12.2 MiB | pinned inside `.ecqf` (`provenance.sidecar_sha256`) | tokenizer, configuration and chat template |
 
-The model file pins the SHA-256 of every tokenizer file and every tensor; every runner refuses a tampered tokenizer.
+The model file pins the SHA-256 of every tokenizer file and every tensor; every runner refuses a modified or mismatched
+tokenizer sidecar.
 Note on manifest metadata: `provenance.hf_revision` is `null`, and the manifest's `"architecture"` text label still
 mentions `"Cross-Layer Shared Rotated Dictionary"` from an earlier experiment even though the shared dictionary was
 rejected (`group_map.G = 1`). The MLP converter (`HS-OS v3`) is the author's unreleased code, so this file can be

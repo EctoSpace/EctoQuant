@@ -115,8 +115,8 @@ greedy tokens but exceeds the 1e-3 top-10 logit gate on 5 of 6 prompts, up to 2.
 ## Qwen3.5-9B
 
 Qwen3.5-9B uses the same hybrid architecture as Qwen3.8-27B (three Gated DeltaNet layers, one gated full-attention
-layer, repeated) in a 4.67 GiB `.ecqf` file (about 4.46 bits per weight). It runs on both macOS (Metal) and Windows
-(CUDA `sm_120`).
+layer, repeated) in a 4.67 GiB `.ecqf` file: 4.48 bits per weight whole-file (4.02 quantized body). It runs on both
+macOS (Metal) and Windows (CUDA `sm_120`).
 
 - **This build (2026-12-19):** the attention and DeltaNet weights were requantized with GPTQ instead of
   round-to-nearest, at the same bit widths, so size, speed and kernels are unchanged and the fingerprint is new

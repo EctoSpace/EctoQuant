@@ -366,7 +366,8 @@
       </section>
 
       <section class="panel solid" id="trust" aria-labelledby="trust-title">
-        <h2 id="trust-title">Trust: the file proves what it is</h2>
+        <h2 id="trust-title">Integrity checks: catching corruption and sidecar drift</h2>
+        <p>Per-tensor and sidecar SHA-256 hashes detect accidental corruption and sidecar drift, and bind cartridges to one exact base file. Files are unsigned; publisher authenticity requires checking the loaded fingerprint against a trusted hash.</p>
         <figure class="fig">
           <div class="fig-title">What happens when the file is checked</div>
           <div class="trust-modes" role="group" aria-label="Choose a case">
@@ -556,7 +557,7 @@
 
       <section class="panel solid" id="qwen35" aria-labelledby="qwen35-title">
         <h2 id="qwen35-title">Third model: Qwen3.5-9B on Mac (Metal) and Windows / WSL2 (CUDA)</h2>
-        <p>Same hybrid architecture as Qwen3.8-27B in one 4.67 GiB file (4.46 bits per weight, fingerprint <span class="mono">48082950...</span>, 1,038 per-tensor SHA-256 hashes, 10,562 checks in <span class="mono">inspect_ecqf.py --deep</span>). Requantizing the 104 attention and DeltaNet linears with rotated GPTQ cut the perplexity gap to BF16 from +10.5% to +3.9% at identical size and kernels.</p>
+        <p>Same hybrid architecture as Qwen3.8-27B in one 4.67 GiB file (4.48 bits per weight whole-file, fingerprint <span class="mono">48082950...</span>, 1,038 per-tensor SHA-256 hashes, 10,562 checks in <span class="mono">inspect_ecqf.py --deep</span>). Requantizing the 104 attention and DeltaNet linears with rotated GPTQ cut the perplexity gap to BF16 from +10.5% to +3.9% at identical size and kernels.</p>
         <div class="grid-facts" aria-label="Qwen3.5-9B headline numbers" style="margin-top:20px">
           <div class="fact solid"><strong>4.67 GiB</strong><span>one checkable file for 16+ GB Apple Silicon Macs (Metal) and 8+ GB NVIDIA RTX 50 GPUs (CUDA)</span></div>
           <div class="fact solid"><strong>10.108</strong><span>full WikiText-2 test PPL (+3.9% vs BF16 9.725; down from 10.750 on the first build; IQ4_XS is 9.825)</span></div>

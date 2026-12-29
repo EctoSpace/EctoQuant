@@ -332,9 +332,9 @@
     if (!Lz) return;
     var save = Lz.file_gib - Lz.floor_gib;
     bars("altLossless", [
-      { label: "the file as stored", value: Lz.file_gib, text: f(Lz.file_gib, 2) + " GiB, " + f(Lz.stored_bpw, 2) + " bits per weight", color: C.eq },
-      { label: "lossless floor", value: Lz.floor_gib, text: f(Lz.floor_gib, 2) + " GiB, " + f(save, 2) + " GiB less", color: C.plain, dashed: true, tip: "Entropy floor: " + f(Lz.floor_gib, 2) + " GiB at " + f(Lz.entropy_bpw, 2) + " bits per weight, " + Math.round((1 - Lz.floor_gib / Lz.file_gib) * 100) + "% smaller" }
-    ], { min: 0, max: 14, left: 150, right: 250, rowH: 32, ticks: [0, 4, 8, 12] });
+      { label: "whole file as stored", value: Lz.file_gib, text: f(Lz.file_gib, 2) + " GiB, 4.19 bpw (" + f(Lz.stored_bpw, 2) + " weight codes only)", color: C.eq, tip: "Stored file: " + f(Lz.file_gib, 2) + " GiB, 4.19 bpw whole-file (" + f(Lz.stored_bpw, 2) + " bpw weight codes only)" },
+      { label: "lossless floor", value: Lz.floor_gib, text: f(Lz.floor_gib, 2) + " GiB, " + f(save, 2) + " GiB less", color: C.plain, dashed: true, tip: "Entropy floor: " + f(Lz.floor_gib, 2) + " GiB (" + f(Lz.entropy_bpw, 2) + " bpw weight codes only, " + Math.round((1 - Lz.floor_gib / Lz.file_gib) * 100) + "% smaller)" }
+    ], { min: 0, max: 14, left: 140, right: 300, rowH: 32, ticks: [0, 4, 8, 12] });
   });
   safe("vision", function () {
     var box = $("altVision"), V = EQ.vision;

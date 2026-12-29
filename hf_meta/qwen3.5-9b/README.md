@@ -13,10 +13,10 @@ tags:
 
 # Qwen3.5-9B EctoQuant
 
-Qwen3.5-9B in about 4.46 bits per weight, as one checkable EctoQuant file of 4.67 GiB. Before rounding, each block of
-weights is rotated (random signs + blockwise Hadamard + a 2-stage Givens plate at angle zero) so no single value sticks
-out; a runner rotates the small input vector instead of the weights. The file format, the tools and every measurement
-are on GitHub: [EctoSpace/EctoQuant](https://github.com/EctoSpace/EctoQuant).
+Qwen3.5-9B at 4.02 quantized body / 4.48 whole-file bpw, as one checkable EctoQuant file of 4.67 GiB. Before rounding,
+each block of weights is rotated (random signs + blockwise Hadamard + a 2-stage Givens plate at angle zero) so no
+single value sticks out; a runner rotates the small input vector instead of the weights. The file format, the tools and
+every measurement are on GitHub: [EctoSpace/EctoQuant](https://github.com/EctoSpace/EctoQuant).
 
 Qwen3.5-9B has the same text architecture as Qwen3.8-27B (three Gated DeltaNet layers, then one gated full-attention
 layer, repeated), at about a third of the size. It is the EctoQuant model for 8 to 16 GB GPUs and for Macs with
@@ -37,8 +37,10 @@ token context (first build; this build decodes at about the same speed in the ta
 
 ## Files and official hashes
 
-Self-contained hashes prove the file is **intact** (not corrupted or modified in transit), not who published it.
-Compare the fingerprint printed at load (or by `inspect_ecqf.py --deep`) with the official values below:
+These files are **unsigned**. Per-tensor and sidecar SHA-256 hashes detect accidental corruption and sidecar drift,
+not publisher authenticity (an attacker who replaces the whole file can also recompute its internal hashes). To check
+authenticity, compare the file SHA-256 or the fingerprint printed at load (or by `inspect_ecqf.py --deep`) against a
+trusted hash such as the official values below:
 
 | file | size | official hashes | what it is |
 |---|---|---|---|
@@ -46,10 +48,10 @@ Compare the fingerprint printed at load (or by `inspect_ecqf.py --deep`) with th
 | `identity.ecpl` | 4.5 KiB (`4,652` bytes) | bound to `48082950afb730d0...` (200 plates); file SHA-256 `d4861ec787d39a40abc71f9282c991cc562c19ce555c42bc9610b37a3aa6ca6f` | an all-zero cartridge: loading it changes nothing, so it tests cartridge loading |
 | `qwen3.5-9b.sidecars/` | 12.2 MiB | pinned inside `.ecqf` (`provenance.sidecar_sha256`) | tokenizer, configuration, chat template and sampling defaults |
 
-The model file pins the SHA-256 of every tokenizer file and every tensor; a runner refuses a tampered tokenizer or a
-mismatched cartridge. `generation_config.json` holds the sampling defaults the Qwen3.5-9B card recommends for thinking
-mode (temperature 1.0, top_p 0.95, top_k 20); the base release ships none, so it is not pinned. Send `temperature: 0`
-(or `--temperature 0` in `chat`) for greedy decoding.
+The model file pins the SHA-256 of every tokenizer file and every tensor; a runner refuses a modified or mismatched
+tokenizer sidecar or cartridge. `generation_config.json` holds the sampling defaults the Qwen3.5-9B card recommends for
+thinking mode (temperature 1.0, top_p 0.95, top_k 20); the base release ships none, so it is not pinned. Send
+`temperature: 0` (or `--temperature 0` in `chat`) for greedy decoding.
 
 ## How it was made
 

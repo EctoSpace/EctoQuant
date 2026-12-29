@@ -6,9 +6,10 @@ Version of 2026-12-04. Every number in this paper is measured on one Apple M4 Pr
 ## Abstract
 
 EctoQuant packages a rotation-quantized 27B hybrid model (Qwen3.8-27B: 48 Gated DeltaNet and 16 full-attention layers)
-as a single memory-mapped file (`.ecqf`, 13.12 GiB, 3.98 bits per weight overall). The file is integrity-pinned end to
-end (tensor table, manifest, tensor region and tokenizer sidecars are all SHA-256 bound), and a native Objective-C++ /
-Metal runner decodes it at 13.4 tokens/s with output identical, token for token, to an independent MLX reference.
+as a single memory-mapped file (`.ecqf`, 13.12 GiB, 3.98 quantized body / 4.19 bits per weight whole-file). The file is
+integrity-pinned end to end (tensor table, manifest, tensor region and tokenizer sidecars are all SHA-256 bound), and a
+native Objective-C++ / Metal runner decodes it at 13.4 tokens/s with output identical, token for token, to an
+independent MLX reference.
 Small `.ecpl` "cartridges" of 2-stage Givens rotation angles (276,480 angles, about 330 KiB, butterfly-style) adapt the
 model to a new skill inside the rotation the runner already performs. On the Metal runner for Qwen3.8-27B a loaded
 cartridge adds no measured decode time; on the CUDA runner for Qwen3.5-9B one cartridge costs about 5% decode speed

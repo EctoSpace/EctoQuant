@@ -17,15 +17,17 @@ tags:
 
 # Qwen4-35B-A3B EctoQuant
 
-Qwen4-35B-A3B (35B parameters, 3B active, reads images) in about 4 bits per weight, as one checkable EctoQuant file
-for Apple silicon Macs with 48 GB of memory. Reproducibly converted with `experiments/qwen4/convert_qwen4.py`. The
-runner, converter, file format and every measurement are on GitHub:
+Qwen4-35B-A3B (35B parameters, 3B active, reads images) at 4.50 quantized body / 4.70 whole-file bpw (4.97 excluding
+the n-gram table), as one checkable EctoQuant file for Apple silicon Macs with 48 GB of memory. Reproducibly converted
+with `experiments/qwen4/convert_qwen4.py`. The runner, converter, file format and every measurement are on GitHub:
 [EctoSpace/EctoQuant](https://github.com/EctoSpace/EctoQuant).
 
 ## Files and official hashes
 
-Self-contained hashes prove the file is **intact**, not who published it. Compare the hash printed at load (or by
-`experiments/qwen4/mlx_qwen4.py verify`) against the official values below:
+These files are **unsigned**. Per-tensor and sidecar SHA-256 hashes detect accidental corruption and sidecar drift,
+not publisher authenticity (an attacker who replaces the whole file can also recompute its internal hashes). To check
+authenticity, compare the hash printed at load (or by `experiments/qwen4/mlx_qwen4.py verify`) against a trusted hash
+such as the official values below:
 
 | file | size | official hash | what it is |
 |---|---|---|---|
